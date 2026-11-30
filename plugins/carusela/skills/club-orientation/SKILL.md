@@ -54,7 +54,7 @@ email campaign, email template, course cohort or mentor FAQ entry runs only with
 Without it the call deletes nothing and answers `would_delete`: what goes with the item, such as a
 comment's replies, a quiz's member answers or a group's posts. Call it without `confirm` first.
 When the preview holds only what the owner asked to delete, call again with `confirm=true` in the
-same turn; when it removes more than they named (replies, answers, posts, members' views), tell
+same turn; when it removes more than they named (replies, answers, posts), tell
 them what goes and wait for their yes.
 
 **Never add a confirmation step the server does not have.** The design, commerce, Sales page,
