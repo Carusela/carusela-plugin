@@ -103,7 +103,9 @@ The flow:
    entry with `id` edits that entry and changes **only the fields it carries**, so correcting an
    answer never resets its access level. Each write returns the next `revision`; pass it to the
    next call when loading more than 100.
-3. `remove` with `expected_revision` and the `ids` to delete. There is no undo.
+3. `remove` with `expected_revision` and the `ids` to delete. Without `confirm` it removes nothing
+   and lists the entries it would remove; call again with `confirm=true` to remove them. There is
+   no undo.
 
 Show the owner the questions and answers before loading them. They are spoken in the club's
 voice.

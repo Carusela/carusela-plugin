@@ -48,9 +48,18 @@ in this surface come from writing into a club whose shape you assumed.
 guessing puts a lesson in a stranger's club. Call `list_my_clubs`, and if more than one comes
 back and the user has not said which, ask.
 
+**Deletes preview first.** A delete of a course, lesson, chapter, event, group, announcement,
+library item, community post, comment, lesson quiz, marketing image, coupon (delete or archive),
+email campaign, email template, course cohort or mentor FAQ entry runs only with `confirm=true`.
+Without it the call deletes nothing and answers `would_delete`: what goes with the item, such as a
+comment's replies, a quiz's member answers or a group's posts. Call it without `confirm` first.
+When the preview holds only what the owner asked to delete, call again with `confirm=true` in the
+same turn; when it removes more than they named (replies, answers, posts, members' views), tell
+them what goes and wait for their yes.
+
 **Never add a confirmation step the server does not have.** The design, commerce, Sales page,
 Funnel and A/B test tools apply the change in the call itself. There is no token, no draft to
-approve and no second call: the owner asking for the change is the approval. So:
+approve and no second call (deletes, above, are the one exception): the owner asking for the change is the approval. So:
 
 - **The request names the change** (a colour, a price, "publish the page"): make the call in the
   same turn. Do not stop to ask "should I publish?".
