@@ -25,7 +25,8 @@ state with the matching `get_` tool before you explain anything.
 
 **A missing tool is not a missing feature.** Many settings and actions exist only in the club's
 admin screens: deleting a lesson attachment, the checkout's tax id field, the club-wide cover
-style (`prompt_override` on the cover tools changes the style for one run only). Before you say
+style (the cover tools take no prompt of their own: every cover follows that style and is set on
+the item it was made for). Before you say
 something is not supported, call `search_carusela_help` with what the owner wants. If an entry or
 an admin screen does it, tell the owner where (the path the entry names) and that you cannot do it
 from here, and file nothing. A question about how to do something is never a feature request.
