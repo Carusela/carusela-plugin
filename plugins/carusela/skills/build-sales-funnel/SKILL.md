@@ -364,7 +364,12 @@ rollback_sales_funnel        { page_id, target_version }
 when nothing is published), the primary offer, the offer's own single order bump, `repairs` and
 every published version. `expected_draft_revision` is null when the page has no Funnel draft yet.
 
-The draft is `{ orderBumps, steps, thankYou }`:
+The draft is `{ orderBumps, steps, thankYou, checkoutPresentationFormat, checkoutPresentation?,
+metaSelection? }`, sent whole every time. Always send `checkoutPresentationFormat: 1`.
+Keep `checkoutPresentation` and each bump's `card` and `bullets` exactly as the read has them unless
+the owner asked to change them: leaving them out clears them. Send `metaSelection` only when the
+owner asks to change the Funnel's pixel. Never send the read's revisions, digest, `upsellOfferId`,
+`downsellOfferId`, `upsellContent` or `downsellContent`. The keys:
 
 - `orderBumps`: 0 to 3 entries of `{ offerId, headline?, body?, control?, showImage?,
   showPercent? }` when the primary offer is a one-time course offer, and 0 or 1 entry when it is
@@ -377,6 +382,8 @@ The draft is `{ orderBumps, steps, thankYou }`:
   both default true. A bump with none of `control`, `showImage` and `showPercent` keeps the
   earlier card (the offer name, the headline and up to three body lines as bullets); set
   `control` to draw the newer card.
+  On the new checkout a bump may also carry `card` (`"box"` or `"row"`) and 1 to 3 `bullets` of
+  `{ lead, rest }`, written from that bump course's own content under the rules below.
 - `steps`: 0 to 12 entries of `{ id, offerId, content?, onAccept, onDecline }`, in the order a
   buyer meets them. `id` matches `^[a-z0-9-]{1,40}$`. `onAccept` and `onDecline` are another
   step's id or `"thank_you"`, never the step's own id, and no arrangement may let a buyer reach
@@ -389,6 +396,31 @@ The draft is `{ orderBumps, steps, thankYou }`:
   `nextAction` adds a second button, or coalesces into one with its label when the href is the
   same course page. For other primary purchases it replaces the club-home action. Without it,
   Carusela supplies the normal purchase-access action.
+
+**The checkout page.** The checkout is `classic` (what buyers see today) or `full`, which adds
+what the course includes, a creator line, a picture, a help line, testimonials and a guarantee.
+Carusela opens `full` club by club. Set `checkoutPresentation.template: "full"`, or add or fill its
+blocks, only when the owner asks; with none in the read and no request, add none, and say once in
+your summary that a fuller checkout page can be built on request. Never on a lead funnel. The
+shapes and limits are in the `edit_sales_funnel_draft` description. Every text is a fact from a
+source, and a block with no source is left out:
+
+- `included`: only when the primary offer is a course, 1 to 6 `{ lead, rest }` points from its
+  curriculum (`get_sales_page` `authoring_context`, or `get_course_structure`) in the course's own
+  words, `lead` about 45 characters. Never a result, a worth or a promise.
+- `creator_line` from `authoring_context.instructor`; `image_url` only the course cover;
+  `show_support: true` shows the club's support e-mail.
+- `numbers_line` and `testimonials`: only from a public page of the owner's that holds them, with
+  that page's address as `source_url` and every field word for word. `about` is what the page says
+  the quote is about: `"this"`, or `"other"` with `other_label` the course's name from that page;
+  when the page does not say, leave that testimonial out. `guarantee`: only the owner's own words. It shows only once the owner
+  turns it on in the admin screen: tell them.
+- `switches` (countdown, value line, guarantee, terms checkbox) and `stack_value_agorot` stay exactly
+  as read: only the owner sets them, in the admin screen. While the guarantee is on, keep
+  `guarantee` as read. No text states a worth, a saving, a countdown, terms or consent; the consent
+  and payment terms on the checkout are fixed.
+- When the bump that `pair_bump_offer_id` names leaves `orderBumps`, remove `pair_bump_offer_id`;
+  set it only when the owner asks.
 
 **A designed step or Thank You.** Before authoring the page, load `write-sales-pages` with
 `page_type: "upsell"`, `"downsell"` or `"thank_you"`, matching the page. A Thank You uses shared
@@ -467,7 +499,8 @@ steps, publish a Funnel that is only a Thank You.
 ### 6. A/B tests (optional)
 
 Only once the Funnel has at least two published versions; before that
-`get_sales_funnel_experiments` reports `state: "unavailable"`.
+`get_sales_funnel_experiments` reports `state: "unavailable"`. The versions of a test may not differ
+in checkout template, checkout content or bump `card`/`bullets` yet.
 
 ```
 get_sales_funnel_experiments   { page_id }
@@ -517,7 +550,13 @@ keeps the live one. Pass a winner only when the owner named it.
 | `page_not_found` | a `pageSha256` this club never uploaded | `save_sales_funnel_page` first, then use the hash it returns |
 | `funnel_products_unpublished` | an offer or product in the Funnel is unpublished | apply the commerce changes first, or publish through the commerce batch |
 | nothing staged to publish, and the live version | a publish already consumed the draft, or none was ever saved | `get_sales_funnel` and `get_audit_log`; edit the draft only when the owner wants a change |
-| `legacy_document_not_representable` | the old two-offer document shape was sent for a Funnel with bumps or more than two steps | send `{ orderBumps, steps, thankYou }` |
+| "עדיין לא ניתן לשמור או לפרסם עיצוב ותוכן חדשים לעמוד התשלום." | the new checkout is not open for this club yet | tell the owner. On a save: remove only what you added (`checkoutPresentation`, bump `card`/`bullets`) and save once more; if the read already had them, save nothing, even though the tool says to leave them out: leaving them out clears them. On a publish, rollback or A/B step: change nothing and do not retry |
+| "את האחריות, הספירה לאחור ושורת השווי מפעילים ... רק במסך הניהול" with a link | the guarantee, countdown or value line is the owner's alone | give the owner the link. On a save: save once more with those fields exactly as read. On a publish, rollback or A/B step: do not retry; the owner does it from that link |
+| "עדיין לא ניתן להפעיל ספירה לאחור או שורת שווי בעמוד התשלום." or "עדיין לא ניתן להפעיל אישור תנאים בעמוד התשלום." | these switches cannot be on yet, for anyone | keep them as read (off) and save once more; tell the owner |
+| "עדיין לא ניתן להתחיל ניסוי שמשווה עיצובים או תוכן של עמוד התשלום." | the test's versions differ in the checkout | tell the owner; do not retry |
+| "התוספת שנבחרה כאפשרות השנייה כבר אינה ברשימת התוספות..." | `pair_bump_offer_id` names a bump that is no longer in `orderBumps` | remove `pair_bump_offer_id` (or set it to a listed bump when the owner asks) and save once more |
+| "הטיוטה כוללת תוכן לעמוד התשלום. קראו אותה שוב עם get_sales_funnel ושלחו את המסמך המלא עם checkoutPresentationFormat:1." | the document left out the marker or the checkout content the draft holds | `get_sales_funnel`, then send the whole document with `checkoutPresentationFormat: 1` and the content as read |
+| `legacy_document_not_representable` | the old two-offer document shape was sent for a Funnel with bumps or more than two steps | send the whole document of section 5 |
 | `support_email_missing` or `commerce_support_email_required` | no confirmed support/cancellation email | ask the owner for the address; set `links.supportEmail` or use `/admin?tab=contact`, then recheck readiness |
 | a Sales page readiness code, such as `primary_offer_unpublished` or `landing_page_empty` | the page is not ready to publish | fix what it names; `get_sales_page` lists them all |
 | `attach_media`: upload_target is disabled | the old one-step upload, which stored a file with its metadata, is closed | `stage_upload`, the PUT, then `finalize_upload`, SVG included |
