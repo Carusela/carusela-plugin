@@ -315,8 +315,8 @@ because a photo's GPS location would otherwise be public. For a local file, use 
 checks in [club-orientation](../club-orientation/SKILL.md#files-and-accounts):
 
 ```
-attach_media  { action: "stage_upload", filename, image_surface }  -> staged_path, upload_url, upload_headers?
-PUT upload_url  with the bytes and upload_headers, or the file's Content-Type  -> 200
+attach_media  { action: "stage_upload", filename, image_surface }  -> staged_path, upload_url
+PUT validated upload_url  with selected bytes and expected Content-Type  -> 200
 attach_media  { action: "finalize_upload", staged_path }  -> public_url
 ```
 
@@ -324,8 +324,8 @@ attach_media  { action: "finalize_upload", staged_path }  -> public_url
 Pass `staged_path` unchanged, and put the `public_url` finalize returns into the page only then:
 nothing is published until finalize succeeds. `already_published: true` is a success, so use its
 `public_url`. This takes PNG, JPEG, GIF, WebP and vector SVG up to 5 MiB. An SVG needs a filename
-ending in `.svg`: stage then returns `upload_headers: {"Content-Type": "text/plain"}`, which the
-PUT must send. Finalize parses the SVG and publishes plain vector markup only. `upload_target`
+ending in `.svg` and `Content-Type: text/plain` on the PUT. For a raster image send its known
+PNG, JPEG, GIF or WebP MIME type. Reject extra headers or a conflicting Content-Type from stage. Finalize parses the SVG and publishes plain vector markup only. `upload_target`
 is disabled: it refuses with "upload_target is disabled" and names these same steps.
 `attach_media` needs `content_edit`. Its refusals are in "Refusals and what they mean".
 
@@ -522,7 +522,7 @@ keeps the live one. Pass a winner only when the owner named it.
 | `support_email_missing` or `commerce_support_email_required` | no confirmed support/cancellation email | ask the owner for the address; set `links.supportEmail` or use `/admin?tab=contact`, then recheck readiness |
 | a Sales page readiness code, such as `primary_offer_unpublished` or `landing_page_empty` | the page is not ready to publish | fix what it names; `get_sales_page` lists them all |
 | `attach_media`: upload_target is disabled | the old one-step upload, which stored a file with its metadata, is closed | `stage_upload`, the PUT, then `finalize_upload`, SVG included |
-| the PUT to a staged `upload_url` answers HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body | the staging bucket does not take that type: a HEIC photo, or an SVG sent as `image/svg+xml` instead of the returned `upload_headers` | for an SVG, stage it with a `.svg` filename and PUT with the `upload_headers` stage returned; otherwise convert it to PNG or JPEG and stage again |
+| the PUT to a staged `upload_url` answers HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body | the staging bucket does not take that type: a HEIC photo, or an SVG sent as `image/svg+xml` instead of `text/plain` | for an SVG, stage it with a `.svg` filename and PUT with `Content-Type: text/plain`; otherwise convert it to PNG or JPEG and stage again |
 | `finalize_upload`: larger than 5 MiB | the image is over the limit; the staged copy is gone | shrink it, then start again at `stage_upload` |
 | `finalize_upload`: not a supported PNG, JPEG, GIF, WebP or vector SVG (vector SVG needs a .svg filename) | the bytes are another format, whatever the name says (a HEIC photo, a PDF), or an SVG was staged under another name; the staged copy is gone | stage an SVG again with a `.svg` filename; convert anything else to PNG or JPEG, then start again at `stage_upload` |
 | `finalize_upload`: the .svg file contains raster bytes | a PNG or JPEG renamed to `.svg`; the staged copy is gone | stage it again under its real extension |
