@@ -1,6 +1,6 @@
 ---
 name: seed-club-content
-description: Load a club's courses, recordings, tutorials, guides and AI agents through the Carusela MCP without losing fields or publishing things nobody reviewed. Use when somebody wants to import, migrate, bulk-create or restructure club content, or asks to turn an existing site, syllabus, video library or another course platform (Schooler, Rav Messer, Teachable) into a club, including moving its mail (single mailings and series) from Rav Messer.
+description: Load a club's courses, recordings, tutorials, guides and AI agents through the Carusela MCP without losing fields or publishing things nobody reviewed. Use when somebody wants to import, migrate, bulk-create or restructure club content, or asks to turn an existing site, syllabus, video library or another course platform (Schooler or Teachable) into a club.
 ---
 
 # Seed club content
@@ -67,7 +67,7 @@ member should see, like `חדש`.
 
 ## Moving a club from another platform
 
-When the owner is leaving Schooler, Rav Messer, Teachable or similar, decide first what is moving:
+For a Rav Messer move, start with [migrate-from-rav-messer](../migrate-from-rav-messer/SKILL.md). This section includes the V2 mail adapter steps it links to. For any platform move, decide first what is moving:
 
 - **Content only** (courses, lessons, video links): the tools in this skill. Keep every source id
   out of member-visible fields, as above, and report the id mapping.

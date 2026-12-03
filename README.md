@@ -30,13 +30,14 @@ The connection on its own gives Claude the tools. It does not tell Claude how th
 shaped, so it guesses, and several of the natural guesses are quietly wrong: content created live
 when you wanted a draft, a category that looks attached and is not, a tier that does not exist.
 
-The nine skills are the part that stops that.
+The ten skills guide those workflows.
 
 | skill | what it is for |
 |---|---|
 | `club-orientation` | the map, and which refusals are correct so Claude stops trying to route around them |
 | `onboard-to-carusela` | a personal onboarding assistant: reads where your club stands, answers how-to questions from Carusela's own help, and takes you to the next step |
-| `seed-club-content` | importing or bulk-creating content without losing fields or publishing early, and moving mail from Rav Messer |
+| `migrate-from-rav-messer` | planning, staging and verifying a move from Rav Messer, with optional Schooler content and access |
+| `seed-club-content` | importing or bulk-creating content without losing fields or publishing early |
 | `brand-a-club` | colours, logo, favicon and social card, published in the call you ask for them |
 | `gate-club-access` | what each access tier reaches |
 | `build-sales-funnel` | offers, coupons, a sales page (blocks, your own designed HTML page, or your own site) and its funnel, live when you ask for them and one request away from the previous version |
