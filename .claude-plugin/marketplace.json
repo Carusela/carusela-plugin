@@ -5,15 +5,15 @@
     "url": "https://carusela.com"
   },
   "metadata": {
-    "description": "Run a Carusela club from Claude Code: the MCP connection plus the skills that keep an agent inside what the surface actually allows",
-    "version": "1.7.33"
+    "description": "Manage courses, memberships and mailing lists in a Carusela club from Claude Code.",
+    "version": "1.7.34"
   },
   "plugins": [
     {
       "name": "carusela",
       "source": "./plugins/carusela",
-      "description": "Connects the Carusela MCP and adds ten skills: orientation, onboarding, Rav Messer migration, seeding content, branding, access tiers, sales pages and funnels, private page guidance, auditing and the AI mentor",
-      "version": "1.7.33",
+      "description": "Import Rav Messer lists, manage courses, and publish club pages with your Carusela permissions. Branding edits go live immediately. Authorized users can access member details and refund eligible purchases.",
+      "version": "1.7.34",
       "category": "productivity",
       "tags": ["carusela", "club", "mcp", "courses", "hebrew", "membership"]
     }

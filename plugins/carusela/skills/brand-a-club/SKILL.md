@@ -97,20 +97,21 @@ host or is over 5 MiB, `stage: "clean"` for a file that is not a supported image
 must end in `.svg`), and a failed one does not stop the rest. Repeating the call does not upload
 the same image again.
 
-A file on disk: upload each one first, through the two calls that strip the file's metadata, because a photo's
-GPS location would otherwise be public:
+For a file the owner selected, follow the direct upload checks in
+[club-orientation](../club-orientation/SKILL.md#files-and-accounts). The two calls below strip
+image metadata before publishing, including a photo's GPS location:
 
 1. `attach_media` `action: "stage_upload"` with a filename and the field as `image_surface`
    (`logo` for both logos, `favicon`, `apple_icon` or `og_image`)
-2. PUT the bytes to `upload_url`. When stage returned `upload_headers`, send exactly those;
-   otherwise send the file's `Content-Type` (`image/png`, `image/jpeg`, `image/gif` or
-   `image/webp`). A HEIC photo is refused: HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body
+2. PUT the selected file to the verified storage target with its known `image/png`, `image/jpeg`,
+   `image/gif` or `image/webp` Content-Type. For a vector SVG use `text/plain`. Reject any
+   additional header or conflicting Content-Type from stage. A HEIC photo is refused: HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body
 3. `attach_media` `action: "finalize_upload"` with the `staged_path` from step 1, unchanged
 4. Use the `public_url` that finalize returns in `preview_design_change`, never before: nothing
    is published until finalize succeeds
 
 PNG, JPEG, GIF, WebP and vector SVG up to 5 MiB all go this way. An SVG needs a filename ending
-in `.svg`: stage then returns `upload_headers: {"Content-Type": "text/plain"}`, and a PUT with
+in `.svg` and a PUT with `Content-Type: text/plain`. A PUT with
 `image/svg+xml` instead is refused: HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body. Finalize parses the SVG and publishes plain vector markup
 only; its title, description, metadata and comments are removed. `upload_target` is disabled:
 it refuses with "upload_target is disabled" and names these same steps.
@@ -126,8 +127,8 @@ it says the read failed, so:
   re-export it as a fresh PNG or JPEG, then start again at `stage_upload`. If a re-export fails
   the same way, tell the owner which file and the reason after the colon.
 - **vector SVG needs a .svg filename**, in that same refusal: when the file really is an SVG, it
-  was staged under another name. Stage it again with a `.svg` filename and PUT it with the
-  returned `upload_headers`.
+  was staged under another name. Stage it again with a `.svg` filename and PUT it with
+  `Content-Type: text/plain`.
 - **the .svg file contains raster bytes**: a PNG or JPEG renamed to `.svg`. Stage it again under
   its real extension.
 - **a reason after the colon that starts with `svg:`**: the SVG holds something finalize will

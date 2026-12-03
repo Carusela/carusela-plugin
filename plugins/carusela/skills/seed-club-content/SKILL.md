@@ -129,7 +129,9 @@ For a Rav Messer move, start with [migrate-from-rav-messer](../migrate-from-rav-
   `import_mailing_contacts`, or `stage_mailing_contacts` in a club that already sends. See
   `club-orientation`.
 - **Mail from Rav Messer** (single mailings and series), when this conversation can also call Rav
-  Messer's own MCP. Never build `mail_series` or `mail_messages` records yourself, and never
+  Messer's own already connected MCP and the owner has authorized transferring these mailing
+  and series records from the named source account to the selected Carusela club. Each service
+  uses its own sign-in. Keep source credentials out of imports. Never build `mail_series` or `mail_messages` records yourself, and never
   rewrite, summarize or reformat a Rav Messer answer: pass each one on as it came, and the server
   builds the records. The mail takes a session of its own: a session that already holds other
   import work (a member file, a bundle, a connected import, staged mailing rows, draft offers or
@@ -156,8 +158,9 @@ For a Rav Messer move, start with [migrate-from-rav-messer](../migrate-from-rav-
      - `unsealed: false`: the session already holds an inventory staged from these parts, and
        nothing in them can change. Cancel the session with `cancel_migration_session` once the
        owner agrees, and send the mail again in a new one.
-     - A document is missing, unreadable or stray: send what it asks for, remove a document sent
-       by mistake or a page past the end of the list with `discard_rav_messer_mail_document`, and
+     - For a missing or unreadable document, match its kind and ID against the selected source's
+       series, message pages and message IDs from steps 2 to 5. Restage that source document.
+       Remove a document sent by mistake or a page past the end of the list with `discard_rav_messer_mail_document`, and
        call it again. The answer lists the first 50 problems; `problem_count` has them all, so call
        it again until none is left. A document that is unreadable, or whose answer had `status` false, is asked
        of Rav Messer again and sent from part 0 with `replace_document: true`.
@@ -290,17 +293,20 @@ again.
 
 ## Uploading a file from disk
 
+Use the file the owner chose and the direct upload checks in
+[club-orientation](../club-orientation/SKILL.md#files-and-accounts).
+
 To upload an image rather than reference a video, use the two calls that strip its metadata,
 because a photo's GPS location would otherwise be public: `attach_media` with
 `action: "stage_upload"`, a filename and the destination as `image_surface` (`course_cover`,
 `chapter_cover`, `lesson_thumbnail`, `library_cover` or `agent_image`), then PUT the bytes to
-the `upload_url` it returns, with the `upload_headers` it returns when there are any and the
-file's `Content-Type` otherwise, then `attach_media` with `action: "finalize_upload"` and the
+the verified `upload_url` with the selected raster file's known image MIME type, or `text/plain`
+for a vector SVG. Reject any extra header or conflicting Content-Type from stage. After a
+successful upload, call `attach_media` with `action: "finalize_upload"` and the
 `staged_path` stage returned, unchanged. Put the `public_url` finalize returns on the row, and
 only then: nothing is published until finalize succeeds. The target is single-use and expires.
 
-This takes PNG, JPEG, GIF, WebP and vector SVG up to 5 MiB; a HEIC photo is refused: HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body. An SVG needs a filename ending in `.svg`: stage then returns
-`upload_headers: {"Content-Type": "text/plain"}`, and a PUT with `image/svg+xml` instead is refused: HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body. Finalize parses the SVG and publishes plain vector markup only. `upload_target` is
+This takes PNG, JPEG, GIF, WebP and vector SVG up to 5 MiB; a HEIC photo is refused: HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body. An SVG needs a filename ending in `.svg` and `Content-Type: text/plain`. A PUT with `image/svg+xml` instead is refused: HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body. Finalize parses the SVG and publishes plain vector markup only. `upload_target` is
 disabled: it refuses with "upload_target is disabled" and names these same steps.
 
 `already_published: true` from finalize is a success: an earlier finalize published that file, so
@@ -312,8 +318,8 @@ it says the read failed:
   re-export it as a fresh PNG or JPEG, then start again at `stage_upload`. If a re-export fails
   the same way, put the file and the reason after the colon in the report.
 - **vector SVG needs a .svg filename**, in that same refusal: when the file really is an SVG, it
-  was staged under another name. Stage it again with a `.svg` filename and PUT it with the
-  returned `upload_headers`.
+  was staged under another name. Stage it again with a `.svg` filename and PUT it with
+  `Content-Type: text/plain`.
 - **the .svg file contains raster bytes**: a PNG or JPEG renamed to `.svg`. Stage it again under
   its real extension.
 - **a reason after the colon that starts with `svg:`**: the SVG holds something finalize will
