@@ -129,7 +129,9 @@ For a Rav Messer move, start with [migrate-from-rav-messer](../migrate-from-rav-
   `import_mailing_contacts`, or `stage_mailing_contacts` in a club that already sends. See
   `club-orientation`.
 - **Mail from Rav Messer** (single mailings and series), when this conversation can also call Rav
-  Messer's own MCP. Never build `mail_series` or `mail_messages` records yourself, and never
+  Messer's own already connected MCP and the owner has authorized transferring these mailing
+  and series records from the named source account to the selected Carusela club. Each service
+  uses its own sign-in. Keep source credentials out of imports. Never build `mail_series` or `mail_messages` records yourself, and never
   rewrite, summarize or reformat a Rav Messer answer: pass each one on as it came, and the server
   builds the records. The mail takes a session of its own: a session that already holds other
   import work (a member file, a bundle, a connected import, staged mailing rows, draft offers or
@@ -289,6 +291,9 @@ Repeating the call is safe: an image already published from the same bytes comes
 again.
 
 ## Uploading a file from disk
+
+Use the file the owner chose and the direct upload checks in
+[club-orientation](../club-orientation/SKILL.md#files-and-accounts).
 
 To upload an image rather than reference a video, use the two calls that strip its metadata,
 because a photo's GPS location would otherwise be public: `attach_media` with

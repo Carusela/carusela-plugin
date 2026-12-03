@@ -97,8 +97,9 @@ host or is over 5 MiB, `stage: "clean"` for a file that is not a supported image
 must end in `.svg`), and a failed one does not stop the rest. Repeating the call does not upload
 the same image again.
 
-A file on disk: upload each one first, through the two calls that strip the file's metadata, because a photo's
-GPS location would otherwise be public:
+For a file the owner selected, follow the direct upload checks in
+[club-orientation](../club-orientation/SKILL.md#files-and-accounts). The two calls below strip
+image metadata before publishing, including a photo's GPS location:
 
 1. `attach_media` `action: "stage_upload"` with a filename and the field as `image_surface`
    (`logo` for both logos, `favicon`, `apple_icon` or `og_image`)

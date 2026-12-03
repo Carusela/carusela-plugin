@@ -66,10 +66,8 @@ and send the owner there: the Sales page at its `admin_url` (from `get_sales_pag
 `preview_sales_page`; null while the club has no address yet) and at its `entry_url` once it is
 live, and every step and the Thank You in the Funnel editor's preview at `admin_path` (from
 `get_sales_funnel` or `preview_sales_funnel`), a path on the club's own address that shows the
-saved draft, so save with `edit_sales_funnel_draft` first. Automated HTML measurements from
-`write-sales-pages` may open a local file or use an isolated local server. Never use a local copy
-as the owner's preview or as proof of checkout, video or funnel-bar behavior: it has none of
-Carusela's integrations. Check those inside Carusela after saving the draft.
+saved draft, so save with `edit_sales_funnel_draft` first. Check the checkout target, videos and
+funnel bar in that hosted preview before reporting what worked.
 
 **Never send half a document.** Both `edit_sales_page_draft` and `edit_sales_funnel_draft`
 replace the whole draft. A step whose `content` you leave out loses its authored copy, and an
@@ -266,21 +264,23 @@ through the publish below. Once an external page is published:
 
 ```
 get_sales_page_external_integration  { page_id }
-  -> checkout_url, snippets (HTML, React, Next.js), claude_code_instructions, connection
+  -> checkout_url, published_external_url, connection
 ```
 
-The buy link on the club's site is an ordinary `<a href="{checkout_url}">` in the same window,
-never an iframe, popup, form post or script, and the snippets forward the campaign parameters.
-When you can edit the club's site in this session, follow `claude_code_instructions` and deploy it
-with the site's own tooling. `connection` shows the result of the last link test: a person starts
-it on the page's admin screen, then clicks the buy link on the club's site in the same browser. An
-ordinary buyer's click is not detected on its own.
+Check that `published_external_url` matches the external page the owner selected and that
+`checkout_url` is an HTTPS checkout on the selected club's public host, at
+`/checkout/sales/<entry-id>`. Give the website owner this checkout address to use as the
+destination of their existing buy link, in the same window. The destination can carry the
+campaign's utm_source, utm_medium, utm_campaign, utm_content, utm_term and fbclid.
+Carusela does not need access to their website repository or deployment account.
+To test the connection, the owner starts the link test on the Sales page's admin screen
+and clicks the external buy link in the same browser. Read `connection` for the result.
 
 #### A designed page
 
 When the owner wants their own design rather than blocks (a long page, their own layout, many
-images), load `write-sales-pages` with `page_type: "sales"` before writing it. Fetch the
-private method through MCP, then return here to upload one HTML page:
+images), load `write-sales-pages` with `page_type: "sales"` before writing it. Use
+the server renderer and its page hash when appropriate. For custom HTML, upload one document:
 
 ```
 save_sales_funnel_page  { page_id, html }  -> page_sha256
@@ -311,7 +311,8 @@ Uploading needs the `commerce` capability; editing the draft needs `content_edit
 
 **Images for a page.** Every image a designed Sales page, step or Thank You shows, and a share
 image you upload for `seo.ogImageUrl`, goes up through the two calls that strip its metadata,
-because a photo's GPS location would otherwise be public:
+because a photo's GPS location would otherwise be public. For a local file, use the direct upload
+checks in [club-orientation](../club-orientation/SKILL.md#files-and-accounts):
 
 ```
 attach_media  { action: "stage_upload", filename, image_surface }  -> staged_path, upload_url, upload_headers?
@@ -393,9 +394,9 @@ The draft is `{ orderBumps, steps, thankYou }`:
 **A designed step or Thank You.** Before authoring the page, load `write-sales-pages` with
 `page_type: "upsell"`, `"downsell"` or `"thank_you"`, matching the page. A Thank You uses shared
 design guidance and keeps Carusela's receipt and purchase-access action; it does not borrow an
-Upsell or Downsell copy framework. Write the page, or take the HTML the owner gives you,
-then upload it with `save_sales_funnel_page` (the same `page_id`, size limit and sandbox as a designed
-Sales page) and put the returned hash on the step's `content.pageSha256` or on
+Upsell or Downsell copy framework. Render it on the server, or upload the owner-approved HTML
+with `save_sales_funnel_page` (the same `page_id`, size limit and sandbox as a designed Sales
+page). Put the resulting hash on the step's `content.pageSha256` or on
 `thankYou.pageSha256`, keeping every other field of the draft. The page is shown above a fixed
 Carusela bar: on a step the bar carries the price, the terms and the accept and decline buttons; on
 the Thank You it carries the receipt and the button into the purchase. Design the page with that
