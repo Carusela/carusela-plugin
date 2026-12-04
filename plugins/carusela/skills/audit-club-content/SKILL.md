@@ -36,8 +36,8 @@ Compare `total` against `published` for every type. Anything with a gap has draf
 
 Then the reason for the gap, which is not the same for every type:
 
-- **recordings and tutorials are created as drafts.** If a batch was imported and never
-  published, this is why.
+- **recordings and tutorials are created as drafts on a launched club.** If a batch was imported
+  after Launch and never published, this is why. Before Launch they are created live.
 - **guides and AI agents are created live.** A gap here means somebody unpublished on purpose.
 - **groups have no published state at all.** `is_private` is their only axis.
 

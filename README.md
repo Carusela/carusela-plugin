@@ -53,17 +53,24 @@ Claude conversation. People with audit access can review club activity with `get
 
 - **Changes members see immediately.** `update_club_copy` publishes wording and mentor settings.
   `preview_design_change` publishes the design in the same call. Changing access or content
-  visibility can affect existing members immediately.
+  visibility can affect existing members immediately. A community post is published at once and
+  notifies members: a bell notice, and for a group post an email to the group's subscribers about
+  ten minutes later.
 - **Drafts and publication.** Sales pages and funnels have draft and publish tools. Publishing a
   funnel also publishes its page by default. Offers, tiers and coupon changes can be staged and
   applied together. Deleting or archiving a coupon takes effect when confirmed. A funnel A/B test
   can start in one call, and ending it with a winner publishes that version immediately.
 - **Email and imports.** Before sending a campaign or member invitations, Claude shows the
   recipient count for your approval. Publishing a recording asks whether to notify members, and
-  notifying sends them a bell notice and an email. For a Rav Messer mailing list, choose the source export and
+  notifying sends them a bell notice and an email. Publishing a draft course on a launched club
+  asks the same. A course dated to open later notifies its
+  holders when it opens unless that notice is switched off. For a Rav Messer mailing list, choose the source export and
   the destination club. You can upload the CSV through the club admin. Claude can then show the
   staged counts, rejection reasons and list changes. Activating that upload requires your approval.
-  Activation can change who qualifies for a scheduled campaign.
+  Activation sends nothing by itself, but the people it adds are then reached by campaigns already
+  scheduled to their lists and by the club's active series, without a new recipient count.
+- **Help questions.** A question the help cannot answer may be noted on your Carusela support
+  timeline, where the Carusela team reads it.
 - **Payments.** An authorized account can request a refund for an existing purchase or subscription
   charge. Carusela records the request and sends it to the club's CardCom terminal for processing.
   A pending request still needs confirmation from CardCom. Members make purchases at checkout.
@@ -72,8 +79,9 @@ Claude conversation. People with audit access can review club activity with `get
 - **The club's address.** The owner can move the club to a new address on the platform
   (`<label>.carusela.com`). The first call only shows the warning; the move happens on a second,
   confirmed call, and the old address keeps redirecting. A custom domain is not changed here.
-- **Leads.** People with member data access can read a funnel's leads, including email, name and
-  phone.
+- **Leads and lists.** People with member data access can read a funnel's leads, including email,
+  name and phone. The club owner can read the members of the club's mailing lists, with their
+  email addresses.
 
 For a migration involving another source connection, choose the source account and what to copy
 to the selected club. Files you choose to import go to Carusela, including any personal data

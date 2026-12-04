@@ -176,7 +176,8 @@ apply the move first. Read the course back with `get_course_offers` after apply.
 `validUntil` as ISO date-times with an offset (`validUntil` may be null), and `isActive`.
 
 Staging changes nothing live: a new offer, tier or coupon stays unpublished or inactive, and an
-existing live one is untouched until apply.
+existing live one is untouched until apply. The exception is `manage_coupon`'s delete, archive and
+restore: they act at once, after `confirm=true`, with no apply.
 
 Then apply, in the same turn when the owner asked for the change:
 
@@ -534,7 +535,8 @@ keeps the live one. Pass a winner only when the owner named it.
 | `finalize_upload`: publishing the image to cms-images failed | storage refused the clean image; the staged copy is gone | tell the owner the reason it gives; stage again only if it is temporary |
 | a refusal not in this table, the same refusal again after its fix, or something the owner wants that no tool here offers | this surface cannot do it today | never tell the owner it cannot be done: say it is not supported here yet and offer to send it to the Carusela team with `submit_support_request` (see `club-orientation`, Asking the team) |
 
-Every call, refused or not, lands in `get_audit_log` with `source: "mcp"`.
+Calls, refused or not, are recorded in `get_audit_log` with `source: "mcp"`. The record is best
+effort: a failed audit write is not retried, so an absent entry does not prove nothing happened.
 
 ## When you are done
 

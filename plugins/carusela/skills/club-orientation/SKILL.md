@@ -65,8 +65,10 @@ and the refusal names the retired argument. Call again without it, after reading
 state.
 
 Some actions have additional owner decisions. Sending to real people, including member access
-invites, needs agreement to the recipient count. The owner must review and approve a migration
-plan before starting it. Unresolved review items are handled in the club admin.
+invites, needs agreement to the recipient count. Show the owner a migration plan's decision counts and
+warnings before starting it: `start_migration_import` records the owner's approval and starts the
+import in one call, so call it only on their yes. Unresolved review items are handled in the club
+admin.
 Activating staged newsletter contacts or an uploaded mailing file needs the owner's agreement
 to the previewed counts. Show a support request's title and description before filing it.
 For a deletion that takes `confirm`, call it first without confirmation, show the affected
@@ -130,7 +132,7 @@ Three read-only calls. They cost nothing and they answer most of what you were a
 | Build a Sales page and its Funnel | see `build-sales-funnel` |
 | Refund a member's purchase or subscription charge | `list_club_purchases`, then `refund_member_purchase` |
 | See what has been done | `get_audit_log` |
-| Ask how Carusela works, where a setting is, or whether something is supported or coming | `search_carusela_help` first, before answering from memory; it needs no club (see `onboard-to-carusela`) |
+| Ask how Carusela works, where a setting is, or whether something is supported or coming | `search_carusela_help` first, before answering from memory; it needs no club, and a question with no answer may be noted on the owner's support timeline (see `onboard-to-carusela`) |
 | Ask the Carusela team for something no tool and no admin screen does, or report something broken | `submit_support_request` (see Asking the team below) |
 
 ## The three rings, in one paragraph each
@@ -172,7 +174,8 @@ same turn when the owner asked for the change:
 
 1. **Stage.** `manage_offer`, `manage_membership_tier` and `manage_coupon` each take the
    complete desired values, never a patch, plus a `request_id` you reuse on a retry. Staging
-   changes nothing a member can see: a new resource stays unpublished or inactive, and an
+   changes nothing a member can see (except `manage_coupon`'s delete, archive and restore, which
+   act at once once confirmed): a new resource stays unpublished or inactive, and an
    existing live one is untouched until apply. To revise a staged draft, pass its `draft_id`
    with its exact `expected_revision`; `get_commerce_changes` lists your open drafts. If the owner
    decides against a staged change, `abandon_commerce_change` takes it back.
@@ -221,14 +224,23 @@ that is not in it, offer to ask the team (see Asking the team below).
 
 - Charge a member, or connect or change the payment terminal (refunds are possible:
   `refund_member_purchase`)
-- Email real people without the owner's yes to the recipient count, run a migration import
-  the owner has not approved in the admin, or activate staged contacts the owner has not agreed to
+- Send a mailing campaign or member access invites before showing the owner the recipient count,
+  start a migration import without the reviewed plan's exact hashes, or activate a mailing upload or
+  staged contacts without the digest the owner reviewed
 - Switch a feature flag
 - Reorder the navigation rail
 - Touch a repository, a deployment, DNS records or a custom domain. The club's own address on the
   platform is the exception: `change_club_address` moves it, owner only, after the owner confirms
   its warning
-- Read a member's contact details outside the member tools that hold the `member_pii` capability
+- Read contact details on a seat without member data access: member, lead and course-member
+  tools need the `member_pii` capability, mailing list members are the owner's
+  (`mailing_lists`), and `list_course_completions` gives finishers' names and emails only to a
+  seat that also holds `member_pii`
+
+Some writes do reach members at once, so say so before the call: a community post notifies
+members as soon as it is published (a group post emails the group's subscribers about ten minutes
+later), publishing a course or a recording asks whether to notify members, and a course dated to
+open later notifies its holders when it opens unless `notify_on_release` is off.
 
 Each has a real door: the admin payments tab for the terminal, the owner's yes to the recipient
 count for an email, the admin screen for a migration plan, the features tab for flags, the admin
@@ -312,7 +324,9 @@ can read the preview counts.
    and the `digest` from that read, never one you computed. While `done` is false, call again with
    `activation.digest`, without asking the owner again. If the digest no longer matches while the
    upload is still staging, read again, show the new counts and ask again. Activation sends
-   nothing to anyone.
+   nothing by itself, but everyone it grants consent to is then reached, with no new recipient
+   count, by a campaign already scheduled to their lists and by the club's active series. Tell the
+   owner that before they say yes.
 5. **Report** the activation counts from the reviewed upload's receipt. `cancel_mailing_upload` drops an upload that was not
    activated, only when the owner asks.
 

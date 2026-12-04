@@ -26,7 +26,9 @@ only what no tool holds.
 owns that job, which carries the rules for it. Load that skill and let it make the call.
 
 **Never put the owner's business details into a help question or a support request they did not
-see.** A help question is a question about the product, in general terms. Client names, prices
+see.** A help question is a question about the product, in general terms. When the help has no
+answer, the question as sent may be noted on the owner's Carusela support timeline, where the
+Carusela team reads it. Client names, prices
 the owner quoted you and member details stay out of it.
 
 ## Step 1: read the club before you say anything about it
