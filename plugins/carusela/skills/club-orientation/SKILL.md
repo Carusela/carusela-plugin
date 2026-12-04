@@ -225,7 +225,9 @@ that is not in it, offer to ask the team (see Asking the team below).
   the owner has not approved in the admin, or activate staged contacts the owner has not agreed to
 - Switch a feature flag
 - Reorder the navigation rail
-- Touch a repository, a deployment, DNS or a domain
+- Touch a repository, a deployment, DNS records or a custom domain. The club's own address on the
+  platform is the exception: `change_club_address` moves it, owner only, after the owner confirms
+  its warning
 - Read a member's contact details outside the member tools that hold the `member_pii` capability
 
 Each has a real door: the admin payments tab for the terminal, the owner's yes to the recipient
