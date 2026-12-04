@@ -48,7 +48,8 @@ Claude conversation. People with audit access can review club activity with `get
   applied together. Deleting or archiving a coupon takes effect when confirmed. A funnel A/B test
   can start in one call, and ending it with a winner publishes that version immediately.
 - **Email and imports.** Before sending a campaign or member invitations, Claude shows the
-  recipient count for your approval. For a Rav Messer mailing list, choose the source export and
+  recipient count for your approval. Publishing a recording asks whether to notify members, and
+  notifying sends them a bell notice and an email. For a Rav Messer mailing list, choose the source export and
   the destination club. You can upload the CSV through the club admin. Claude can then show the
   staged counts, rejection reasons and list changes. Activating that upload requires your approval.
   Activation can change who qualifies for a scheduled campaign.
@@ -57,6 +58,11 @@ Claude conversation. People with audit access can review club activity with `get
   A pending request still needs confirmation from CardCom. Members make purchases at checkout.
 - **Images.** Carusela can generate a cover for a course or other supported content and attach it to
   that item. Cover generation can use the club's credits.
+- **The club's address.** The owner can move the club to a new address on the platform
+  (`<label>.carusela.com`). The first call only shows the warning; the move happens on a second,
+  confirmed call, and the old address keeps redirecting. A custom domain is not changed here.
+- **Leads.** People with member data access can read a funnel's leads, including email, name and
+  phone.
 
 For a migration involving another source connection, choose the source account and what to copy
 to the selected club. Files you choose to import go to Carusela, including any personal data
