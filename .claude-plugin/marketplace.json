@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Manage courses, memberships and mailing lists in a Carusela club from Claude Code.",
-    "version": "1.7.35"
+    "version": "1.7.36"
   },
   "plugins": [
     {
       "name": "carusela",
       "source": "./plugins/carusela",
-      "description": "Import Rav Messer lists, manage courses, and publish club pages with your Carusela permissions. Branding edits go live immediately. The owner can change the club's address after a confirmation step. Authorized users can read member and lead contact details, email members after approving the recipient count, and refund eligible purchases.",
-      "version": "1.7.35",
+      "description": "Import Rav Messer lists, manage courses, and publish club pages with your Carusela permissions. Branding edits and community posts go live immediately, and posts notify members. The owner can change the club's address after a confirmation step. Authorized users can read member, lead and mailing list contact details, send mailings after seeing the recipient count, and refund eligible purchases.",
+      "version": "1.7.36",
       "category": "productivity",
       "tags": ["carusela", "club", "mcp", "courses", "hebrew", "membership"]
     }

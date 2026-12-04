@@ -479,7 +479,9 @@ content with no cover that `generate_missing_covers` would; offer a request to t
 only for what the studio does not do.
 
 Generation runs on the club's AI key, which is Carusela's unless the owner has set their own in
-admin > integrations. Either way it is counted against the club's daily cover limit.
+admin > integrations. On Carusela's key each cover counts against the monthly cover credit of the
+club's package; on the club's own key, or with no credit, against the club's daily cover limit.
+Every generation is recorded as AI usage.
 
 Start with a dry run. Its `club_launched` field decides everything below:
 
@@ -487,8 +489,9 @@ Start with a dry run. Its `club_launched` field decides everything below:
 generate_missing_covers  dry_run: true
 ```
 
-**Before Launch, do not ask.** A club with no covers is a club of grey cards, and there is nobody
-to show them to yet. Finish every pre-launch batch of content by closing the cover backlog:
+**Before Launch, ask once for the whole backlog.** A club with no covers is a club of grey cards,
+and there is nobody to show them to yet. Tell the owner how many items have no cover and that
+each one uses the package's cover credit, and on their yes close the backlog:
 
 ```
 generate_missing_covers  limit: 5
