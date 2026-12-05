@@ -10,8 +10,9 @@ description: Build and publish a Carusela Sales page and its Funnel (Order bumps
 **Never put live what the owner did not ask for.** These tools change what a buyer meets, and
 each one applies in the call itself: `apply_commerce_changes`, `publish_sales_page`,
 `rollback_sales_page`, `publish_sales_funnel`, `rollback_sales_funnel`,
-`start_sales_funnel_experiment` and `end_sales_funnel_experiment`. There is no token, no draft to
-approve and no second call. The owner asking for the change is the approval, so when they asked
+`start_sales_funnel_experiment` and `end_sales_funnel_experiment`. There is no token and no draft
+to approve, though a tool can refuse and name what it needs first (a draft course that would
+notify members, an owner-only field). The owner asking for the change is the approval, so when they asked
 for the page to go live, publish it in the same turn; do not stop to ask "should I publish?". When
 the request leaves a price, a coupon or a test's winner open, ask for that value: a price you
 invented is a price a buyer pays.
