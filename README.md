@@ -134,7 +134,7 @@ Claude conversation. People with audit access can review club activity with `get
   none is not in a club's log.
 - **Usage analytics.** Each call also carries a short description of your goal, which Claude is
   asked to write without names, contact details or input values. Carusela removes email
-  addresses, links and credentials from it, cuts it to 500 characters and sends it to its
+  addresses, long numbers, credentials and the query part of links from it, cuts it to 500 characters and sends it to its
   analytics provider, PostHog, with the tool name, the club, the client's name and how long
   the call took, and the names of the inputs used. Input values and results are not sent to
   PostHog.
