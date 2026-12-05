@@ -178,7 +178,7 @@ apply the move first. Read the course back with `get_course_offers` after apply.
 
 Staging changes nothing live: a new offer, tier or coupon stays unpublished or inactive, and an
 existing live one is untouched until apply. The exception is `manage_coupon`'s delete, archive and
-restore: they act at once, after `confirm=true`, with no apply.
+restore: they act at once with no apply, delete and archive after `confirm=true`, restore without it.
 
 Then apply, in the same turn when the owner asked for the change:
 
@@ -193,7 +193,7 @@ staging, refuses all of it and nothing is applied. It never charges anybody.
 
 Tell the owner what went live: every price, interval, trial, instalment count, coupon and access
 level, and the price-change effects the result lists for an existing offer (new buyers pay the new
-price at once, active subscribers keep the old price until their next renewal, past orders do not
+price at once, active subscribers keep the plan and price they joined at, past orders do not
 change).
 
 To undo, stage the previous values with the same `manage_` tool and apply them the same way. A
