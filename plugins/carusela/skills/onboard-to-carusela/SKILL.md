@@ -22,7 +22,8 @@ it". If no entry mentions it, you do not know, and you say so.
 tiers, mentor, payment connection and sales pages are all readable. Read them, then ask the owner
 only what no tool holds.
 
-**Never write from this skill.** It orients and routes. Every change goes through the skill that
+**Never change the club from this skill.** It orients and routes; the one write it can cause is
+the help note below, outside the club. Every change goes through the skill that
 owns that job, which carries the rules for it. Load that skill and let it make the call.
 
 **Never put the owner's business details into a help question or a support request they did not
@@ -44,7 +45,8 @@ get_club_overview             -> how much of each content type exists, published
 - **More than one comes back** and the owner has not said which: ask, once, by name.
 - **One comes back:** use its `id` as `club_id` on every later call.
 
-Then the reads that fill in the rest. Each is read-only:
+Then the reads that fill in the rest. Each only reads, and `manage_mentor_faq` is called with
+`list` alone (its other actions change the FAQ):
 
 | Setup stage | What to read | What tells you where it stands |
 |---|---|---|

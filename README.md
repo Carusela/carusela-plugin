@@ -60,10 +60,10 @@ Claude conversation. People with audit access can review club activity with `get
   funnel also publishes its page by default. Offers, tiers and coupon changes can be staged and
   applied together. Deleting or archiving a coupon takes effect when confirmed. A funnel A/B test
   can start in one call, and ending it with a winner publishes that version immediately.
-- **Email and imports.** Scheduling a campaign and sending member invitations need the recipient
-  count you approved: a call without it sends nothing and returns the count. A scheduled campaign counts its lists
+- **Email and imports.** Scheduling a campaign, activating a series or editing an active one, and
+  sending member invitations need the recipient count you approved: a call without it sends nothing and returns the count. A scheduled campaign counts its lists
   again when it sends, so people added in between are included. Publishing a recording asks whether to notify members, and
-  notifying sends them a bell notice and an email. Publishing a draft course on a launched club
+  notifying sends them a bell notice and an email and adds a home page announcement. Publishing a draft course on a launched club
   asks the same. A course dated to open later notifies its
   holders when it opens unless that notice is switched off. For a Rav Messer mailing list, choose the source export and
   the destination club. You can upload the CSV through the club admin. Claude can then show the
@@ -78,28 +78,37 @@ Claude conversation. People with audit access can review club activity with `get
   charge. Carusela records the request and sends it to the club's CardCom terminal for processing.
   A pending request still needs confirmation from CardCom. When CardCom confirms a refund of a
   membership's first period, the membership is cancelled and its access closed at once. For a
-  subscription charge you choose whether the membership ends. A paid purchase held for a
+  subscription charge you choose whether the membership ends, and that choice applies at once,
+  even while the refund waits for CardCom or if it fails. A paid purchase held for a
   signed-out buyer can be released to the account matching the email they typed. Members make
   purchases at checkout; no tool charges a member's card.
 - **Images.** Carusela can generate a cover for a course or other supported content and attach it to
-  that item. Cover generation can use the club's credits.
+  that item. The cover is made by OpenAI from the item's title and description, on the club's own
+  OpenAI key or Carusela's, and counts against the club's credits or a daily limit. Setting a
+  presenter photo turns cover generation on and uses that photo.
 - **The club's address.** The owner can move the club to a new address on the platform
   (`<label>.carusela.com`). The first call only shows the warning; the move happens on a second,
   confirmed call, and the old address keeps redirecting. A custom domain is not changed here.
 - **Leads and lists.** People with member data access can read a funnel's leads, including email,
-  name and phone. The club owner can read the members of the club's mailing lists, with their
-  email addresses.
+  name and phone, and a course's members and finishers with their emails. The club owner can read
+  the members of the club's mailing lists and its mailing consent records, with email addresses.
+  Adding someone to a list or tag can start an active email series for them; that also needs the
+  approved recipient count.
 - **Members and access.** Authorized accounts can grant or revoke course access for members,
   waive or require an entry payment, suspend a member, and change a member's email, which signs
   them out of every device without a message to them. Imported members are created without an
   email to them.
-- **Deletions.** Courses, lessons, library items, events, groups, categories, draft campaigns,
-  community posts and member comments can be deleted. Deleting a post also removes its comments
-  and reactions. Most deletes show what would go first and need a second, confirmed call.
+- **Deletions.** Courses, lessons, quizzes (with members' answers), library items, events, groups,
+  categories, announcements, mentor FAQ entries, cohorts, draft campaigns, series steps, staged
+  uploads, community posts and member comments can be deleted. Deleting a post also removes its
+  comments and reactions. Some deletes, such as a lesson, show what would go first and need a
+  second, confirmed call; others, such as a draft campaign or a series step, take effect in one
+  call and cannot be undone.
 - **Mailing consent.** Importing contacts, activating an uploaded list or staged contacts records
   marketing consent on your own attestation that these people agreed at the source. Activation
   sends nothing by itself.
-- **Audit.** Calls that act on a club are recorded in that club's audit log.
+- **Audit.** Tool calls on a club, reads and refused calls included, are recorded in that club's
+  audit log. A help search or a support request made with no club is not in a club's log.
 
 For a migration involving another source connection, choose the source account and what to copy
 to the selected club. Files you choose to import go to Carusela, including any personal data

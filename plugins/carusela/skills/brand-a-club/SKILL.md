@@ -8,8 +8,8 @@ description: Change a Carusela club's colours, logo, favicon, apple icon and soc
 ## What this skill forbids
 
 **Never publish design the owner did not ask for.** `preview_design_change` publishes in the
-call itself: the change is live for members when the result comes back. There is no token, no
-draft to approve and no second call. The owner asking for the change is the approval, so make the
+call itself: the change is live for members when the result comes back. There is no token and no
+draft to approve. The owner asking for the change is the approval, so make the
 call in the same turn and send only the fields the request covers. When the request leaves the
 values open ("make it look warmer"), choosing them is part of the job; tell the owner which
 colours you chose and why.
@@ -34,7 +34,8 @@ Read `get_config` first, and keep that read: it is what you send back to undo.
   the admin brand or home screen, `get_config` shows it, and `preview_design_change` publishes it
   together with your fields. Both appear in the same `changes`. Tell the owner which lines came
   from the admin draft.
-- **Nothing to change answers `already_live`** and writes nothing, so a repeated call is safe.
+- **Nothing to change answers `already_live`** without a new publish (it may repair how the club
+  serves the live design), so a repeated call is safe.
 - **`publish_design` takes no argument.** It publishes a draft somebody saved in the admin brand
   or home screen. Call it only when the owner asks for that admin draft to go live.
 
