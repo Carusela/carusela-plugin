@@ -22,8 +22,8 @@ it". If no entry mentions it, you do not know, and you say so.
 tiers, mentor, payment connection and sales pages are all readable. Read them, then ask the owner
 only what no tool holds.
 
-**Never change the club from this skill.** It orients and routes; the one write it can cause is
-the help note below, outside the club. Every change goes through the skill that
+**Never change the club from this skill.** It orients and routes; the writes it can cause are
+the help note below and, after the owner's yes, a support request, both read by the Carusela team. Every change goes through the skill that
 owns that job, which carries the rules for it. Load that skill and let it make the call.
 
 **Never put the owner's business details into a help question or a support request they did not

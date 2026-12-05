@@ -510,7 +510,8 @@ agreed.
 A batch can end on `stopped_reason` before it runs out of items:
 
 - **`cover_generation_disabled`**: the club switched this off. Point the owner at
-  admin > integrations > cover generation and stop; nothing else here can turn it back on.
+  admin > integrations > cover generation and stop; nothing else here turns it back
+  on except setting a presenter photo, which does and starts covers on the club's credits.
 - **`openai_key_missing`**: the club has no AI key it can use. Carusela's platform key normally
   covers this, so seeing it means the club is set to use its own and has not got one on file. The
   owner either clears that setting or adds their key in admin > integrations. There is nowhere in

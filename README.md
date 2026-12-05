@@ -70,10 +70,12 @@ Claude conversation. People with audit access can review club activity with `get
   staged counts, rejection reasons and list changes. Activating that upload requires your approval.
   Activation sends nothing by itself, but the people it adds are then reached by campaigns already
   scheduled to their lists and by the club's active series, without a new recipient count.
-- **Help questions and support.** A question the help cannot answer may be noted on your Carusela
-  support timeline, where the Carusela team reads it. Email addresses, links and club names are
-  removed from it first; a person's name is not. Before filing a support request, Claude shows you
-  its title and description; filing sends them to the Carusela team.
+- **Help questions and support.** A question the help cannot answer may be noted, as Claude sent
+  it, on your Carusela support timeline, where the Carusela team reads it. A copy with email
+  addresses, links, long numbers and club names removed, and nothing about who asked, may also be
+  offered to the team as a question to answer; a person's name is not removed from either. Before
+  filing a support request, Claude shows you its title and description; filing sends them to the
+  Carusela team.
 - **Payments.** An authorized account can request a refund for an existing purchase or subscription
   charge. Carusela records the request and sends it to the club's CardCom terminal for processing.
   A pending request still needs confirmation from CardCom. When CardCom confirms a refund of a
@@ -83,32 +85,40 @@ Claude conversation. People with audit access can review club activity with `get
   signed-out buyer can be released to the account matching the email they typed. Members make
   purchases at checkout; no tool charges a member's card.
 - **Images.** Carusela can generate a cover for a course or other supported content and attach it to
-  that item. The cover is made by OpenAI from the item's title and description, on the club's own
-  OpenAI key or Carusela's, and counts against the club's credits or a daily limit. Setting a
-  presenter photo turns cover generation on and uses that photo.
+  that item. OpenAI makes the cover from the item's title and description and, when the club has
+  one, its presenter photo, on the club's own OpenAI key or Carusela's, and it counts against the
+  club's credits or a daily limit. Setting a presenter photo turns cover generation on and starts
+  covers for the club's courses that have no card image, using the club's credits, without a
+  separate count or approval.
 - **The club's address.** The owner can move the club to a new address on the platform
   (`<label>.carusela.com`). The first call only shows the warning; the move happens on a second,
   confirmed call, and the old address keeps redirecting. A custom domain is not changed here.
 - **Leads and lists.** People with member data access can read a funnel's leads, including email,
-  name and phone, and a course's members and finishers with their emails. The club owner can read
-  the members of the club's mailing lists and its mailing consent records, with email addresses.
-  Adding someone to a list or tag can start an active email series for them; that also needs the
-  approved recipient count.
+  name and phone, a course's members and finishers with their emails, and the club's mailing
+  consent records. The club owner can read the members of the club's mailing lists with their
+  email addresses, and the owner and admins can download an audience as a CSV of addresses and
+  names. Adding someone
+  to a list or tag can start an active email series for them; that also needs the approved
+  recipient count.
 - **Members and access.** Authorized accounts can grant or revoke course access for members,
   waive or require an entry payment, suspend a member, and change a member's email, which signs
   them out of every device without a message to them. Imported members are created without an
   email to them.
-- **Deletions.** Courses, lessons, quizzes (with members' answers), library items, events, groups,
-  categories, announcements, mentor FAQ entries, cohorts, draft campaigns, series steps, staged
-  uploads, community posts and member comments can be deleted. Deleting a post also removes its
-  comments and reactions. Some deletes, such as a lesson, show what would go first and need a
-  second, confirmed call; others, such as a draft campaign or a series step, take effect in one
-  call and cannot be undone.
+- **Deletions.** Courses, chapter subtitles and images, lessons, quizzes (with members' answers), library items, events,
+  groups, categories, announcements, mentor FAQ entries, cohorts, email templates, marketing
+  images, draft campaigns, series steps, staged uploads, community posts and member comments can
+  be deleted. Deleting a post also removes its comments, reactions, saves, attachments and poll,
+  and takes back the points it earned. Some deletes, such as a lesson or a draft campaign, show
+  what would go first and need a second, confirmed call; others, such as a staged upload or a
+  series step, take effect in one call and cannot be undone.
+- **Stopped mailings.** When the club's mailing was stopped, resuming it permanently cancels the
+  one-off campaigns that were held and skips the series steps people were waiting on.
 - **Mailing consent.** Importing contacts, activating an uploaded list or staged contacts records
   marketing consent on your own attestation that these people agreed at the source. Activation
   sends nothing by itself.
 - **Audit.** Tool calls on a club, reads and refused calls included, are recorded in that club's
-  audit log. A help search or a support request made with no club is not in a club's log.
+  audit log. A help search from an account with several clubs that names none is not in a club's
+  log.
 
 For a migration involving another source connection, choose the source account and what to copy
 to the selected club. Files you choose to import go to Carusela, including any personal data
