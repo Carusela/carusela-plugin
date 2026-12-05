@@ -74,11 +74,8 @@ For each one, check whether anything actually carries it:
 - **recordings, tutorials and guides** join by carrying the category's **exact name** in `tags`.
   A near miss attaches nothing and looks fine from both sides.
 
-The cheap way to see the truth: `manage_category action: "delete"` **without** `confirm`. It
-refuses and reports the usage count across the whole pool. It is a read that looks like a write,
-and it is the only place the counts surface.
-
-Do not pass `confirm: true` while auditing.
+The cheap way to see the truth: `manage_category action: "list"`. It reports a usage count per
+category across the whole pool, so an empty one is visible. Never call `delete` while auditing.
 
 ### 4. Videos with no poster frame
 

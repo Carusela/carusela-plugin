@@ -505,7 +505,9 @@ the owner watches the cards fill in instead of waiting for a final count.
 **After Launch, ask once.** There the covers are appearing in front of members and the spend is a
 decision somebody should make on purpose. Tell the owner how many items have no cover and what it
 costs, ask, and generate nothing until they say go. Then the same loop, at whatever `limit` they
-agreed.
+agreed. `manage_course` also registers missing covers for a course and its chapters when it creates
+the course or writes lesson content, so after Launch pass `generate_covers: false` on those calls
+until the owner says go.
 
 A batch can end on `stopped_reason` before it runs out of items:
 

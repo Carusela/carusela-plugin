@@ -45,8 +45,8 @@ get_club_overview             -> how much of each content type exists, published
 - **More than one comes back** and the owner has not said which: ask, once, by name.
 - **One comes back:** use its `id` as `club_id` on every later call.
 
-Then the reads that fill in the rest. Each only reads, and `manage_mentor_faq` is called with
-`list` alone (its other actions change the FAQ):
+Then the reads that fill in the rest. None of these calls changes the club: `manage_mentor_faq` is
+called with `list` alone, since its other actions change the FAQ:
 
 | Setup stage | What to read | What tells you where it stands |
 |---|---|---|
