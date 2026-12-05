@@ -60,8 +60,9 @@ Claude conversation. People with audit access can review club activity with `get
   funnel also publishes its page by default. Offers, tiers and coupon changes can be staged and
   applied together. Deleting or archiving a coupon takes effect when confirmed. A funnel A/B test
   can start in one call, and ending it with a winner publishes that version immediately.
-- **Email and imports.** Before sending a campaign or member invitations, Claude shows the
-  recipient count for your approval. Publishing a recording asks whether to notify members, and
+- **Email and imports.** Scheduling a campaign and sending member invitations need the recipient
+  count you approved: the tool refuses the call without it. A scheduled campaign counts its lists
+  again when it sends, so people added in between are included. Publishing a recording asks whether to notify members, and
   notifying sends them a bell notice and an email. Publishing a draft course on a launched club
   asks the same. A course dated to open later notifies its
   holders when it opens unless that notice is switched off. For a Rav Messer mailing list, choose the source export and
@@ -69,11 +70,17 @@ Claude conversation. People with audit access can review club activity with `get
   staged counts, rejection reasons and list changes. Activating that upload requires your approval.
   Activation sends nothing by itself, but the people it adds are then reached by campaigns already
   scheduled to their lists and by the club's active series, without a new recipient count.
-- **Help questions.** A question the help cannot answer may be noted on your Carusela support
-  timeline, where the Carusela team reads it.
+- **Help questions and support.** A question the help cannot answer may be noted on your Carusela
+  support timeline, where the Carusela team reads it. Email addresses, links and club names are
+  removed from it first; a person's name is not. A support request you approve sends its title and
+  description to the Carusela team.
 - **Payments.** An authorized account can request a refund for an existing purchase or subscription
   charge. Carusela records the request and sends it to the club's CardCom terminal for processing.
-  A pending request still needs confirmation from CardCom. Members make purchases at checkout.
+  A pending request still needs confirmation from CardCom. When CardCom confirms a refund of a
+  membership's first period, the membership is cancelled and its access closed at once. For a
+  subscription charge you choose whether the membership ends. A paid purchase held for a
+  signed-out buyer can be released to the account matching the email they typed. Members make
+  purchases at checkout; no tool charges a card.
 - **Images.** Carusela can generate a cover for a course or other supported content and attach it to
   that item. Cover generation can use the club's credits.
 - **The club's address.** The owner can move the club to a new address on the platform
@@ -82,6 +89,17 @@ Claude conversation. People with audit access can review club activity with `get
 - **Leads and lists.** People with member data access can read a funnel's leads, including email,
   name and phone. The club owner can read the members of the club's mailing lists, with their
   email addresses.
+- **Members and access.** Authorized accounts can grant or revoke course access for members,
+  waive or require an entry payment, suspend a member, and change a member's email, which signs
+  them out of every device without a message to them. Imported members are created without an
+  email to them.
+- **Deletions.** Courses, lessons, library items, events, groups, categories, draft campaigns,
+  community posts and member comments can be deleted. Deleting a post also removes its comments
+  and reactions. Each delete that takes `confirm` shows what goes first.
+- **Mailing consent.** Importing contacts, activating an uploaded list or staged contacts records
+  marketing consent on your own attestation that these people agreed at the source. Activation
+  sends nothing by itself.
+- **Audit.** Every call made through this connection is recorded in the club's audit log.
 
 For a migration involving another source connection, choose the source account and what to copy
 to the selected club. Files you choose to import go to Carusela, including any personal data
