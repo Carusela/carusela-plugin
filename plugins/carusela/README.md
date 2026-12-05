@@ -94,14 +94,16 @@ Claude conversation. People with audit access can review club activity with `get
   them out of every device without a message to them. Imported members are created without an
   email to them.
 - **Deletions.** Courses, chapter subtitles and images, lessons, quizzes (with members' answers), library items, events,
-  groups, categories, announcements, mentor FAQ entries, cohorts, email templates, marketing
+  groups, categories, announcements, mentor FAQ entries, cohorts, coupons, email templates, marketing
   images, draft campaigns, series steps, staged uploads, community posts and member comments can
   be deleted. Deleting a post also removes its comments, reactions, saves, attachments and poll,
   and takes back the points it earned. Some deletes, such as a lesson or a draft campaign, show
   what would go first and need a second, confirmed call; others, such as a staged upload or a
-  series step, take effect in one call and cannot be undone.
+  series step (on an active series, with the confirmed recipient count), take effect in one call
+  and cannot be undone.
 - **Stopped mailings.** When the club's mailing was stopped, resuming it permanently cancels the
-  one-off campaigns that were held and skips the series steps people were waiting on.
+  one-off campaigns that were held and skips the people already waiting on a series step the
+  stop held.
 - **Mailing consent.** Importing contacts, activating an uploaded list or staged contacts records
   marketing consent on your own attestation that these people agreed at the source. Activation
   sends nothing by itself.
