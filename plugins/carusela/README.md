@@ -63,8 +63,8 @@ Claude conversation. People with audit access can review club activity with `get
   it, on your Carusela support timeline, where the Carusela team reads it. A copy with email
   addresses, links, long numbers and club names removed, and nothing about who asked, may also be
   offered to the team as a question to answer; a person's name is not removed from either. Before
-  filing a support request, Claude shows you its title and description; filing sends them, with
-  the club's name and address, to the Carusela team by email.
+  filing a support request, Claude shows you its title and description; filing sends them to the
+  Carusela team, who are emailed the title with the club's name and address.
 - **Payments.** An authorized account can request a refund for an existing purchase or subscription
   charge. Carusela records the request and sends it to the club's CardCom terminal for processing.
   A pending request still needs confirmation from CardCom. When CardCom confirms a refund of a
@@ -89,16 +89,17 @@ Claude conversation. People with audit access can review club activity with `get
 - **Leads and lists.** People with member data access can read a funnel's leads, including email,
   name and phone, a course's members and finishers with their emails, and the club's mailing
   consent records. Course registration and cohort member lists, with names and emails, are also
-  open to the club's operations seat, which has no other member data access. The club owner can read the members of the club's mailing lists with their
-  email addresses, and the owner and admins can download an audience as a CSV of addresses and
-  names. Adding someone
-  to a list or tag can start an active email series for them; that also needs the approved
-  recipient count.
+  open to the club's operations seat, which has no other access to member contact details. The
+  club owner can read the members of the club's mailing lists with their email addresses, and the
+  owner and admins can download an audience as a CSV of addresses and names. Adding someone to a
+  list or tag can start an active email series for them; that also needs the approved recipient
+  count.
 - **Members and access.** Authorized accounts can grant or revoke course access for members,
   waive or require an entry payment, suspend a member, and change a member's email, which signs
   them out of every device without a message to them. Imported members are created without an
   email to them. An inbound access link lets an outside sales system open member access with its
-  token; Claude can create, rotate, disable and enable these links but never sees a token.
+  token; Claude can create, update, rotate, disable and enable these links and reopen a revoked
+  grant, but never sees a token.
 - **Deletions.** Courses, chapter subtitles and images, lessons, quizzes (with members' answers), library items, events,
   groups, categories, announcements, mentor FAQ entries, cohorts, coupons, email templates, marketing
   images, draft campaigns, series steps, staged uploads, community posts and member comments can
@@ -114,20 +115,21 @@ Claude conversation. People with audit access can review club activity with `get
   marketing consent on your own attestation that these people agreed at the source. Activation
   sends nothing by itself.
 - **What Carusela records.** Every tool call on a club, reads and refused calls included, is
-  recorded in that club's audit log with the tool, the account, the time, the result and the
-  inputs Claude sent. Long text is cut to 300 characters and long lists to 20 items. Email
+  recorded in that club's audit log with the tool, the account, the time, whether it succeeded,
+  any error with personal data removed, and the inputs Claude sent. Long text is cut to 300 characters and long lists to 20 items. Email
   addresses, phone numbers, ID numbers, passwords, tokens and first, last and full name fields are
   masked; other text, including a name written in another field, is kept. The log is kept, and people with audit
   access in the club can read it. A help search from an account with several clubs that names
   none is not in a club's log.
-- **Usage analytics.** Each call also carries a short description of your goal, which Claude writes
-  without names or contact details. Carusela scrubs it, cuts it to 500 characters and sends it to
-  its analytics provider, PostHog, with the tool name, the club, the client's name and how long
+- **Usage analytics.** Each call also carries a short description of your goal, which Claude is
+  asked to write without names, contact details or input values. Carusela removes email
+  addresses, links and credentials from it, cuts it to 500 characters and sends it to its
+  analytics provider, PostHog, with the tool name, the club, the client's name and how long
   the call took, and the names of the inputs used. Input values and results are not sent to
   PostHog.
-- **Links Carusela fetches.** Importing media from links, copying images from imported mail and
-  staging media files make Carusela's server download those addresses. Attaching a video looks up
-  its details at Bunny, Vimeo or YouTube.
+- **Links Carusela fetches.** Importing media from links, adding a marketing image from a link,
+  copying images from imported mail and staging media files make Carusela's server download those
+  addresses. Attaching a video looks up its details at Bunny or Vimeo.
 
 For a migration involving another source connection, choose the source account and what to copy
 to the selected club. Files you choose to import go to Carusela, including any personal data
