@@ -1,6 +1,6 @@
 ---
 name: seed-club-content
-description: Load a club's courses, recordings, tutorials, guides and AI agents through the Carusela MCP without losing fields or publishing things nobody reviewed. Use when somebody wants to import, migrate, bulk-create or restructure club content, or asks to turn an existing site, syllabus, video library or another course platform (Schooler, Rav Messer, Teachable) into a club, including moving its mail (single mailings and series) from Rav Messer.
+description: Load a club's courses, recordings, tutorials, guides and AI agents through the Carusela MCP without losing fields or publishing things nobody reviewed. Use when somebody wants to import, migrate, bulk-create or restructure club content, or asks to turn an existing site, syllabus, video library or another course platform (Schooler or Teachable) into a club.
 ---
 
 # Seed club content
@@ -67,7 +67,7 @@ member should see, like `חדש`.
 
 ## Moving a club from another platform
 
-When the owner is leaving Schooler, Rav Messer, Teachable or similar, decide first what is moving:
+For a Rav Messer move, start with [migrate-from-rav-messer](../migrate-from-rav-messer/SKILL.md). This section includes the V2 mail adapter steps it links to. For any platform move, decide first what is moving:
 
 - **Content only** (courses, lessons, video links): the tools in this skill. Keep every source id
   out of member-visible fields, as above, and report the id mapping.
@@ -129,7 +129,9 @@ When the owner is leaving Schooler, Rav Messer, Teachable or similar, decide fir
   `import_mailing_contacts`, or `stage_mailing_contacts` in a club that already sends. See
   `club-orientation`.
 - **Mail from Rav Messer** (single mailings and series), when this conversation can also call Rav
-  Messer's own MCP. Never build `mail_series` or `mail_messages` records yourself, and never
+  Messer's own already connected MCP and the owner has authorized transferring these mailing
+  and series records from the named source account to the selected Carusela club. Each service
+  uses its own sign-in. Keep source credentials out of imports. Never build `mail_series` or `mail_messages` records yourself, and never
   rewrite, summarize or reformat a Rav Messer answer: pass each one on as it came, and the server
   builds the records. The mail takes a session of its own: a session that already holds other
   import work (a member file, a bundle, a connected import, staged mailing rows, draft offers or
@@ -156,8 +158,9 @@ When the owner is leaving Schooler, Rav Messer, Teachable or similar, decide fir
      - `unsealed: false`: the session already holds an inventory staged from these parts, and
        nothing in them can change. Cancel the session with `cancel_migration_session` once the
        owner agrees, and send the mail again in a new one.
-     - A document is missing, unreadable or stray: send what it asks for, remove a document sent
-       by mistake or a page past the end of the list with `discard_rav_messer_mail_document`, and
+     - For a missing or unreadable document, match its kind and ID against the selected source's
+       series, message pages and message IDs from steps 2 to 5. Restage that source document.
+       Remove a document sent by mistake or a page past the end of the list with `discard_rav_messer_mail_document`, and
        call it again. The answer lists the first 50 problems; `problem_count` has them all, so call
        it again until none is left. A document that is unreadable, or whose answer had `status` false, is asked
        of Rav Messer again and sent from part 0 with `replace_document: true`.
@@ -290,17 +293,20 @@ again.
 
 ## Uploading a file from disk
 
+Use the file the owner chose and the direct upload checks in
+[club-orientation](../club-orientation/SKILL.md#files-and-accounts).
+
 To upload an image rather than reference a video, use the two calls that strip its metadata,
 because a photo's GPS location would otherwise be public: `attach_media` with
 `action: "stage_upload"`, a filename and the destination as `image_surface` (`course_cover`,
 `chapter_cover`, `lesson_thumbnail`, `library_cover` or `agent_image`), then PUT the bytes to
-the `upload_url` it returns, with the `upload_headers` it returns when there are any and the
-file's `Content-Type` otherwise, then `attach_media` with `action: "finalize_upload"` and the
+the verified `upload_url` with the selected raster file's known image MIME type, or `text/plain`
+for a vector SVG. Reject any extra header or conflicting Content-Type from stage. After a
+successful upload, call `attach_media` with `action: "finalize_upload"` and the
 `staged_path` stage returned, unchanged. Put the `public_url` finalize returns on the row, and
 only then: nothing is published until finalize succeeds. The target is single-use and expires.
 
-This takes PNG, JPEG, GIF, WebP and vector SVG up to 5 MiB; a HEIC photo is refused: HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body. An SVG needs a filename ending in `.svg`: stage then returns
-`upload_headers: {"Content-Type": "text/plain"}`, and a PUT with `image/svg+xml` instead is refused: HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body. Finalize parses the SVG and publishes plain vector markup only. `upload_target` is
+This takes PNG, JPEG, GIF, WebP and vector SVG up to 5 MiB; a HEIC photo is refused: HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body. An SVG needs a filename ending in `.svg` and `Content-Type: text/plain`. A PUT with `image/svg+xml` instead is refused: HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body. Finalize parses the SVG and publishes plain vector markup only. `upload_target` is
 disabled: it refuses with "upload_target is disabled" and names these same steps.
 
 `already_published: true` from finalize is a success: an earlier finalize published that file, so
@@ -312,8 +318,8 @@ it says the read failed:
   re-export it as a fresh PNG or JPEG, then start again at `stage_upload`. If a re-export fails
   the same way, put the file and the reason after the colon in the report.
 - **vector SVG needs a .svg filename**, in that same refusal: when the file really is an SVG, it
-  was staged under another name. Stage it again with a `.svg` filename and PUT it with the
-  returned `upload_headers`.
+  was staged under another name. Stage it again with a `.svg` filename and PUT it with
+  `Content-Type: text/plain`.
 - **the .svg file contains raster bytes**: a PNG or JPEG renamed to `.svg`. Stage it again under
   its real extension.
 - **a reason after the colon that starts with `svg:`**: the SVG holds something finalize will
@@ -473,7 +479,9 @@ content with no cover that `generate_missing_covers` would; offer a request to t
 only for what the studio does not do.
 
 Generation runs on the club's AI key, which is Carusela's unless the owner has set their own in
-admin > integrations. Either way it is counted against the club's daily cover limit.
+admin > integrations. On Carusela's key each cover counts against the monthly cover credit of the
+club's package; on the club's own key, or with no credit, against the club's daily cover limit.
+Every generation is recorded as AI usage.
 
 Start with a dry run. Its `club_launched` field decides everything below:
 
@@ -481,8 +489,9 @@ Start with a dry run. Its `club_launched` field decides everything below:
 generate_missing_covers  dry_run: true
 ```
 
-**Before Launch, do not ask.** A club with no covers is a club of grey cards, and there is nobody
-to show them to yet. Finish every pre-launch batch of content by closing the cover backlog:
+**Before Launch, ask once for the whole backlog.** A club with no covers is a club of grey cards,
+and there is nobody to show them to yet. Tell the owner how many items have no cover and that
+each one uses the package's cover credit, and on their yes close the backlog:
 
 ```
 generate_missing_covers  limit: 5
@@ -496,12 +505,15 @@ the owner watches the cards fill in instead of waiting for a final count.
 **After Launch, ask once.** There the covers are appearing in front of members and the spend is a
 decision somebody should make on purpose. Tell the owner how many items have no cover and what it
 costs, ask, and generate nothing until they say go. Then the same loop, at whatever `limit` they
-agreed.
+agreed. `manage_course` also registers missing covers for a course and its chapters when it creates
+the course or writes lesson content, so after Launch pass `generate_covers: false` on those calls
+until the owner says go.
 
 A batch can end on `stopped_reason` before it runs out of items:
 
 - **`cover_generation_disabled`**: the club switched this off. Point the owner at
-  admin > integrations > cover generation and stop; nothing else here can turn it back on.
+  admin > integrations > cover generation and stop; nothing else here turns it back
+  on except setting a presenter photo, which does and starts covers on the club's credits.
 - **`openai_key_missing`**: the club has no AI key it can use. Carusela's platform key normally
   covers this, so seeing it means the club is set to use its own and has not got one on file. The
   owner either clears that setting or adds their key in admin > integrations. There is nowhere in

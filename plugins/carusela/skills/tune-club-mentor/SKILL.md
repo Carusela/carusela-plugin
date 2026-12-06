@@ -91,8 +91,9 @@ How an entry reaches a member:
 What an entry may say:
 
 - A question up to 300 characters and an answer up to 1500. At most 300 entries per club.
-- **No URL, email address or phone number.** The tool refuses them. Link the entry to the club's
-  content instead; the club's support address lives in its links, not in an answer.
+- **No URL, email address or phone number.** The tool refuses them, except the club's own website
+  exactly as published in its links. Link the entry to the club's content instead; the club's
+  support address lives in its links, not in an answer.
 - No customer names, no details of one person's case, no price or policy the club does not
   actually hold. If the owner is unsure of an answer, leave the entry out.
 
@@ -103,7 +104,9 @@ The flow:
    entry with `id` edits that entry and changes **only the fields it carries**, so correcting an
    answer never resets its access level. Each write returns the next `revision`; pass it to the
    next call when loading more than 100.
-3. `remove` with `expected_revision` and the `ids` to delete. There is no undo.
+3. `remove` with `expected_revision` and the `ids` to delete. The first call without `confirm`
+   shows which entries would go and deletes nothing; delete with `confirm=true` after the owner
+   agrees. There is no undo.
 
 Show the owner the questions and answers before loading them. They are spoken in the club's
 voice.

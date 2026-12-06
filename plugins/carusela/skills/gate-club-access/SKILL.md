@@ -74,7 +74,8 @@ cannot use what they bought, and support absorbs the difference.
 ## Open content on a schedule
 
 Tiers decide **who** gets in. The release schedule decides **when**, for people who already have
-access. It never opens anything to someone without access, and it never takes away what they own.
+access. It never opens anything to someone without access. A change that would close lessons members
+already opened is written only after the owner confirms the count (see below).
 Read the schedule first:
 
 ```
