@@ -121,12 +121,11 @@ Claude conversation. People with audit access can review club activity with `get
   masked; other text, including a name written in another field, is kept. The log is kept, and people with audit
   access in the club can read it. A help search from an account with several clubs that names
   none is not in a club's log.
-- **Usage analytics.** Each call also carries a short description of your goal, which Claude is
-  asked to write without names, contact details or input values. Carusela removes email
-  addresses, long numbers, credentials and the query part of links from it, cuts it to 500 characters and sends it to its
-  analytics provider, PostHog, with the tool name, the club, the client's name and how long
-  the call took, and the names of the inputs used. Input values and results are not sent to
-  PostHog.
+- **Usage analytics.** For each call Carusela sends its analytics provider, PostHog, technical
+  details only: the tool name, the club, the client's name and version, how long the call took,
+  the names of the inputs used and whether it failed, with the error type. No text that you or
+  Claude wrote, no input values and no results are sent to PostHog, and Claude is not asked to
+  describe your goal.
 - **Links Carusela fetches.** Importing media from links, adding a marketing image from a link,
   copying images from imported mail and staging media files make Carusela's server download those
   addresses. Attaching a video looks up its details at Bunny or Vimeo.
