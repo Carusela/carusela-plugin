@@ -44,7 +44,7 @@ Claude conversation. People with audit access can review club activity with `get
   `preview_design_change` publishes the design in the same call. Changing access or content
   visibility can affect existing members immediately. A community post is published at once and
   notifies members: a bell notice, and for a group post an email to the group's subscribers about
-  ten minutes later.
+  ten minutes later. A member named with @ in a post may be notified too.
 - **Drafts and publication.** Sales pages and funnels have draft and publish tools. Publishing a
   funnel also publishes its page by default. Offers, tiers and coupon changes can be staged and
   applied together. Deleting or archiving a coupon takes effect when confirmed. A funnel A/B test
@@ -61,7 +61,7 @@ Claude conversation. People with audit access can review club activity with `get
   scheduled to their lists and by the club's active series, without a new recipient count.
 - **Help questions and support.** A question the help cannot answer may be noted, as Claude sent
   it, on your Carusela support timeline, where the Carusela team reads it. A copy with email
-  addresses, links, long numbers and club names removed, and nothing about who asked, may also be
+  addresses, links and long numbers removed, club names removed where they can be told from ordinary words (best effort), and nothing about who asked, may also be
   offered to the team as a question to answer; a person's name is not removed from either. Before
   filing a support request, Claude shows you its title and description; filing sends them to the
   Carusela team, who are emailed the title with the club's name and address.
@@ -91,12 +91,13 @@ Claude conversation. People with audit access can review club activity with `get
   consent records. Course registration and cohort member lists, with names and emails, are also
   open to the club's operations seat, which has no other access to member contact details. The
   club owner can read the members of the club's mailing lists with their email addresses, and the
-  owner and admins can download an audience as a CSV of addresses and names. Adding someone to a
+  owner and admins can download an audience as a CSV of addresses, names and account and lead ids. Adding someone to a
   list or tag can start an active email series for them; that also needs the approved recipient
   count.
 - **Members and access.** Authorized accounts can grant or revoke course access for members,
   waive or require an entry payment, suspend a member, and change a member's email, which signs
-  them out of every device without a message to them. Imported members are created without an
+  them out of every device, cancels their password and removes a Google sign-in, without a message
+  to them. Imported members are created without an
   email to them. An inbound access link lets an outside sales system open member access with its
   token; Claude can create, update, rotate, disable and enable these links and reopen a revoked
   grant, but never sees a token.
@@ -113,7 +114,8 @@ Claude conversation. People with audit access can review club activity with `get
   stop held.
 - **Mailing consent.** Importing contacts, activating an uploaded list or staged contacts records
   marketing consent on your own attestation that these people agreed at the source. Activation
-  sends nothing by itself.
+  sends nothing by itself. Activating an upload also stores the names, phones and personal fields
+  its rows carry.
 - **What Carusela records.** Every tool call on a club, reads and refused calls included, is
   recorded in that club's audit log with the tool, the account, the time, whether it succeeded,
   any error with personal data removed, and the inputs Claude sent. Long text is cut to 300 characters and long lists to 20 items. Email
@@ -125,10 +127,12 @@ Claude conversation. People with audit access can review club activity with `get
   details only: the tool name, the club, the client's name and version, how long the call took,
   the names of the inputs used and whether it failed, with the error type. No text that you or
   Claude wrote, no input values and no results are sent to PostHog, and Claude is not asked to
-  describe your goal.
+  describe your goal to PostHog. A support request you approve does carry what you were trying to
+  do to the Carusela team.
 - **Links Carusela fetches.** Importing media from links, adding a marketing image from a link,
   copying images from imported mail and staging media files make Carusela's server download those
-  addresses. Attaching a video looks up its details at Bunny or Vimeo.
+  addresses. Attaching a video looks up its details at Bunny, Vimeo or YouTube. Importing or staging mailing
+  contacts looks up each address's domain in DNS, never the address itself.
 
 For a migration involving another source connection, choose the source account and what to copy
 to the selected club. Files you choose to import go to Carusela, including any personal data
