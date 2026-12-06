@@ -5,13 +5,14 @@ description: Plan, resume or verify a move from legacy Rav Messer or Rav Messer 
 
 # Migrate from Rav Messer to Carusela
 
-## Start with discovery that changes nothing in the club
+## Start with discovery
 
-- A sample, preflight or status request only reads. `plan_migration_import` stores a dry-run plan
-  and changes no club content. Before any write, use `list_my_clubs` to resolve the destination. If multiple clubs could match, ask the owner to choose and carry that `club_id` on every destination call.
+- Reading a sample or a status changes nothing. `validate_migration_manifest` and
+  `plan_migration_import` are writes: they store a validation and a dry-run plan in the club's
+  migration workspace, though neither imports anything into the club. Before any write, use `list_my_clubs` to resolve the destination. If multiple clubs could match, ask the owner to choose and carry that `club_id` on every destination call.
 - Identify each source account and edition from connector metadata, owner-provided export headers or the source admin when available. Use `search_carusela_help` for current migration and sender guidance, then check the available MCP tools and resources. Verify current limitations before bulk writes. V2 (Live) and legacy exports can coexist. If the source is ambiguous or unreadable, report what evidence is missing. A legacy connector refusal means read from the legacy export or source admin with the owner's authorization. Never send legacy responses to a V2 parser or ask for secrets in chat.
 - Read `get_mailing_upload` with no ID for the owner's latest upload in the chosen club. Pass the detected `rav_messer_version` (`legacy`, `v2` or `unknown`) only if the server advertises the field. On older servers call without it. If the edition is still unknown, ask the owner to identify it. The latest upload may already be finalized or belong to another export. Match the account, file or digest and intended move before using its ID. If the owner is resuming member, content or series work, read the existing session with `get_migration_status` using the ID from the owner, a prior receipt or a known plan link. Ask for the missing ID only when there is prior work to resume. For a first move, continue with discovery. Create a session only when the owner requests staging and the chosen route needs one.
-- Inventory in counts and bounded samples. Include lists, active contacts, consent evidence, account removals, list departures, series and timing, send logs, forms and each form's writer. If Schooler is in scope, include courses, chapters, attachments, members, school memberships and their actual access rules. Mark missing exports and unsupported capabilities by name. Keep real recipients, credentials, signed URLs and raw content out of the chat and report.
+- Inventory in counts and bounded samples. Include lists, active contacts, consent evidence, account removals, list departures, series and timing, send logs, forms and each form's writer. If Schooler is in scope, include courses, chapters, attachments, members, school memberships and their actual access rules. Mark missing exports and unsupported capabilities by name. Tool results can bring contact details, signed upload addresses and source content into this conversation, and the mail route below passes Rav Messer's answers through it unchanged. Never ask for or paste credentials, and in the report give counts rather than recipients' details.
 
 Only read from a connected source account the owner selected. Before transferring mail or
 series through two connectors, identify the source account, data types and destination club

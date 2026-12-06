@@ -143,7 +143,14 @@ Claude conversation. People with audit access can review club activity with `get
 
 For a migration involving another source connection, choose the source account and what to copy
 to the selected club. Files you choose to import go to Carusela, including any personal data
-in the selected export. You can use an export from either version of Rav Messer.
+in the selected export. You can use an export from either version of Rav Messer. Moving mail and
+series from Rav Messer reads the Rav Messer account you connected and passes each of its
+connector's answers, message content included, unchanged through your Claude conversation to
+Carusela, which keeps that mail as drafts and an archive. Uploading a file from Claude Code shows
+Claude the one-time signed address the file is sent to. A migration import creates the members,
+courses and records in the plan you approve. Their course access opens
+when the owner adds the import to the club in the admin, where the owner chooses whether to send
+access emails.
 
 [Privacy](https://carusela.com/privacy) · [Terms](https://carusela.com/terms) · [MCP documentation](https://carusela.com/docs/mcp)
 
