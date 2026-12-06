@@ -217,7 +217,8 @@ call, or a Sales page and its saved Funnel draft can go live inside the same com
 **Feature flags are the owner's, in the admin.** Whether the community, groups, events, the AI
 mentor or the agents page is on is switched in the admin under "יכולות הקהילה", `/admin?tab=features`.
 MCP reads them through `get_config` and refuses to create content behind a flag that is off; it
-does not flip one. The door is that tab. If the owner cannot find the switch or wants a feature
+does not flip one (setting a presenter photo with `set_presenter_photo` does turn cover generation on). The door
+is that tab. If the owner cannot find the switch or wants a feature
 that is not in it, offer to ask the team (see Asking the team below).
 
 ## What MCP will never do, so stop looking
@@ -231,7 +232,7 @@ that is not in it, offer to ask the team (see Asking the team below).
   audience: a scheduled campaign counts its lists again when it sends, and people added later
   (an import, an activated upload, staged contacts, list members) are reached by it and by the
   club's active series without a new count
-- Switch a feature flag
+- Switch the community, groups, events, mentor or agents flag
 - Reorder the navigation rail
 - Touch a repository, a deployment, DNS records or a custom domain. The club's own address on the
   platform is the exception: `change_club_address` moves it, owner only, after the owner confirms
