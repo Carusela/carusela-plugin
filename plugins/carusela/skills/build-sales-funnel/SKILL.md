@@ -400,13 +400,19 @@ owner asks to change the Funnel's pixel. Never send the read's revisions, digest
   same course page. For other primary purchases it replaces the club-home action. Without it,
   Carusela supplies the normal purchase-access action.
 
-**The checkout page.** The checkout is `classic` (what buyers see today) or `full`, which adds
-what the course includes, a creator line, a picture, a help line, testimonials and a guarantee.
-Carusela opens `full` club by club. Set `checkoutPresentation.template: "full"`, or add or fill its
-blocks, only when the owner asks; with none in the read and no request, add none, and say once in
-your summary that a fuller checkout page can be built on request. Never on a lead funnel. The
-shapes and limits are in the `edit_sales_funnel_draft` description. Every text is a fact from a
-source, and a block with no source is left out:
+**The checkout page.** The checkout is `classic` (what buyers see today), `full`, which adds
+what the course includes, a creator line, a picture, a help line, testimonials and a guarantee, or
+`window`, a small payment window.
+Carusela opens `full` and `window` club by club. Set `checkoutPresentation.template` to `"classic"`,
+`"full"` or `"window"`, or add or fill its blocks, only when the owner asks; with none in the read
+and no request, add none, and on a one-time primary say once in your summary that a fuller (`full`)
+checkout page can be built on request. Never on a lead funnel. With no `template` in the read, the club's default applies
+(`get_checkout_settings`). A monthly or yearly primary always shows the classic checkout: set no
+template and tell the owner. The window shows only `image_url`, `creator_line`,
+`pair_bump_offer_id` and the bumps: blocks already in the read stay as read (kept, not shown), add
+no other block to it, and give a bump `card` or `bullets` only when the owner asks. The shapes and limits are in
+the `edit_sales_funnel_draft` description. Every text is a fact from a source, and a block with no
+source is left out:
 
 - `included`: only when the primary offer is a course, 1 to 6 `{ lead, rest }` points from its
   curriculum (`get_sales_page` `authoring_context`, or `get_course_structure`) in the course's own
