@@ -403,7 +403,7 @@ owner asks to change the Funnel's pixel. Never send the read's revisions, digest
 **The checkout page.** The checkout is `classic` (what buyers see today), `full`, which adds
 what the course includes, a creator line, a picture, a help line, testimonials and a guarantee, or
 `window`, a small payment window.
-Carusela opens `full` and `window` club by club. Set `checkoutPresentation.template` to `"classic"`,
+Every club can use `full` and `window`. Set `checkoutPresentation.template` to `"classic"`,
 `"full"` or `"window"`, or add or fill its blocks, only when the owner asks; with none in the read
 and no request, add none, and on a one-time primary say once in your summary that a fuller (`full`)
 checkout page can be built on request. Never on a lead funnel. With no `template` in the read, the club's default applies
@@ -559,7 +559,7 @@ keeps the live one. Pass a winner only when the owner named it.
 | `page_not_found` | a `pageSha256` this club never uploaded | `save_sales_funnel_page` first, then use the hash it returns |
 | `funnel_products_unpublished` | an offer or product in the Funnel is unpublished | apply the commerce changes first, or publish through the commerce batch |
 | nothing staged to publish, and the live version | a publish already consumed the draft, or none was ever saved | `get_sales_funnel` and `get_audit_log`; edit the draft only when the owner wants a change |
-| "עדיין לא ניתן לשמור או לפרסם עיצוב ותוכן חדשים לעמוד התשלום." | the new checkout is not open for this club yet | tell the owner. On a save: remove only what you added (`checkoutPresentation`, bump `card`/`bullets`) and save once more; if the read already had them, save nothing, even though the tool says to leave them out: leaving them out clears them. On a publish, rollback or A/B step: change nothing and do not retry |
+| "עדיין לא ניתן לשמור או לפרסם עיצוב ותוכן חדשים לעמוד התשלום." | the new checkout is turned off for this club right now | tell the owner. On a save: remove only what you added (`checkoutPresentation`, bump `card`/`bullets`) and save once more; if the read already had them, save nothing, even though the tool says to leave them out: leaving them out clears them. On a publish, rollback or A/B step: change nothing and do not retry |
 | "את האחריות, הספירה לאחור ושורת השווי מפעילים ... רק במסך הניהול" with a link | the guarantee, countdown or value line is the owner's alone | give the owner the link. On a save: save once more with those fields exactly as read. On a publish, rollback or A/B step: do not retry; the owner does it from that link |
 | "עדיין לא ניתן להפעיל ספירה לאחור או שורת שווי בעמוד התשלום." or "עדיין לא ניתן להפעיל אישור תנאים בעמוד התשלום." | these switches cannot be on yet, for anyone | keep them as read (off) and save once more; tell the owner |
 | "עדיין לא ניתן להתחיל ניסוי שמשווה עיצובים או תוכן של עמוד התשלום." | the test's versions differ in the checkout | tell the owner; do not retry |
