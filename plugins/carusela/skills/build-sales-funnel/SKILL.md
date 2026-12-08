@@ -403,7 +403,7 @@ owner asks to change the Funnel's pixel. Never send the read's revisions, digest
 **The checkout page.** The checkout is `classic` (what buyers see today), `full`, which adds
 what the course includes, a creator line, a picture, a help line, testimonials and a guarantee, or
 `window`, a small payment window.
-Carusela opens `full` and `window` club by club. Set `checkoutPresentation.template` to `"classic"`,
+Every club can use `full` and `window`. Set `checkoutPresentation.template` to `"classic"`,
 `"full"` or `"window"`, or add or fill its blocks, only when the owner asks; with none in the read
 and no request, add none, and on a one-time primary say once in your summary that a fuller (`full`)
 checkout page can be built on request. Never on a lead funnel. With no `template` in the read, the club's default applies
