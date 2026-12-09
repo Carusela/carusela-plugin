@@ -139,7 +139,9 @@ to the selected club. Files you choose to import go to Carusela, including any p
 in the selected export. You can use an export from either version of Rav Messer. Moving mail and
 series from Rav Messer reads the Rav Messer account you connected and passes each of its
 connector's answers, message content included, unchanged through your Claude conversation to
-Carusela, which keeps that mail as drafts and an archive. Uploading a file from Claude Code shows
+Carusela, which keeps that mail as drafts and an archive. Rav Messer's connector works only on
+new Rav Messer (Live): sign in at cp.responder.live first, open "רב מסר ♥ AI" and then "ה-MCP
+הרשמי", and connect it in Claude in the same browser ([the steps](skills/seed-club-content/references/rav-messer-mail.md)). Uploading a file from Claude Code shows
 Claude the one-time signed address the file is sent to. A migration import creates the members,
 courses and records in the plan you approve. Their course access opens
 when the owner adds the import to the club in the admin, where the owner chooses whether to send

@@ -1,7 +1,36 @@
 # Moving mail from Rav Messer
 
+## Connecting Rav Messer's MCP
+
+The steps below need Rav Messer's own MCP connected in this conversation, beside Carusela's. Help
+the owner connect it before you start:
+
+- It works only on new Rav Messer (Responder Live, signed in at cp.responder.live). Old Rav Messer
+  has no MCP: its mail and series are a gap in [migrate-from-rav-messer](../../migrate-from-rav-messer/SKILL.md).
+- First the owner signs in at cp.responder.live with the account the mail is in, not a separate
+  Rav Bot account. On the home page: "רב מסר ♥ AI", then "ה-MCP הרשמי", then the connect button.
+  That screen stays open until the connection is done.
+- Then, in the same browser and the same browser profile, they add the connector at
+  `https://ai.responder.live/mcp` and press Connect: in claude.ai, Settings → Connectors → Add custom
+  connector; in Claude Code, `claude mcp add --transport http rav-messer https://ai.responder.live/mcp`,
+  then `/mcp`. The browser that Claude Code opens has to be the one signed in to Rav Messer.
+- Rav Messer then shows an "אישור גישה" screen. If it never appears (the link lands in the Rav Bot
+  screen, or nothing comes back to Claude), the connection is failing at Rav Messer, and only
+  Rav Messer support (03-717-7777) can fix it. Carusela needs no setting for this connection. Don't
+  have the owner keep retrying.
+- Until it is connected, single mailings and series steps can be moved by hand. The owner copies
+  an email's HTML from Rav Messer's editor (the source code view) and you save it as a draft with
+  `manage_email_campaign`, or as a series step with `manage_email_series` `save_step`, passing
+  `body_html` with `html_layout: "imported"`. The series' trigger and each step's delay are set by
+  hand, and no recipient's place in a series moves. The images in that HTML still load from Rav
+  Messer: if `copy_imported_mail_images`' description names campaign drafts and series steps, call it
+  once the mail is saved; otherwise tell the owner to keep the Rav Messer account until the images
+  are replaced.
+
+## Moving the mail
+
 - **Mail from Rav Messer** (single mailings and series), when this conversation can also call Rav
-  Messer's own already connected MCP and the owner has authorized transferring these mailing
+  Messer's own MCP, connected as above, and the owner has authorized transferring these mailing
   and series records from the named source account to the selected Carusela club. Each service
   uses its own sign-in. Keep source credentials out of imports. Never build `mail_series` or `mail_messages` records yourself, and never
   rewrite, summarize or reformat a Rav Messer answer: pass each one on as it came, and the server
