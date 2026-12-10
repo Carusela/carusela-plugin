@@ -60,8 +60,8 @@ def text_blocks(blocks):
             yield b
 
 def check(doc):
-    # Huge 40px lines may repeat; ideally one after every 3 to 4 paragraphs.
-    issues, big_run, prev_huge, since_big = [], 0, False, 0
+    # Huge 40px lines may repeat; runs of short 14px paragraphs between big lines may be any length.
+    issues, big_run, prev_huge = [], 0, False
     blocks = doc["blocks"]
     if len(blocks) > 60: issues.append(f"{len(blocks)} blocks, the limit is 60")
     for b in text_blocks(blocks):
@@ -90,11 +90,6 @@ def check(doc):
             if L: cur.append(L)
             elif cur: paras.append(cur); cur = []
         if cur: paras.append(cur)
-        if big: since_big = 0
-        else:
-            for _ in paras:
-                since_big += 1
-                if since_big == 5: issues.append(f"{bid}: 5 paragraphs in a row with no big or huge line")
         for para in paras:
             words = []
             for L in para:

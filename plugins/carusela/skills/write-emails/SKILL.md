@@ -59,7 +59,7 @@ height 1.7 unless it sets a size; `size: "small"` is 14px and `size: "large"` is
 | Key line (2 to 5 per email) | its own `text` block (`size: "small"`), `<span data-size="24"><b>…</b></span>` | 24 |
 | Opening line | same, `data-size="28"`, at most two lines | 28 |
 | Hero number or one short standout sentence | same, `data-size="32"` | 32 |
-| Huge line: the most hooky word or few words of a part, after every 3 to 4 paragraphs; may repeat | same, `data-size="40"`, at most two lines | 40 |
+| Huge line: the most hooky word or few words of a part, often after 3 to 4 paragraphs; may repeat | same, `data-size="40"`, at most two lines | 40 |
 
 Never 16, 18, 20 or 22 for a headline (so never `size: "large"`), never a `heading` block for a
 hook line, never big and body text in the same block. No `data-color`, `data-highlight` or
@@ -83,11 +83,11 @@ paragraphs to a block when the email would pass 60 blocks.
 The rest of the shape:
 
 - **Paragraphs:** one idea, one to four short lines.
-- **Rhythm:** after every 3 to 4 body paragraphs comes a big line or a huge
-  line. Huge lines may appear several times in an email, ideally one after every 3 to 4
-  paragraphs, carrying the most hooky sentence or word of that part. Never two huge lines next to
-  each other, never more than two big blocks in a row, never more than 4 body paragraphs in a row
-  with nothing big.
+- **Rhythm:** big and huge lines are where the eye lands. A huge line often comes after 3 to 4
+  body paragraphs, carrying the most hooky sentence or word of that part, and may appear several
+  times in an email. A longer run of short 14px paragraphs is fine when the story needs it, as in
+  Carusela's own letters: place a big line where a sentence earns it, not by count. Never two huge
+  lines next to each other, never more than two big blocks in a row.
 - **Numbers that prove something:** a 14px lead-in line, the number alone at 28 or 32, then a
   14px line after it.
 - **Call to action:** one or two 14px lines saying why, then a line that is all link and bold:
@@ -200,8 +200,7 @@ document in it) to a file in a temporary folder you create for this run, and run
 `python3 scripts/check_email.py <file>`. It reads text blocks, callout boxes and the blocks inside
 columns, and reports: a `heading` block, a body block that is not 14px, a size outside 14, 24,
 28, 32 and 40, big and body text in one block, a third big block in a row, two huge lines next
-to each other, a huge line over two lines, 5 body paragraphs in a row with nothing big, a line
-over its target, one word alone on a line (unless every line of it is one word on purpose), more
+to each other, a huge line over two lines, a line over its target, one word alone on a line (unless every line of it is one word on purpose), more
 than 60 blocks. Several huge lines are fine.
 
 Before running it, check that Python is really there: `command -v python3`, and on macOS also
