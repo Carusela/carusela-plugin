@@ -42,8 +42,11 @@ select_sales_page_primary_offer { page_id, offer_id }
 ```
 
 The document is `{ schemaVersion: 1, slug, title, seo: { title, description, ogImageUrl },
-blocks }`, with up to 100 blocks, each id unique. Validate before saving. Re-read after every
-save, because the draft revision moves. Do not copy any `brand_kit` value into a block.
+blocks }`, with up to 100 blocks. Every block carries an `id` that is a UUID, unique in the page:
+keep the ids `get_sales_page` returned, and give a new block a fresh random UUID v4, never a name
+such as `hero`. `seo` always carries all three keys, with `null` for an empty one
+(`ogImageUrl: null`, never left out). Validate before saving. Re-read after every save, because
+the draft revision moves. Do not copy any `brand_kit` value into a block.
 
 To switch an existing page between hosted and external, or change its external address:
 
