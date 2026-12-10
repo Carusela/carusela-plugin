@@ -1,6 +1,6 @@
-# Step 6: A/B tests (optional)
+# Step 7: A/B tests (optional)
 
-### 6. A/B tests (optional)
+### 7. A/B tests (optional)
 
 Only once the Funnel has at least two published versions; before that
 `get_sales_funnel_experiments` reports `state: "unavailable"`. The versions of a test may not differ

@@ -10,6 +10,11 @@ create_sales_page  { request_id, product_kind, product_id, offer_id, title, slug
 - `product_kind` is `course` or `membership_tier`, and `offer_id` is an existing offer for that
   product. Draft offers and draft products are fine at this stage; they block publication, not
   authoring.
+- The primary offer must cost more than 0: a Sales page does not sell a free offer
+  (`free_primary_offer_not_supported`). For free sign-ups, build a lead funnel instead.
+- Leave `language` out. It applies only when `get_config` returns
+  `language_experiences.enabled: true`; on any other club the call is refused ("language was sent,
+  but language experiences are not enabled").
 - `slug`: lowercase letters and digits in hyphen-separated groups, up to 100 characters. It
   cannot change once the page has been published.
 - `title`: 2 to 160 characters.

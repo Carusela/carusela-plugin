@@ -10,7 +10,9 @@ description: Write and design a Carusela Sales, Upsell, Downsell or Thank You pa
 Choose the destination club and the page type (`sales`, `upsell`, `downsell` or `thank_you`).
 Use the owner's brief and material they selected for this page. Read the product, offer and
 published brand through Carusela as [build-sales-funnel](../build-sales-funnel/SKILL.md)
-describes. Confirm the audience, language, delivery terms and any missing facts with the owner.
+describes. Ask for the audience, delivery terms and any missing facts in the one bundled question
+build-sales-funnel asks at the start (with any open price and the support email), not as a
+separate round.
 Include testimonials, results and discounts only when the owner has supplied evidence and
 approved their use. For a paid offer, check checkout readiness and the owner's support email.
 
@@ -47,6 +49,8 @@ controls. Verify the checkout target and video placement where relevant, and tha
 funnel bar remains accessible. A render receipt alone cannot establish these results. Tell the
 owner which checks you could perform, give them the Carusela preview and flag missing proof.
 
-Publish only when requested. For a Funnel-only publication, pass `publish_page: false` to
+Publish only when requested. When the owner has not said, end with the preview link and one
+yes-or-no question about putting it live now, as build-sales-funnel describes; never end on a
+silent draft. For a Funnel-only publication, pass `publish_page: false` to
 `publish_sales_funnel`, whose default also publishes the Sales page. Read both receipts and
 the current state before reporting what buyers can see.

@@ -16,6 +16,8 @@
 | a version was published, or another test is already running | the Funnel moved, or a second test was started while one runs | `get_sales_funnel_experiments`; end the running test first, calling again does not help while it runs |
 | `request_id` already belongs to a different draft | the id was reused for a different request | reuse the original request unchanged, or pick a new id |
 | slug already belongs to another Sales page | the slug is taken | choose another |
+| language was sent, but language experiences are not enabled | `language` was passed on a club without language experiences | call again with the same arguments and no `language` |
+| `free_primary_offer_not_supported` | the primary offer costs 0 | pick or stage a paid offer; free sign-ups belong in a lead funnel |
 | `followup_offer_unavailable` on `steps` | that offer cannot be a step | pick from `list_funnel_followup_offers` |
 | `order_bump_primary_incompatible` | the primary offer is neither a one-time course offer nor a member tier offer billed monthly or yearly | remove the bumps or change the primary offer |
 | `order_bump_instalments_incompatible` | the bump allows fewer instalments than the primary offer | stage the bump offer with enough instalments, or pick another |
