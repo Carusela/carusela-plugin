@@ -11,7 +11,8 @@ save_sales_funnel_page  { page_id, html }  -> page_sha256
 ```
 
 Then make it the draft's only block with `edit_sales_page_draft`:
-`{ type: "customPage", variant: "full", props: { pageSha256 } }`. The rules, which the
+`{ id, type: "customPage", variant: "full", props: { pageSha256 } }`, where `id` is the block's
+existing id or a fresh random UUID v4. The rules, which the
 `customPage` entry in `get_landing_page_catalog` states as well:
 
 - One complete, self-contained, responsive HTML document, at most 256 KiB of UTF-8, with its own
