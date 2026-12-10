@@ -136,6 +136,7 @@ the product works, the admin link an entry gives for a door the owner opens them
 | Set up or improve the club's AI mentor and its FAQ | `tune-club-mentor` |
 | Offers, prices, coupons, a sales page and its funnel | `build-sales-funnel` |
 | Write and design a sales, upsell, downsell or thank-you page | `write-sales-pages` |
+| Write a mailing, a newsletter or a series step | `write-emails` |
 | Check what is invisible or half done, before a launch or after an import | `audit-club-content` |
 | Something no tool does, or something broken | `submit_support_request` (see `club-orientation`, Asking the team) |
 

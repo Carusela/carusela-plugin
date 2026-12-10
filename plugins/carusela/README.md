@@ -27,6 +27,7 @@ you want to work on.
 | `gate-club-access` | deciding what each access tier reaches |
 | `build-sales-funnel` | offers, coupons, a Sales page (blocks, a designed HTML page, or the club's own site) and its Funnel, live in the call the owner asks for |
 | `write-sales-pages` | drafting sales, upsell, downsell and thank-you pages with the club's offer, approved business details and Carusela page layouts |
+| `write-emails` | writing a mailing or a series step: the copy, the layout that reads on a phone, and the checks before any test copy |
 | `audit-club-content` | after an import or before a launch: what is invisible and why |
 | `tune-club-mentor` | making the club's AI assistant answer from the club's own material |
 
