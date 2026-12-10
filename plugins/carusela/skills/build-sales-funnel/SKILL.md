@@ -14,6 +14,9 @@ each one applies in the call itself: `apply_commerce_changes`, `publish_sales_pa
 to approve, though a tool can refuse and name what it needs first (a draft course that would
 notify members, an owner-only field). The owner asking for the change is the approval, so when they asked
 for the page to go live, publish it in the same turn; do not stop to ask "should I publish?". When
+the request does not say whether it goes live ("build me a funnel", "תבנה לי דף מכירה"), never end
+on a silent draft: finish the whole build in the same turn, then end with the preview link and one
+yes-or-no question, whether to put it live now, and publish in the next turn on a yes. When
 the request leaves a price, a coupon or a test's winner open, ask for that value: a price you
 invented is a price a buyer pays.
 
@@ -95,6 +98,10 @@ get_landing_page_catalog  -> the closed block vocabulary a page is built from
 
 All read-only. `get_commerce_catalog` pages with `offset` and `limit` (up to 100).
 
+Before creating a page, look for one the owner started and never published:
+`list_sales_pages { filter: "draft" }`. When one sells the same product, ask in one line whether to
+finish it instead of starting over. An unfinished funnel is usually one publish away.
+
 ## The flow
 
 A request for a funnel is one run through the steps below: you write every page and all of the
@@ -155,7 +162,8 @@ Read back, do not trust the receipt alone: `get_sales_page` for the published ve
 `readiness.activate`, `get_sales_funnel` for the live version. Tell the owner what is live, what
 a buyer meets on each branch, and what still stands between the page and its first buyer, most
 often the CardCom connection or the club's launch. When they want to look, send them to the live
-page's `entry_url`, never to a copy on their machine.
+page's `entry_url`, never to a copy on their machine. When the owner has not said whether it goes
+live, the reply ends with the preview link and the one question from "What this skill forbids".
 
 What happens after payment is not configured here. A buyer who had no account is signed in
 automatically in the browser that paid, and still receives the access email. An existing member

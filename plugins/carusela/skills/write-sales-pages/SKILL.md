@@ -47,6 +47,8 @@ controls. Verify the checkout target and video placement where relevant, and tha
 funnel bar remains accessible. A render receipt alone cannot establish these results. Tell the
 owner which checks you could perform, give them the Carusela preview and flag missing proof.
 
-Publish only when requested. For a Funnel-only publication, pass `publish_page: false` to
+Publish only when requested. When the owner has not said, end with the preview link and one
+yes-or-no question about putting it live now, as build-sales-funnel describes; never end on a
+silent draft. For a Funnel-only publication, pass `publish_page: false` to
 `publish_sales_funnel`, whose default also publishes the Sales page. Read both receipts and
 the current state before reporting what buyers can see.
