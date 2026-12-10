@@ -111,28 +111,31 @@ The rest of the shape:
 
 ## The order of a letter email
 
-Carusela's own letter emails to its lists follow this order. The roles come from a 35-block
-promotional email sent through Carusela on 05.12.2026, with no logo band, every text block
-`size: "small"`, and big lines at 28, 32 and 40. Use it as the default skeleton; change the order
-only when the owner's email needs it.
+Carusela's own weekly letters to its list share one shape, read from four of them sent through
+Carusela between 07.11 and 05.12.2026: no logo band, every text block `size: "small"` and
+right-aligned, calls to action as bold link lines rather than `button` blocks, a sign-off with a
+signature image, then a P.S. The two latest use the sizes above (a 28 opening, 24 key lines, a 32
+turn, 40 huge lines); the two earlier ones used 20px lines and `heading` blocks, which this skill
+replaces. Use this order as the default skeleton, and change it only when the email needs it.
 
 | # | Part | Blocks |
 |---|---|---|
-| 1 | Opening | No logo band and no `heading` block. Short 14px paragraphs that speak to the reader (the hook and the lead), or a 28 opening line first |
+| 0 | Subject and preview | The subject is the hook itself, two to six words, often ending in "…"; the preview text is the story's next line and never repeats the subject |
+| 1 | Opening | The 28 opening line, or straight into short 14px paragraphs that speak to the reader (the hook and the lead) |
 | 2 | The turn | One 32 line that flips what came before |
-| 3 | The problem, shown | 14px paragraphs, short lines of dialogue, one centred `image` (width about 480 to 520, with `alt`) |
+| 3 | The problem, shown | 14px paragraphs, a few short lines of dialogue, one centred `image` with `alt` |
 | 4 | The problem closed | One 32 line |
 | 5 | The answer, named | One 40 huge line that names the product or the idea |
-| 6 | What it is, and the proof | 14px paragraphs, an image, a proof line with its image |
+| 6 | What it is, and the proof | 14px paragraphs with 24 key lines, an image, a proof line with its image |
 | 7 | First call to action | A bold link line ending in `<<<` |
 | 8 | What the reader gets | A 14px lead-in line, then a `benefits` block (one ✓ line per item) |
-| 9 | Second call to action | After one more reason ("והחלק הכי טוב?") |
-| 10 | Sign-off | "באהבה," and the owner's name in one block, then the signature `image` about 110 wide, right-aligned |
-| 11 | P.S. | `<b>נ.ב.</b>`, a short story in 14px, a 40 huge line, the last call to action |
+| 9 | Second call to action | After one more reason |
+| 10 | Sign-off | The sign-off and the owner's name in one block, then the signature `image` about 110 wide, right-aligned |
+| 11 | P.S. | `<b>נ.ב.</b>`, a short story or one more point in 14px, a 40 huge line, the last call to action |
+| 12 | Offers (optional) | A `divider`, a centred bold `data-size="24"` lead-in, then one block per offer: its bold name, two or three lines, a link line |
 
-A shorter email keeps the same spine: opening, one turn, the point, one call to action, sign-off,
-P.S.
-
+A shorter email keeps the same spine: subject and preview, opening, one turn, the point, one call
+to action, sign-off, P.S.
 ## Build a campaign
 
 1. **Read what exists.** `get_email_campaigns` for drafts and recent sent emails. If the owner
