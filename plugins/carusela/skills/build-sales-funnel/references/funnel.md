@@ -15,6 +15,13 @@ rollback_sales_funnel        { page_id, target_version }
 when nothing is published), the primary offer, the offer's own single order bump, `repairs` and
 every published version. `expected_draft_revision` is null when the page has no Funnel draft yet.
 
+Before you save or publish:
+
+- Use the revision the last save returned, or read right before saving. The first funnel save and a primary selection also move the Sales page's revision: read `get_sales_page` again before saving the page.
+- Order bump and step texts are one line, without line breaks.
+- Take a step's offer only from `list_funnel_followup_offers` with `role: "step"` and a bump's only with `role: "order_bump"`, read after the last commerce change.
+- Read `get_sales_funnel` before publishing; with nothing staged there is nothing to publish.
+
 The draft is `{ orderBumps, steps, thankYou, checkoutPresentationFormat, checkoutPresentation?,
 metaSelection? }`, sent whole every time. Always send `checkoutPresentationFormat: 1`.
 Keep `checkoutPresentation` and each bump's `card` and `bullets` exactly as the read has them unless
