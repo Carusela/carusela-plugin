@@ -123,22 +123,39 @@ the owner names or confirms it, or send them to `/admin?tab=contact`. Never assu
 email is the support address. If `support_email_set` is null, retry the readiness check; an
 unknown value does not permit selling.
 
+Name every open gate in your first reply, before you build, in the same message as the one bundled
+question: a terminal that is not connected (send the owner to `/admin?tab=payments` now, so it is
+done while you build), a missing support email (ask for the address in that same question), and a
+club that is not open yet (`get_club_overview` returns `launch`; a club that has not launched
+cannot publish a public Sales page). Drafting goes ahead meanwhile; do not discover these gates
+through a refusal halfway through.
+
 Publishing a page is not the same as the page taking buyers. `get_sales_page` returns `readiness`
-with two parts. `publish` is what a publish needs: a valid, non-empty page document and a primary
-offer that exists, is published and fits the page. `activate` is what a buyer reaching it needs
-on top of that: the page published, the club's CardCom terminal connected, the required support
-email, a Funnel with a live version (a Thank You at least) and the club launched. Tell the owner which of these are still open.
+with two parts. `publish` is what a publish needs: a valid, non-empty page document, a primary
+offer that exists, is published and fits the page, and, when the page newly puts a paid offer on
+sale, the club's support email. `activate` is what a buyer reaching it needs on top of that: the
+page published, the club's CardCom terminal connected, a Funnel with a live version (a Thank You at
+least), the course published and the club launched. Tell the owner which of these are still open.
 
 ## Step order
 
-A funnel request runs these in order. Stage and apply commerce changes in the same turn as the request, build the page and the Funnel on draft offers, then publish when the owner asked for it live.
+A funnel request runs these in order, in one turn: stage the offers, build the page and the Funnel
+on the draft offers, then launch it all in one call when the owner asked for it live.
 
-1. Readiness (above).
+1. Readiness (above), named in the first reply.
 2. The product: a course from `manage_course`, or a member tier from `manage_membership_tier`.
-3. Offers and coupons: stage with `manage_offer` and `manage_coupon`, then `apply_commerce_changes`.
-4. The Sales page: `create_sales_page`, author, `validate_sales_page_draft`, `edit_sales_page_draft`, `publish_sales_page`.
-5. The Funnel: `preview_sales_funnel`, `edit_sales_funnel_draft`, `publish_sales_funnel`.
-6. A/B tests (optional, only with two published versions).
+3. Offers and coupons: stage with `manage_offer` and `manage_coupon`. Do not apply them yet.
+4. The Sales page: `create_sales_page`, author, `validate_sales_page_draft`, `edit_sales_page_draft`.
+5. The Funnel: `preview_sales_funnel`, `edit_sales_funnel_draft` (a Thank You at least).
+6. Launch: `apply_commerce_changes { changes, page_ids: [page_id] }` applies the staged offers and
+   publishes the page and its saved Funnel in one transaction (see
+   [references/offers-and-commerce.md](references/offers-and-commerce.md)). When nothing is staged,
+   `publish_sales_funnel` publishes the saved Funnel and the page together (`publish_page`
+   defaults to true); a separate `publish_sales_page` is not needed.
+7. A/B tests (optional, only with two published versions).
+
+A request that only changes a price or a coupon, with no page, is stage and apply in the same turn,
+as before.
 
 ## Where the rest lives
 
@@ -146,11 +163,11 @@ Read the matching file before the step it names; each is one level down in this 
 
 | Case | File (read when ...) |
 |---|---|
-| Steps 2 and 3: the product, `manage_offer` and `manage_coupon` values, the course page price, `apply_commerce_changes` | [references/offers-and-commerce.md](references/offers-and-commerce.md) (read before staging any offer, tier or coupon) |
+| Steps 2, 3 and 6: the product, `manage_offer` and `manage_coupon` values, the course page price, `apply_commerce_changes` and the one-call launch | [references/offers-and-commerce.md](references/offers-and-commerce.md) (read before staging any offer, tier or coupon) |
 | Step 4: creating, authoring, publishing and rolling back a Sales page, including external pages | [references/sales-page.md](references/sales-page.md) (read before `create_sales_page`) |
 | A designed HTML Sales page, and images for any page | [references/designed-page.md](references/designed-page.md) (read before `save_sales_funnel_page` or any image upload) |
 | Step 5: the Funnel draft, checkout page, designed steps and Thank You, which offers the server accepts, publishing and rolling back | [references/funnel.md](references/funnel.md) (read before `edit_sales_funnel_draft`) |
-| Step 6: A/B tests | [references/ab-tests.md](references/ab-tests.md) (read before `save_sales_funnel_experiment`) |
+| Step 7: A/B tests | [references/ab-tests.md](references/ab-tests.md) (read before `save_sales_funnel_experiment`) |
 | Any tool refusal or error code | [references/refusals.md](references/refusals.md) (read when a call is refused) |
 
 Calls, refused or not, are recorded in `get_audit_log` with `source: "mcp"`. The record is best

@@ -1,4 +1,4 @@
-# Steps 2 and 3: the product, offers and coupons
+# Steps 2, 3 and 6: the product, offers, coupons and the one-call launch
 
 ### 2. The product
 

@@ -10,7 +10,9 @@ description: Write and design a Carusela Sales, Upsell, Downsell or Thank You pa
 Choose the destination club and the page type (`sales`, `upsell`, `downsell` or `thank_you`).
 Use the owner's brief and material they selected for this page. Read the product, offer and
 published brand through Carusela as [build-sales-funnel](../build-sales-funnel/SKILL.md)
-describes. Confirm the audience, language, delivery terms and any missing facts with the owner.
+describes. Ask for the audience, delivery terms and any missing facts in the one bundled question
+build-sales-funnel asks at the start (with any open price and the support email), not as a
+separate round.
 Include testimonials, results and discounts only when the owner has supplied evidence and
 approved their use. For a paid offer, check checkout readiness and the owner's support email.
 
