@@ -109,6 +109,30 @@ The rest of the shape:
 - **Punctuation:** leave it at the end of the sentence in the source; the render decides how
   mixed Hebrew and English look, not the editor.
 
+## The order of a letter email
+
+Carusela's own letter emails to its lists follow this order. The roles come from a 35-block
+promotional email sent through Carusela on 05.12.2026, with no logo band, every text block
+`size: "small"`, and big lines at 28, 32 and 40. Use it as the default skeleton; change the order
+only when the owner's email needs it.
+
+| # | Part | Blocks |
+|---|---|---|
+| 1 | Opening | No logo band and no `heading` block. Short 14px paragraphs that speak to the reader (the hook and the lead), or a 28 opening line first |
+| 2 | The turn | One 32 line that flips what came before |
+| 3 | The problem, shown | 14px paragraphs, short lines of dialogue, one centred `image` (width about 480 to 520, with `alt`) |
+| 4 | The problem closed | One 32 line |
+| 5 | The answer, named | One 40 huge line that names the product or the idea |
+| 6 | What it is, and the proof | 14px paragraphs, an image, a proof line with its image |
+| 7 | First call to action | A bold link line ending in `<<<` |
+| 8 | What the reader gets | A 14px lead-in line, then a `benefits` block (one ✓ line per item) |
+| 9 | Second call to action | After one more reason ("והחלק הכי טוב?") |
+| 10 | Sign-off | "באהבה," and the owner's name in one block, then the signature `image` about 110 wide, right-aligned |
+| 11 | P.S. | `<b>נ.ב.</b>`, a short story in 14px, a 40 huge line, the last call to action |
+
+A shorter email keeps the same spine: opening, one turn, the point, one call to action, sign-off,
+P.S.
+
 ## Build a campaign
 
 1. **Read what exists.** `get_email_campaigns` for drafts and recent sent emails. If the owner

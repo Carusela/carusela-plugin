@@ -18,7 +18,8 @@ If the owner's brief holds two ideas, suggest splitting it into two emails or tw
 
 ## The shape of a letter email
 
-Write the parts in this order. Each maps to a layout role in `SKILL.md`.
+Write the parts in this order. Each maps to a layout role in `SKILL.md`, and "The order of a
+letter email" there shows where each part sits in Carusela's own emails.
 
 1. **The hook** (the opening line, 28): answers "what is in it for me?" in three seconds.
 2. **The open loop:** a curiosity gap that pulls the reader down. Say what is coming, or what
