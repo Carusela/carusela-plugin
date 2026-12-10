@@ -156,6 +156,7 @@ to action, sign-off, P.S.
    manage_email_campaign { club_id, action: "create", subject, preview_text, body_doc,
                            header_logo: false, name }
    ```
+   `body_doc` is `{ "version": 1, "blocks": [ … ] }`.
    When the club has localization enabled, `create` also needs `content_locale` (the language the
    email is written in) and `audience_locales`: ask the owner, never guess. To change an existing
    draft, `edit_email_blocks { club_id, campaign_id, operations, expected_content_updated_at }`
