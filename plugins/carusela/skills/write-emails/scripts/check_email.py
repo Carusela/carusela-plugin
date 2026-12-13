@@ -1,10 +1,11 @@
 # check_email.py <file.json> - layout check for a Carusela email body_doc. Python 3 stdlib only.
 # The file may hold the body_doc itself, a JSON string of it, or a tool reply that contains it.
-import json, sys
+import json, re, sys
 from html.parser import HTMLParser
 
 LIMIT = {14: 38, 24: 20, 28: 16, 32: 14, 40: 10}  # drafting targets; the render decides
 BOLD14 = 36
+CTA = re.compile(r"<a\b[^>]*>(?:(?!</a>).)*?(&lt;&lt;&lt;|&gt;&gt;&gt;|<<<|>>>)", re.S)
 
 def find_doc(x):
     if isinstance(x, str):
@@ -61,7 +62,7 @@ def text_blocks(blocks):
 
 def check(doc):
     # Huge 40px lines may repeat; runs of short 14px paragraphs between big lines may be any length.
-    issues, big_run, prev_huge = [], 0, False
+    issues, big_run, prev_huge, in_ps = [], 0, False, False
     blocks = doc["blocks"]
     if len(blocks) > 60: issues.append(f"{len(blocks)} blocks, the limit is 60")
     for b in text_blocks(blocks):
@@ -69,7 +70,11 @@ def check(doc):
         if kind == "heading": issues.append(f"{bid}: heading block, use a big text line"); big_run = 0; prev_huge = False; continue
         if kind not in ("text", "callout"): big_run = 0; prev_huge = False; continue
         if kind == "text" and b.get("size") != "small": issues.append(f"{bid}: body size is not small (14px)")
-        p = Lines(); p.feed(b.get("html", "")); p.close()
+        html = b.get("html", "")
+        if " ".join(re.sub(r"<[^>]+>", " ", html).split()).startswith(("נ.ב", "P.S")): in_ps = True
+        if not in_ps and CTA.search(html) and re.sub(r"<[^>]+>|&nbsp;|\s", "", re.sub(r"<a\b.*?</a>", "", html, flags=re.S)):
+            issues.append(f"{bid}: call to action shares its block with other text; give the link its own block (only a P.S. keeps a line above it)")
+        p = Lines(); p.feed(html); p.close()
         lines = [[r for r in L if r[0].strip()] for L in p.result()]
         visible = [L for L in lines if L]
         sizes = {r[1] for L in visible for r in L}

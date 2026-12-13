@@ -98,8 +98,9 @@ The rest of the shape:
   14px line after it.
 - **Call to action:** one or two 14px lines saying why, then a line that is all link and bold:
   `<a href="https://…"><span data-color="blue"><b><u>להרשמה לסדנה מכאן &lt;&lt;&lt;</u></b></span></a>`:
-  blue, bold and underlined, its own block, at most 36 characters (a 37-character one wraps on a
-  318-wide phone). The link text says what
+  blue, bold and underlined, at most 36 characters (a 37-character one wraps on a 318-wide
+  phone). The link is a block of its own, with the lines saying why in the block before it; only
+  in the P.S. may one line sit above the link in the same block. The link text says what
   happens, never only "לחצו כאן". Ending in `<<<` is the recommended style (`>>>` in English). It
   may repeat in the P.S.
 - **Subject and preview text:** short subject with the point first (an advertising mailing gets
