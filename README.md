@@ -26,7 +26,7 @@ one you want Claude to work on.
 
 ## The skills
 
-The ten skills guide those workflows.
+The eleven skills guide those workflows.
 
 | skill | what it is for |
 |---|---|
@@ -38,6 +38,7 @@ The ten skills guide those workflows.
 | `gate-club-access` | what each access tier reaches |
 | `build-sales-funnel` | offers, coupons, a sales page (blocks, your own designed HTML page, or your own site) and its funnel, live when you ask for them, with a rollback to the previous version (a restore that changes the guarantee, countdown or value line is done by the owner in the admin) |
 | `write-sales-pages` | drafting sales, upsell, downsell and thank-you pages with the club's offer, approved business details and Carusela page layouts |
+| `write-emails` | writing a mailing or a series step that reads like a letter on a phone: one idea and one action, a clear subject, big and small lines in their place, checked before any test copy |
 | `audit-club-content` | what got created successfully and is still invisible |
 | `tune-club-mentor` | making the club's AI assistant answer from your own material |
 
