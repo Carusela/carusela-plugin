@@ -63,6 +63,7 @@ def text_blocks(blocks):
 def check(doc):
     # Huge 40px lines may repeat; runs of short 14px paragraphs between big lines may be any length.
     issues, big_run, prev_huge, in_ps = [], 0, False, False
+    gaps, since, seen_big = [], 0, False
     blocks = doc["blocks"]
     if len(blocks) > 60: issues.append(f"{len(blocks)} blocks, the limit is 60")
     for b in text_blocks(blocks):
@@ -85,6 +86,9 @@ def check(doc):
         if not big and any(r[1] >= 24 for L in visible for r in L):
             issues.append(f"{bid}: big and body text in one block; give the big line its own block")
         big_run = big_run + 1 if big else 0
+        if big:
+            if seen_big: gaps.append(since)
+            seen_big, since = True, 0
         if big_run == 3: issues.append(f"{bid}: third big block in a row")
         if huge and prev_huge: issues.append(f"{bid}: two huge (40px) lines next to each other")
         if huge and len(visible) > 2: issues.append(f"{bid}: huge (40px) line over two lines; keep it to a word or a few")
@@ -95,6 +99,7 @@ def check(doc):
             if L: cur.append(L)
             elif cur: paras.append(cur); cur = []
         if cur: paras.append(cur)
+        if not big: since += len(paras)
         for para in paras:
             words = []
             for L in para:
@@ -112,6 +117,9 @@ def check(doc):
             stacked = len(lonely) == len(words)  # every line one word on purpose: "אפס<br>שקל."
             if len(para) > 1 and lonely and not sign_off and not stacked:
                 issues.append(f"{bid}: one word alone on a line: {lonely[0]}")
+    gaps.sort()
+    if len(gaps) >= 3 and gaps[len(gaps) // 2] < 3:
+        issues.append(f"big lines come {gaps[len(gaps) // 2]} short paragraphs apart on median; put 3 to 7 between two big lines")
     return issues
 
 if __name__ == "__main__":

@@ -92,8 +92,11 @@ The rest of the shape:
 - **Rhythm:** big and huge lines are where the eye lands. A huge line often comes after 3 to 4
   body paragraphs, carrying the most hooky sentence or word of that part, and may appear several
   times in an email. A longer run of short 14px paragraphs is fine when the story needs it, as in
-  Carusela's own letters: place a big line where a sentence earns it, not by count. Never two huge
-  lines next to each other, never more than two big blocks in a row.
+  Carusela's own letters: place a big line where a sentence earns it, not by count. Between two
+  big lines run three to seven short paragraphs: the 12.12 letter has 14 big lines in 58 blocks,
+  with a median of 7 short paragraphs between two of them. A big line after every paragraph or two
+  reads as a list of headlines, and `check_email.py` notes it. Never two huge lines next to each
+  other, never more than two big blocks in a row.
 - **Numbers that prove something:** a 14px lead-in line, the number alone at 28 or 32, then a
   14px line after it.
 - **Call to action:** one or two 14px lines saying why, then a line that is all link and bold:
@@ -122,17 +125,19 @@ The rest of the shape:
 
 ## The order of a letter email
 
-Carusela's own weekly letters to its list share one shape, read from four of them sent through
-Carusela between 07.11 and 05.12.2026: no logo band, every text block `size: "small"` and
+Carusela's own weekly letters to its list share one shape, read from the letters sent through
+Carusela between 07.11 and 12.12.2026: no logo band, every text block `size: "small"` and
 right-aligned, calls to action as bold link lines rather than `button` blocks, a sign-off with a
 signature image, then a P.S. The two latest use the sizes above (a 28 opening, 24 key lines, a 32
 turn, 40 huge lines); the two earlier ones used 20px lines and `heading` blocks, which this skill
-replaces. Use this order as the default skeleton, and change it only when the email needs it.
+replaces. The three latest (05.12, 09.12 and 12.12) open straight into short 14px paragraphs of a
+scene and keep the big lines for later. Use this order as the default skeleton, and change it
+only when the email needs it.
 
 | # | Part | Blocks |
 |---|---|---|
 | 0 | Subject and preview | The subject is the hook itself, two to six words, often ending in "…"; the preview text is the story's next line and never repeats the subject |
-| 1 | Opening | The 28 opening line, or straight into short 14px paragraphs that speak to the reader (the hook and the lead) |
+| 1 | Opening | Straight into two to four short 14px paragraphs that put the reader in a scene (the subject carries the hook); a 28 opening line only when there is no scene to open on |
 | 2 | The turn | One 32 line that flips what came before |
 | 3 | The problem, shown | 14px paragraphs, a few short lines of dialogue, one centred GIF or image with `alt` |
 | 4 | The problem closed | One 32 line |
