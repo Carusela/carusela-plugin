@@ -15,6 +15,8 @@ Packaged with this skill:
   you write any words for the owner.
 - `references/layout-rules.md`: the owner-facing rules, in Hebrew, with before and after
   examples. Show the owner the relevant rule when you explain a change.
+- `references/series-templates.md`: when and how to fetch Carusela's licensed templates for a
+  cart, launch, community launch, webinar or lead series, or a one-off letter (`get_email_method`).
 - `scripts/check_email.py`: the structure check (check A below).
 
 ## What this skill forbids
@@ -190,6 +192,12 @@ to action, sign-off, P.S.
 7. **Report.** The draft name, block count, which checks ran and which were skipped, the
    screenshots, and every open question (spelling, facts, links). Schedule only when the owner
    asks, with their yes to the count `get_email_campaigns` gives.
+
+## Carusela's templates for a series or a letter
+
+For a cart, launch, community launch, webinar or lead series, or a one-off letter, Carusela may
+serve licensed templates through `get_email_method`. Read `references/series-templates.md` and
+fetch them before writing. If the tool is missing or refuses, write from this skill alone.
 
 ## Build a sequence step
 
