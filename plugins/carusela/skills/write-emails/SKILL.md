@@ -63,7 +63,8 @@ height 1.7 unless it sets a size; `size: "small"` is 14px and `size: "large"` is
 
 Never 16, 18, 20 or 22 for a headline (so never `size: "large"`), never a `heading` block for a
 hook line, never big and body text in the same block. No `data-color`, `data-highlight` or
-underline for hierarchy; links are underlined by the renderer.
+underline for hierarchy, with one exception: the call-to-action line is blue, bold and underlined
+(below), as in Carusela's own letters.
 
 **Line length.** The renderer's text column is the window width minus 72px: 246px on a 318-wide
 phone, 282px on a 354-wide one, 210px on the narrowest 282-wide one. Write to these targets
@@ -76,9 +77,14 @@ with the club's font and a `{first_name}` lengthens its line:
 
 At 318 and 354 no line may wrap. At 282 a line may wrap, but never leaving one word alone.
 Break every line with `<br>` at the end of a phrase. Never leave one word alone on a line, except
-a big line that is one word on purpose, a short sign-off ("באהבה,<br>דנה.") and the "נ.ב." label.
-A blank line between short paragraphs inside one block is `<br><br>`; keep two or three short
-paragraphs to a block when the email would pass 60 blocks.
+a big line that is one word on purpose, a short sign-off ("באהבה,<br>דנה."), the "נ.ב." label, and
+a 14px line that is a whole one-word sentence on purpose ("למה?", "התוצאה?", "<b>תוצאה.</b>"): it
+ends in a question mark, full stop, exclamation mark or colon, and the line before it ends a
+sentence too. A word left over from a sentence that wrapped is never one of these.
+
+**A block is one beat.** Put one to three short paragraphs of the same moment in a text block,
+with `<br><br>` between them, the way Carusela's own letters are built: a long letter there runs
+about 55 to 60 blocks. A big or huge line always gets its own block.
 
 The rest of the shape:
 
@@ -91,7 +97,9 @@ The rest of the shape:
 - **Numbers that prove something:** a 14px lead-in line, the number alone at 28 or 32, then a
   14px line after it.
 - **Call to action:** one or two 14px lines saying why, then a line that is all link and bold:
-  `<a href="https://…"><b>להרשמה לסדנה מכאן &lt;&lt;&lt;</b></a>`. The link text says what
+  `<a href="https://…"><span data-color="blue"><b><u>להרשמה לסדנה מכאן &lt;&lt;&lt;</u></b></span></a>`:
+  blue, bold and underlined, its own block, at most 36 characters (a 37-character one wraps on a
+  318-wide phone). The link text says what
   happens, never only "לחצו כאן". Ending in `<<<` is the recommended style (`>>>` in English). It
   may repeat in the P.S.
 - **Subject and preview text:** short subject with the point first (an advertising mailing gets
@@ -100,7 +108,9 @@ The rest of the shape:
 - **Signature:** a short text block (`באהבה,<br>דנה.`), then, if the owner has one, a signature
   `image` about 110 wide, `style: {align: "right"}`.
 - **P.S.:** a text block opening `<b>נ.ב.</b><br>`.
-- **Images:** an `image` block, width about 520, centred, with `alt`. Important words stay in
+- **Images:** an `image` block, centred, with `alt` describing it. A GIF or small image that lands
+  a beat is 240 to 320 wide, about one per section, next to a big line; a screenshot that proves
+  something is 480 to 560 wide. Important words stay in
   text, not in the image.
 - **Letter emails go without the logo band:** `header_logo: false`, unless the owner wants it.
   Hebrew text is right-aligned (an English mailing: left); centre only a section header after a
@@ -123,7 +133,7 @@ replaces. Use this order as the default skeleton, and change it only when the em
 | 0 | Subject and preview | The subject is the hook itself, two to six words, often ending in "…"; the preview text is the story's next line and never repeats the subject |
 | 1 | Opening | The 28 opening line, or straight into short 14px paragraphs that speak to the reader (the hook and the lead) |
 | 2 | The turn | One 32 line that flips what came before |
-| 3 | The problem, shown | 14px paragraphs, a few short lines of dialogue, one centred `image` with `alt` |
+| 3 | The problem, shown | 14px paragraphs, a few short lines of dialogue, one centred GIF or image with `alt` |
 | 4 | The problem closed | One 32 line |
 | 5 | The answer, named | One 40 huge line that names the product or the idea |
 | 6 | What it is, and the proof | 14px paragraphs with 24 key lines, an image, a proof line with its image |
@@ -200,7 +210,7 @@ document in it) to a file in a temporary folder you create for this run, and run
 `python3 scripts/check_email.py <file>`. It reads text blocks, callout boxes and the blocks inside
 columns, and reports: a `heading` block, a body block that is not 14px, a size outside 14, 24,
 28, 32 and 40, big and body text in one block, a third big block in a row, two huge lines next
-to each other, a huge line over two lines, a line over its target, one word alone on a line (unless every line of it is one word on purpose), more
+to each other, a huge line over two lines, a line over its target, one word alone on a line (unless every line of it is one word on purpose, or it is a 14px one-word sentence), more
 than 60 blocks. Several huge lines are fine.
 
 Before running it, check that Python is really there: `command -v python3`, and on macOS also

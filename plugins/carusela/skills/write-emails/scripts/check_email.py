@@ -99,7 +99,10 @@ def check(doc):
                 lim = LIMIT.get(size, 38) if size != 14 else (BOLD14 if all_bold else 38)
                 if len(t) > lim: issues.append(f"{bid}: {len(t)} chars at {size}px{' bold' if all_bold and size == 14 else ''}: {t}")
                 words.append(t)
-            lonely = [w for w in words if " " not in w and w not in ("נ.ב.", "נ.ב", "P.S.")]
+            ends = tuple(".?!:…")
+            lonely = [w for i, w in enumerate(words) if " " not in w and w not in ("נ.ב.", "נ.ב", "P.S.")
+                      and not (not big and w.rstrip('"\'”').endswith(ends[:4])
+                               and (i == 0 or words[i - 1].rstrip('"\'”').endswith(ends + (",", "-", "–"))))]
             sign_off = not big and len(para) == 2 and sum(map(len, words)) <= 20
             stacked = len(lonely) == len(words)  # every line one word on purpose: "אפס<br>שקל."
             if len(para) > 1 and lonely and not sign_off and not stacked:
