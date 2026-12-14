@@ -21,7 +21,6 @@ you want to work on.
 |---|---|
 | `club-orientation` | before the first write. The tool map, the three rings, and what MCP will never do |
 | `onboard-to-carusela` | a new owner, or "where do I start / what next": reads the setup state, answers product questions from `search_carusela_help`, routes to the right skill |
-| `migrate-from-rav-messer` | moving from legacy Rav Messer or Rav Messer V2, with optional Schooler content and access |
 | `seed-club-content` | importing or bulk-creating courses, recordings, tutorials, guides and agents |
 | `brand-a-club` | colours, logo, favicon, social card, published in the same call |
 | `gate-club-access` | deciding what each access tier reaches |
@@ -141,9 +140,9 @@ to the selected club. Files you choose to import go to Carusela, including any p
 in the selected export. You can use an export from either version of Rav Messer. Moving mail and
 series from Rav Messer reads the Rav Messer account you connected and passes each of its
 connector's answers, message content included, unchanged through your Claude conversation to
-Carusela, which keeps that mail as drafts and an archive. Rav Messer's connector works only on
-new Rav Messer (Live): sign in at cp.responder.live first, open "רב מסר ♥ AI" and then "ה-MCP
-הרשמי", and connect it in Claude in the same browser ([the steps](skills/seed-club-content/references/rav-messer-mail.md)). Uploading a file from Claude Code shows
+Carusela, which keeps that mail as drafts and an archive. This plugin does not add Rav Messer's
+connector: that route works only when it is already connected, on new Rav Messer (Live), and
+otherwise single mailings and series steps move by hand. Uploading a file from Claude Code shows
 Claude the one-time signed address the file is sent to. A migration import creates the members,
 courses and records in the plan you approve. Their course access opens
 when the owner adds the import to the club in the admin, where the owner chooses whether to send

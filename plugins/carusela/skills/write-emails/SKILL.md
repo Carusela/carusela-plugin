@@ -17,7 +17,6 @@ Packaged with this skill:
   examples. Show the owner the relevant rule when you explain a change.
 - `references/series-templates.md`: when and how to fetch Carusela's licensed templates for a
   cart, launch, community launch, webinar or lead series, or a one-off letter (`get_email_method`).
-- `scripts/check_email.py`: the structure check (check A below).
 
 ## What this skill forbids
 
@@ -97,7 +96,7 @@ The rest of the shape:
   Carusela's own letters: place a big line where a sentence earns it, not by count. Between two
   big lines run three to seven short paragraphs: the 12.12 letter has 14 big lines in 58 blocks,
   with a median of 7 short paragraphs between two of them. A big line after every paragraph or two
-  reads as a list of headlines, and `check_email.py` notes it. Never two huge lines next to each
+  reads as a list of headlines, and check A notes it. Never two huge lines next to each
   other, never more than two big blocks in a row.
 - **Numbers that prove something:** a 14px lead-in line, the number alone at 28 or 32, then a
   14px line after it.
@@ -219,18 +218,29 @@ with the owner's yes to `confirm_recipient_count` and the current `expected_cont
 
 ## The checks before a test send
 
-**A. Structure check.** Save exactly the `body_doc` (or the whole tool reply; the script finds the
-document in it) to a file in a temporary folder you create for this run, and run
-`python3 scripts/check_email.py <file>`. It reads text blocks, callout boxes and the blocks inside
-columns, and reports: a `heading` block, a body block that is not 14px, a size outside 14, 24,
-28, 32 and 40, big and body text in one block, a third big block in a row, two huge lines next
-to each other, a huge line over two lines, a line over its target, one word alone on a line (unless every line of it is one word on purpose, or it is a 14px one-word sentence), more
-than 60 blocks. Several huge lines are fine.
+**A. Structure check.** Read the `body_doc` block by block: text blocks, callout boxes and the
+blocks inside columns. A line is the text between two `<br>`s across its inline tags; its size
+is the `data-size` around it (14 when there is none). A paragraph is a run of lines between two
+`<br><br>`s. A block is big when every line in it is 24 or more, and huge when it is big and
+holds a 40 line. Report each of these, with the block id:
 
-Before running it, check that Python is really there: `command -v python3`, and on macOS also
-`xcode-select -p`, because there `python3` without the developer tools opens an install prompt
-instead of running. If Python is missing, do not install it unasked: go over the same list by
-reading the document, line by line, and say the script did not run.
+- more than 60 blocks;
+- a `heading` block (use a big text line instead);
+- a text block whose `size` is not `"small"` (14px);
+- a `data-size` other than 14, 24, 28, 32 or 40;
+- big and body text in one block;
+- a third big block in a row, or two huge blocks next to each other;
+- a huge line over two lines;
+- a line longer than its target in the line-length table, spaces included (14 bold is a 14px line
+  that is bold all through);
+- one word alone on a line, except where every line of the paragraph is one word on purpose, a
+  short two-line sign-off, the "נ.ב." or "P.S." label, or a 14px one-word sentence as described
+  under line length;
+- a main call to action (a link ending in `<<<` or `>>>`) that shares its block with other
+  text, before the P.S.;
+- with three or more gaps between big blocks, a median gap under 3 short paragraphs.
+
+Several huge lines are fine. Report what you found, or "structure OK".
 
 **B. Render check.** `preview_email { club_id, campaign_id, include_html: true }` (or the series
 or inline form above). It must answer `ok: true`, with empty `warnings` and no `still_to_fill`
