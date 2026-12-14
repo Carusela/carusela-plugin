@@ -69,8 +69,8 @@ member should see, like `חדש`.
 
 For a Rav Messer move, start with [migrate-from-rav-messer](../migrate-from-rav-messer/SKILL.md). The V2 mail adapter steps it links to are in `references/rav-messer-mail.md`. For any platform move, decide first what is moving:
 
-- **Payments never move.** No card numbers, CardCom tokens, Schooler credentials or active
-  subscriptions go into Carusela by any path. A member's paid access in the new club comes from a
+- **Payments never move.** Card details and active subscriptions stay on the old platform and
+  go into Carusela by no path. A member's paid access in the new club comes from a
   fresh checkout; say that to the owner up front.
 
 Before the first write, run `list_content` for the types you are about to create. A club that
