@@ -67,7 +67,7 @@ member should see, like `חדש`.
 
 ## Moving a club from another platform
 
-For a Rav Messer move, start with [migrate-from-rav-messer](../migrate-from-rav-messer/SKILL.md). The V2 mail adapter steps it links to are in `references/rav-messer-mail.md`. For any platform move, decide first what is moving:
+For a Rav Messer move, members and newsletter lists follow `references/migration-routes.md`, and mailings and series follow `references/rav-messer-mail.md`. For any platform move, decide first what is moving:
 
 - **Payments never move.** Card details and active subscriptions stay on the old platform and
   go into Carusela by no path. A member's paid access in the new club comes from a

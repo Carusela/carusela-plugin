@@ -129,7 +129,7 @@ the product works, the admin link an entry gives for a door the owner opens them
 
 | The owner's next step | Skill |
 |---|---|
-| Migrate mailing data from legacy or V2 Rav Messer | `migrate-from-rav-messer` |
+| Migrate mailing data from legacy or V2 Rav Messer | `seed-club-content` (its migration and Rav Messer mail references) |
 | Bring in or create courses, recordings, tutorials, guides or agents | `seed-club-content` |
 | Colours, logo, favicon, social card | `brand-a-club` |
 | Decide what each access tier reaches, and when it opens | `gate-club-access` |
