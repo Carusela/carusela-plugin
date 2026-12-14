@@ -170,3 +170,4 @@ Read the matching file before the work it names; each is one level down in this 
 | Uploading a file or image from the owner's disk | [references/direct-upload.md](references/direct-upload.md) (read before any direct file PUT) |
 | Nothing here or in the admin does what the owner asks, or a tool is broken | [references/asking-the-team.md](references/asking-the-team.md), "Asking the team" (read before offering or filing `submit_support_request`) |
 | Bringing in a newsletter list, a mailing file or staged contacts | [references/newsletter-list.md](references/newsletter-list.md) (read before any mailing contact import, stage or upload) |
+| Keeping or reading contacts' SMS and WhatsApp consent | [references/channel-consent.md](references/channel-consent.md) (read before `record_contact_channel_consent` or `import_contact_channel_consents`) |
