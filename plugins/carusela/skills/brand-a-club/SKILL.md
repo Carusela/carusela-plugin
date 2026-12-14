@@ -8,8 +8,8 @@ description: Change a Carusela club's colours, logo, favicon, apple icon and soc
 ## What this skill forbids
 
 **Never publish design the owner did not ask for.** `preview_design_change` publishes in the
-call itself: the change is live for members when the result comes back. There is no token, no
-draft to approve and no second call. The owner asking for the change is the approval, so make the
+call itself: the change is live for members when the result comes back. There is no token and no
+draft to approve. The owner asking for the change is the approval, so make the
 call in the same turn and send only the fields the request covers. When the request leaves the
 values open ("make it look warmer"), choosing them is part of the job; tell the owner which
 colours you chose and why.
@@ -34,9 +34,19 @@ Read `get_config` first, and keep that read: it is what you send back to undo.
   the admin brand or home screen, `get_config` shows it, and `preview_design_change` publishes it
   together with your fields. Both appear in the same `changes`. Tell the owner which lines came
   from the admin draft.
-- **Nothing to change answers `already_live`** and writes nothing, so a repeated call is safe.
+- **Nothing to change answers `already_live`** without a new publish (it may repair how the club
+  serves the live design), so a repeated call is safe.
 - **`publish_design` takes no argument.** It publishes a draft somebody saved in the admin brand
   or home screen. Call it only when the owner asks for that admin draft to go live.
+
+- **A club with language experiences has a home page per language.** When `get_config` returns
+  `language_experiences.enabled: true`, members see their language's own composition, and the
+  top-level `home_blocks` is not what they see. Send `language: "he"` or `language: "en"` with
+  `home_blocks`, and nothing else in that call: colours and assets are one per club and go in a
+  separate call without `language`. Read and send back the whole list from
+  `language_experiences.languages.<language>.home_blocks`. An empty list is refused with
+  `language`, because a language's empty home stays empty instead of showing the default. Without
+  `language`, `home_blocks` is refused and the refusal names the languages.
 
 There is no look-first mode for design over MCP: whatever `preview_design_change` receives goes
 live. An owner who wants to try a look before members see it saves a draft in the admin brand
@@ -79,20 +89,30 @@ Five, all URLs that must come from `attach_media`:
 | `apple_icon` | iOS home screen | square PNG, 180px |
 | `og_image` | social share card | **1200x630 PNG** |
 
-Upload each one first, through the two calls that strip the file's metadata, because a photo's
-GPS location would otherwise be public:
+An asset that already sits at a public https address (the owner's current site, an old platform)
+needs no upload: `attach_media` `action: "import_from_urls"` with
+`images: [{ source_url, image_surface }]` fetches it on the server, strips its metadata the same
+way finalize does and returns its `public_url` for `preview_design_change`. Read each item: one
+with `ok: false` names why (`stage: "fetch"` for an address that is private, redirects to another
+host or is over 5 MiB, `stage: "clean"` for a file that is not a supported image; an SVG address
+must end in `.svg`), and a failed one does not stop the rest. Repeating the call does not upload
+the same image again.
+
+For a file the owner selected, follow the direct upload checks in
+[club-orientation](../club-orientation/SKILL.md#files-and-accounts). The two calls below strip
+image metadata before publishing, including a photo's GPS location:
 
 1. `attach_media` `action: "stage_upload"` with a filename and the field as `image_surface`
    (`logo` for both logos, `favicon`, `apple_icon` or `og_image`)
-2. PUT the bytes to `upload_url`. When stage returned `upload_headers`, send exactly those;
-   otherwise send the file's `Content-Type` (`image/png`, `image/jpeg`, `image/gif` or
-   `image/webp`). A HEIC photo is refused: HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body
+2. PUT the selected file to the verified storage target with its known `image/png`, `image/jpeg`,
+   `image/gif` or `image/webp` Content-Type. For a vector SVG use `text/plain`. Reject any
+   additional header or conflicting Content-Type from stage. A HEIC photo is refused: HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body
 3. `attach_media` `action: "finalize_upload"` with the `staged_path` from step 1, unchanged
 4. Use the `public_url` that finalize returns in `preview_design_change`, never before: nothing
    is published until finalize succeeds
 
 PNG, JPEG, GIF, WebP and vector SVG up to 5 MiB all go this way. An SVG needs a filename ending
-in `.svg`: stage then returns `upload_headers: {"Content-Type": "text/plain"}`, and a PUT with
+in `.svg` and a PUT with `Content-Type: text/plain`. A PUT with
 `image/svg+xml` instead is refused: HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body. Finalize parses the SVG and publishes plain vector markup
 only; its title, description, metadata and comments are removed. `upload_target` is disabled:
 it refuses with "upload_target is disabled" and names these same steps.
@@ -108,8 +128,8 @@ it says the read failed, so:
   re-export it as a fresh PNG or JPEG, then start again at `stage_upload`. If a re-export fails
   the same way, tell the owner which file and the reason after the colon.
 - **vector SVG needs a .svg filename**, in that same refusal: when the file really is an SVG, it
-  was staged under another name. Stage it again with a `.svg` filename and PUT it with the
-  returned `upload_headers`.
+  was staged under another name. Stage it again with a `.svg` filename and PUT it with
+  `Content-Type: text/plain`.
 - **the .svg file contains raster bytes**: a PNG or JPEG renamed to `.svg`. Stage it again under
   its real extension.
 - **a reason after the colon that starts with `svg:`**: the SVG holds something finalize will
@@ -144,7 +164,9 @@ obvious in the image.
 Refused here, with a real door elsewhere: tracking pixels and analytics ids (admin settings,
 ANALYTICS tab), the navigation rail (admin settings, CHROME tab), feature flags (admin,
 "יכולות הקהילה" tab), the mentor's avatar and its allowed link areas (brand editor, mentor
-section), and anything in Ring C, which has its own tools (see `build-sales-funnel`).
+section), and anything in Ring C, which has its own tools (see `build-sales-funnel`). If the owner
+wants a look or a change no door offers, never say it cannot be done: offer to send it to the
+Carusela team with `submit_support_request` (see `club-orientation`, Asking the team).
 
 ## After publishing
 
@@ -174,7 +196,9 @@ Every publish is a version. Two ways back:
   live before the change, because the diff is block by block and the field replaces the list
   whole. Take it from the `get_config` read before the change only when its `home_blocks_source`
   was `published`; when it was `draft`, that list was an unpublished admin draft, and the live one
-  is `published.pages.home.blocks` in the same read.
+  is `published.pages.home.blocks` in the same read. For one language's composition, send the
+  same `language` again with that language's list from the earlier read: the live one is
+  `published.localization.variants.<language>.pages.home.blocks`.
 - **Revert a version in the admin.** The history is its own tab, `/admin?tab=brand-versions`
   ("גרסאות"). Restoring a version there loads that whole
   configuration into a draft that the owner then publishes, so copy and mentor edits published

@@ -1,12 +1,23 @@
 {
   "name": "carusela",
-  "description": "Run a Carusela club from Claude Code. Connects the Carusela MCP over OAuth and adds skills for seeding content, branding, access tiers, sales pages and funnels, private page guidance, auditing and the AI mentor.",
-  "version": "1.7.55",
+  "description": "Manage a Carusela club from Claude Code. Connects the Carusela MCP server over OAuth and adds skills for onboarding, Rav Messer migration, seeding content, branding, access tiers, sales pages and funnels, writing emails, auditing and the AI mentor.",
+  "version": "1.7.56",
   "author": {
     "name": "Carusela",
     "url": "https://carusela.com"
   },
   "homepage": "https://carusela.com",
-  "keywords": ["carusela", "club", "mcp", "courses", "membership", "hebrew"],
+  "documentationUrl": "https://carusela.com/docs/mcp",
+  "privacyPolicyUrl": "https://carusela.com/privacy",
+  "termsOfServiceUrl": "https://carusela.com/terms",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "carusela",
+    "club",
+    "mcp",
+    "courses",
+    "membership",
+    "hebrew"
+  ],
   "license": "MIT"
 }

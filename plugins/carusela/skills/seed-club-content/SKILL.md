@@ -1,6 +1,6 @@
 ---
 name: seed-club-content
-description: Load a club's courses, recordings, tutorials, guides and AI agents through the Carusela MCP without losing fields or publishing things nobody reviewed. Use when somebody wants to import, migrate, bulk-create or restructure club content, or asks to turn an existing site, syllabus, video library or another course platform (Schooler, Rav Messer, Teachable) into a club.
+description: Loads courses, recordings, tutorials, guides and AI agents into a Carusela club without losing fields or publishing unreviewed work. Use when someone says "import my course", "migrate from Schooler", "bulk-create lessons" or "turn my syllabus into a club".
 ---
 
 # Seed club content
@@ -16,12 +16,27 @@ than a club with a gap the owner knows about.
 
 **Never publish a batch before the owner has seen it, in a club that has already launched.**
 There the create is a publication: members are in, and a course that appears while you are still
-building it has been seen. Create, review, then publish.
+building it has been seen. Create, review, then publish. And publishing a course or a recording
+there tells the members about it, so the owner also decides whether they hear about it: see
+`references/publishing-and-schedule.md`, "Publishing tells the members".
 
 Before Launch this does not apply, and following it anyway is the mistake. Nobody can reach a
 pre-launch club, so a draft hides the import from the one person who wanted it, and the owner
 watching the club fill up sees an empty screen. `manage_course` and `manage_library_item` publish
 on create while the club has not launched; let them.
+
+**Never publish a recording in a launched club without asking the owner whether to tell the
+members.** Publishing a recording there is a message: every member its tier lets in gets a bell
+notice and an email about ten minutes later, and `manage_library_item` also puts an announcement
+banner on the home page. So `manage_library_item` (a create with `is_published: true`, or an
+update that publishes a draft) and `set_content_visibility` (`is_published: true` on a draft
+recording) refuse the write without `notify_members`, and the refusal says how many members would
+be notified. That refusal is the question to put to the owner, not an obstacle to route around:
+pass `notify_members: true` only when the owner said to tell the members, and
+`notify_members: false` to publish quietly, with no notice, no email and no banner. A quiet
+publish stays quiet if the recording is hidden and published again from the admin screens. The
+result's `member_notice` says what went out: `bell_notices`, `emails_queued` and
+`banner_announcement_id`. Hiding the recording before the emails leave withdraws the unsent ones.
 
 **Never write a second copy because the first one refused a field.** A refused field means that
 kind has no column for it. Find where the value belongs; do not create a different content type
@@ -43,42 +58,19 @@ member should see, like `חדש`.
 1. `list_my_clubs`, `get_config`, `get_club_overview`. Know the club before writing to it.
 2. Decide the shape on paper first: which courses, which chapters, what belongs in the library
    instead. Show it to the owner. Restructuring 70 lessons afterwards is many calls.
-3. Create categories (`manage_category`) before the content that references them.
+3. Create categories (`manage_category`) before the content that references them, including
+   `scope: "agent"` before any AI agent: an agent is refused until its category exists.
 4. Create content.
 5. Publish and gate deliberately.
 6. `audit-club-content`.
-7. Generate covers for what still has none. See Covers below.
+7. Generate covers for what still has none. See `references/covers.md`.
 
 ## Moving a club from another platform
 
-When the owner is leaving Schooler, Rav Messer, Teachable or similar, decide first what is moving:
+For a Rav Messer move, start with [migrate-from-rav-messer](../migrate-from-rav-messer/SKILL.md). The V2 mail adapter steps it links to are in `references/rav-messer-mail.md`. For any platform move, decide first what is moving:
 
-- **Content only** (courses, lessons, video links): the tools in this skill. Keep every source id
-  out of member-visible fields, as above, and report the id mapping.
-- **Members and their access too**: read `club-migration://contract` before any write. It is the
-  flow built for a whole-club move: a session, a validated manifest, a plan the owner approves once,
-  resumable batches. It asks for record hashes and file digests, so it needs a session that can run
-  code (Claude Code with a shell). If you cannot compute what it asks for, say so to the owner
-  rather than recreating members by hand.
-- **A large account** (people, memberships, fields and messages each count as a record) does not
-  fit `validate_migration_manifest`'s one-request byte limit. Stage the records first with
-  `stage_migration_records`: chunks of up to 5,000, each at its offset from 0, with the bundle's
-  total as `record_count` on every chunk, until the answer says `complete: true`. Then call
-  `validate_migration_manifest` with `use_staged_records: true` and no `records`. A chunk whose
-  answer was lost is sent again exactly as it was; a position is written once, so that changes
-  nothing. `restart: true` is the only way to replace what was staged. `get_staged_migration_records`
-  and `get_migration_validation_items` page what the server holds and what validation reported.
-  A bundle holds at most 50,000 records. For a larger account, do not split it yourself: stop and
-  tell the owner to contact Carusela support (support@carusela.com), who will help them move it.
-  `club-migration://contract` (`large_bundles`) has the same steps.
-- **A newsletter list inside the export** stays on that manifest path: the owner's approval of the
-  plan is its activation. A mailing list that arrives on its own (a Rav Messer export of contacts,
-  lists and tags) goes through the owner's file upload, `get_mailing_upload` and its
-  `upload_page`, never row by row through the conversation; a short list of a few hundred can use
-  `import_mailing_contacts`, or `stage_mailing_contacts` in a club that already sends. See
-  `club-orientation`.
-- **Payments never move.** No card numbers, CardCom tokens, Schooler credentials or active
-  subscriptions go into Carusela by any path. A member's paid access in the new club comes from a
+- **Payments never move.** Card details and active subscriptions stay on the old platform and
+  go into Carusela by no path. A member's paid access in the new club comes from a
   fresh checkout; say that to the owner up front.
 
 Before the first write, run `list_content` for the types you are about to create. A club that
@@ -121,42 +113,6 @@ recordings, tutorials and AI agents all resolve the poster frame from the provid
 lessons and recordings resolve the runtime too. A value you pass is never overwritten by that, so
 only pass one if you mean to override.
 
-To upload an image rather than reference a video, use the two calls that strip its metadata,
-because a photo's GPS location would otherwise be public: `attach_media` with
-`action: "stage_upload"`, a filename and the destination as `image_surface` (`course_cover`,
-`chapter_cover`, `lesson_thumbnail`, `library_cover` or `agent_image`), then PUT the bytes to
-the `upload_url` it returns, with the `upload_headers` it returns when there are any and the
-file's `Content-Type` otherwise, then `attach_media` with `action: "finalize_upload"` and the
-`staged_path` stage returned, unchanged. Put the `public_url` finalize returns on the row, and
-only then: nothing is published until finalize succeeds. The target is single-use and expires.
-
-This takes PNG, JPEG, GIF, WebP and vector SVG up to 5 MiB; a HEIC photo is refused: HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body. An SVG needs a filename ending in `.svg`: stage then returns
-`upload_headers: {"Content-Type": "text/plain"}`, and a PUT with `image/svg+xml` instead is refused: HTTP 400 with `"statusCode": "415"` (`invalid_mime_type`) in the body. Finalize parses the SVG and publishes plain vector markup only. `upload_target` is
-disabled: it refuses with "upload_target is disabled" and names these same steps.
-
-`already_published: true` from finalize is a success: an earlier finalize published that file, so
-use its `public_url`. A refusal from finalize has already removed the staged copy, except where
-it says the read failed:
-
-- **larger than 5 MiB**, **not a supported PNG, JPEG, GIF, WebP or vector SVG** (a HEIC photo or
-  a PDF, whatever its name says), **its metadata could not be read**: shrink it, convert it, or
-  re-export it as a fresh PNG or JPEG, then start again at `stage_upload`. If a re-export fails
-  the same way, put the file and the reason after the colon in the report.
-- **vector SVG needs a .svg filename**, in that same refusal: when the file really is an SVG, it
-  was staged under another name. Stage it again with a `.svg` filename and PUT it with the
-  returned `upload_headers`.
-- **the .svg file contains raster bytes**: a PNG or JPEG renamed to `.svg`. Stage it again under
-  its real extension.
-- **a reason after the colon that starts with `svg:`**: the SVG holds something finalize will
-  not publish, such as a `<style>` block, an embedded `<image>`, a script, animation or a
-  reference to anything outside the file. Render it to PNG and start again at `stage_upload`.
-- **nothing staged at**: the PUT never landed or the target expired. Stage and PUT again.
-- **not a path stage_upload issued to you**: pass `staged_path` exactly as stage returned it.
-- **reading or downloading the staged upload failed**: the staged copy is still there. Call
-  `finalize_upload` again with the same `staged_path`.
-- **publishing the image to cms-images failed**: report the reason it gives. Stage again only if
-  that reason is temporary.
-
 ## The four library kinds do not take the same fields
 
 One tool, one shape, four different field sets. An inapplicable field is refused by name rather
@@ -178,7 +134,8 @@ is two calls per guide and there is no way around it today.
 **The `is_published` row is a DEFAULT, not a rule.** All four accept the field on create, so a
 batch nobody has reviewed is staged by passing `is_published: false` explicitly. Omit it and
 before Launch all four go live; after Launch you get the per-kind row above, where a guide and an
-AI agent go live the moment they are created and a recording and a tutorial do not.
+AI agent go live the moment they are created and a recording and a tutorial do not. Publishing
+a recording after Launch also needs `notify_members`, see `references/publishing-and-schedule.md`.
 
 The same split applies to courses. `manage_course` publishes a created course, and the lessons
 created with it, while the club has not launched, and creates a draft afterwards. Its result says
@@ -187,124 +144,23 @@ which happened: `published: true|false` and `publish_default: "pre_launch" | "la
 because the club has not launched yet" is the sentence the owner needs, and it is also the one
 that tells them Launch will not publish anything twice.
 
-## Categories: the trap
-
-Only `courses`, `groups` and `ai_agents` have a real `category` field.
-
-**Recordings, tutorials and guides join a category by carrying its exact name in `tags`.** So:
-
-```
-manage_category  scope: "recording"  name: "לייבים מלאים"
-manage_library_item  kind: "recording"  tags: ["לייבים מלאים", "יום 1"]
-```
-
-The name in `tags` has to match the category name **character for character**. `"לייב מלא"`
-against a `"לייבים מלאים"` category attaches to nothing, and nothing tells you. After creating
-categories, check they are not empty — `audit-club-content` does this.
-
-`scope: "recording"` is the shared pool for recordings, tutorials, guides and groups.
-`scope: "course"` is the separate axis courses use. There is no third pool.
-
-## `difficulty` is a closed set
-
-Exactly four values, on recordings, tutorials and guides:
-
-```
-מתחילים · ביניים · מתקדמים · כל הרמות
-```
-
-Anything else fails with a raw Postgres constraint name. `"בינוני"` and `"מתקדם"` are both
-wrong and both look right.
-
-## Publishing and ordering
-
-`set_content_visibility` handles `is_published`, `min_tier_level`, `is_featured` (recordings
-only) and `order`.
-
-`order` is **whole-collection**: it must contain every id in that collection, in the order you
-want. A partial list is refused. One call with the full list sets the order; you do not order
-items one at a time.
-
-Groups have no published state at all. `is_private` is their only visibility axis.
-
-## Open dates
-
-Content that opens on a date or day by day is a release schedule, set **after** the course and its
-lessons exist. Their ids are in the `manage_course` result. Send one call:
-
-```
-manage_course  action: "update"  id: <course>
-  schedule: {course: {schedule_mode: "member_start"},
-             sections: [{id: <week 1>, release_offset_days: 0}, {id: <week 2>, release_offset_days: 7}]}
-```
-
-- **A drip by days** since each member joined is `member_start`. Day N is `release_offset_days` N - 1.
-- **Fixed dates** are `dates`, with `release_at` as an ISO time carrying its offset.
-- A freshly imported course has nothing open to members yet, so the call saves without a
-  confirmation.
-- `gate-club-access` explains the modes, what members see before an item opens, and the
-  `confirm_relocked_members` step for a course members already use.
-
-## Covers
-
-Once content is created and reviewed, whatever still has no cover image is the last thing to
-close. Two tools do this: `generate_cover` makes one item's image, `generate_missing_covers`
-walks the whole club.
-
-Check the tool exists first. If `generate_missing_covers` is not in `tools/list`, the club is on
-an older MCP version that does not have it. Say so and skip this step entirely; do not try to
-fake it with `generate_cover` in a loop.
-
-Generation runs on the club's AI key, which is Carusela's unless the owner has set their own in
-admin > integrations. Either way it is counted against the club's daily cover limit.
-
-Start with a dry run. Its `club_launched` field decides everything below:
-
-```
-generate_missing_covers  dry_run: true
-```
-
-**Before Launch, do not ask.** A club with no covers is a club of grey cards, and there is nobody
-to show them to yet. Finish every pre-launch batch of content by closing the cover backlog:
-
-```
-generate_missing_covers  limit: 5
-```
-
-Five is the default pre-launch, because a cover takes ten to twenty seconds and a batch has to
-come back. Keep calling it until `remaining_missing` is 0 or it stops on a refusal, and report
-each batch as it lands (generated, skipped, how many are still missing) with the club's URL, so
-the owner watches the cards fill in instead of waiting for a final count.
-
-**After Launch, ask once.** There the covers are appearing in front of members and the spend is a
-decision somebody should make on purpose. Tell the owner how many items have no cover and what it
-costs, ask, and generate nothing until they say go. Then the same loop, at whatever `limit` they
-agreed.
-
-A batch can end on `stopped_reason` before it runs out of items:
-
-- **`cover_generation_disabled`**: the club switched this off. Point the owner at
-  admin > integrations > cover generation and stop; nothing else here can turn it back on.
-- **`openai_key_missing`**: the club has no AI key it can use. Carusela's platform key normally
-  covers this, so seeing it means the club is set to use its own and has not got one on file. The
-  owner either clears that setting or adds their key in admin > integrations. There is nowhere in
-  MCP to hold a key, so this is not something to retry.
-- **`cover_daily_limit_reached`**: the club's daily cap for the day is spent. Tell the owner how
-  many items are still missing a cover, and that they can either come back tomorrow or raise the
-  limit in the same admin > integrations screen.
-- **`presenter_image_not_in_bucket`** and **`presenter_image_unreadable`**: the club has a
-  presenter photo set, and it is not a file this club can read: a URL from somewhere else, or an
-  upload that did not land. Every remaining cover would fail the same way, which is why the run
-  stops rather than producing a backlog of images without the person who is supposed to be in
-  them. The owner re-uploads the photo in the club's first-run step or in admin > integrations;
-  do not clear the setting to get past it.
-
-Every one of these is the owner's call, not a bug to route around. Report the stop, name the
-fix, and move on to closing out the rest of the report.
-
 ## Report honestly
 
 At the end, say how many of each type, how many published versus draft **and why**. Before
 Launch the answer is "published, because the club is not live yet", and an owner who is not told
-that will assume somebody has already seen it. Say what was gated to which tier, and **what had
-no source**. If a category came out empty, say so rather than letting the owner find it.
+that will assume somebody has already seen it. After Launch, say for every published recording
+whether the members were told, from `member_notice`: how many notices and emails, and whether a
+banner went up. Say what was gated to which tier, and **what had no source**. If a category came out empty, say so rather than letting the owner find it.
+
+## Where the rest lives
+
+Read the matching file before the work it names; each is one level down in this skill's `references/`.
+
+| Case | File (read when ...) |
+|---|---|
+| Moving members, a large account, an erased-person refusal, or a newsletter list inside an export | [references/migration-routes.md](references/migration-routes.md) (read before any member or migration write) |
+| Moving mail from Rav Messer (single mailings and series) | [references/rav-messer-mail.md](references/rav-messer-mail.md) (read before the first `stage_rav_messer_mail_part`) |
+| Covers that already sit at a public address, or an image from disk, and every upload refusal | [references/images-and-uploads.md](references/images-and-uploads.md) (read before `attach_media`) |
+| Categories for recordings, tutorials, guides or agents, and the `difficulty` values | [references/categories-and-difficulty.md](references/categories-and-difficulty.md) (read before creating library items or categories) |
+| Publishing, ordering, telling members, and release schedules | [references/publishing-and-schedule.md](references/publishing-and-schedule.md) (read before any publish or `set_content_visibility` call) |
+| Generating covers, and why a batch stopped | [references/covers.md](references/covers.md) (read at step 7 of the order of work) |
