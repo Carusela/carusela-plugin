@@ -7,7 +7,7 @@ This plugin does not add it and holds no address for it. Check your tool list: i
 tools are not there, do not walk the owner through connecting it; use the by-hand route below.
 
 - It exists only on new Rav Messer (Responder Live). Old Rav Messer has none: its mail and series
-  move by hand, as below, or stay a gap the owner is told about.
+  are a gap in [migrate-from-rav-messer](../../migrate-from-rav-messer/SKILL.md).
 - If the owner says the connection is failing, that is Rav Messer's to fix, through Rav Messer
   support (03-717-7777). Carusela needs no setting for it. Don't have the owner keep retrying.
 - **By hand**, with no connector, single mailings and series steps can still move. The owner copies

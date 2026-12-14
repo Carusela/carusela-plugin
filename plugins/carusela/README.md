@@ -21,6 +21,7 @@ you want to work on.
 |---|---|
 | `club-orientation` | before the first write. The tool map, the three rings, and what MCP will never do |
 | `onboard-to-carusela` | a new owner, or "where do I start / what next": reads the setup state, answers product questions from `search_carusela_help`, routes to the right skill |
+| `migrate-from-rav-messer` | moving from legacy Rav Messer or Rav Messer V2, with optional Schooler content and access |
 | `seed-club-content` | importing or bulk-creating courses, recordings, tutorials, guides and agents |
 | `brand-a-club` | colours, logo, favicon, social card, published in the same call |
 | `gate-club-access` | deciding what each access tier reaches |
