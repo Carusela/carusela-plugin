@@ -1,24 +1,16 @@
 # Moving mail from Rav Messer
 
-## Connecting Rav Messer's MCP
+## When Rav Messer's connector is there
 
-The steps below need Rav Messer's own MCP connected in this conversation, beside Carusela's. Help
-the owner connect it before you start:
+The steps below need Rav Messer's own connector already in this conversation, beside Carusela's.
+This plugin does not add it and holds no address for it. Check your tool list: if Rav Messer's
+tools are not there, do not walk the owner through connecting it; use the by-hand route below.
 
-- It works only on new Rav Messer (Responder Live, signed in at cp.responder.live). Old Rav Messer
-  has no MCP: its mail and series are a gap in [migrate-from-rav-messer](../../migrate-from-rav-messer/SKILL.md).
-- First the owner signs in at cp.responder.live with the account the mail is in, not a separate
-  Rav Bot account. On the home page: "רב מסר ♥ AI", then "ה-MCP הרשמי", then the connect button.
-  That screen stays open until the connection is done.
-- Then, in the same browser and the same browser profile, they add the connector at
-  `https://ai.responder.live/mcp` and press Connect: in claude.ai, Settings → Connectors → Add custom
-  connector; in Claude Code, `claude mcp add --transport http rav-messer https://ai.responder.live/mcp`,
-  then `/mcp`. The browser that Claude Code opens has to be the one signed in to Rav Messer.
-- Rav Messer then shows an "אישור גישה" screen. If it never appears (the link lands in the Rav Bot
-  screen, or nothing comes back to Claude), the connection is failing at Rav Messer, and only
-  Rav Messer support (03-717-7777) can fix it. Carusela needs no setting for this connection. Don't
-  have the owner keep retrying.
-- Until it is connected, single mailings and series steps can be moved by hand. The owner copies
+- It exists only on new Rav Messer (Responder Live). Old Rav Messer has none: its mail and series
+  are a gap in [migrate-from-rav-messer](../../migrate-from-rav-messer/SKILL.md).
+- If the owner says the connection is failing, that is Rav Messer's to fix, through Rav Messer
+  support (03-717-7777). Carusela needs no setting for it. Don't have the owner keep retrying.
+- **By hand**, with no connector, single mailings and series steps can still move. The owner copies
   an email's HTML from Rav Messer's editor (the source code view) and you save it as a draft with
   `manage_email_campaign`, or as a series step with `manage_email_series` `save_step`, passing
   `body_html` with `html_layout: "imported"`. The series' trigger and each step's delay are set by
@@ -30,7 +22,7 @@ the owner connect it before you start:
 ## Moving the mail
 
 - **Mail from Rav Messer** (single mailings and series), when this conversation can also call Rav
-  Messer's own MCP, connected as above, and the owner has authorized transferring these mailing
+  Messer's own connector, already in this conversation, and the owner has authorized transferring these mailing
   and series records from the named source account to the selected Carusela club. Each service
   is connected by the owner on its own. Never build `mail_series` or `mail_messages` records yourself, and never
   rewrite, summarize or reformat a Rav Messer answer: pass each one on as it came, and the server
