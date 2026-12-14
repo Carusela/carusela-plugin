@@ -32,7 +32,7 @@ the owner connect it before you start:
 - **Mail from Rav Messer** (single mailings and series), when this conversation can also call Rav
   Messer's own MCP, connected as above, and the owner has authorized transferring these mailing
   and series records from the named source account to the selected Carusela club. Each service
-  uses its own sign-in. Keep source credentials out of imports. Never build `mail_series` or `mail_messages` records yourself, and never
+  is connected by the owner on its own. Never build `mail_series` or `mail_messages` records yourself, and never
   rewrite, summarize or reformat a Rav Messer answer: pass each one on as it came, and the server
   builds the records. The mail takes a session of its own: a session that already holds other
   import work (a member file, a bundle, a connected import, staged mailing rows, draft offers or
