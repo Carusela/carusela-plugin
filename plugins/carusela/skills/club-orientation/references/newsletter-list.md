@@ -45,8 +45,9 @@ can read the preview counts.
 the same call. In a club that already sends campaigns or runs a series (`get_email_campaigns`,
 `get_email_series`), a campaign scheduled earlier could reach those addresses before the owner
 agreed. There, use `stage_mailing_contacts` instead. A Rav Messer or other platform migration
-with a manifest is neither: its list goes through the migration plan, whose approval is its
-activation (see `seed-club-content`).
+with a manifest is neither: its contacts go through the migration plan, whose approval is their
+activation. Its lists and tags, and who is on each, wait for the owner's separate yes after the
+import (see `../../seed-club-content/references/migration-routes.md`).
 
 Staging lives in the owner's open migration session (`create_migration_session`, then the same
 `session_id` on every call), and activation is refused until the owner has approved that
