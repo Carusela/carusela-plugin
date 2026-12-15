@@ -111,6 +111,16 @@ rather than step by step.
 Hebrew is the club's language. Every word a buyer reads (offer names, headings, button labels,
 the Thank You) is written in Hebrew unless the owner says otherwise.
 
+An English or USD funnel needs the club's member language experiences on, so English buyers and
+members read English. Read `language_experiences` in `get_config`; when `enabled` is false and the
+owner wants English, offer `set_member_languages` (`enabled: true`, and `default_language: "en"`
+only if members should land in English). It saves and publishes in the call and checks readiness
+first: an English home page or English content, plus English terms and privacy. When something is
+missing it changes nothing and its `to_prepare` list says what to prepare; do that with the owner,
+then call again. It does not translate and does not write the legal text. The USD switch and the
+English offer are set in the admin (Carusela/carusela#11908, Payments); this tool covers only the
+member language side, and the owner admin stays Hebrew.
+
 ### 1. Readiness
 
 `get_commerce_readiness` returns `status`: `ready`, `not_connected` (connect CardCom in the
