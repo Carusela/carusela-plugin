@@ -19,13 +19,6 @@ text and links are one per club and go in a separate call without it. Email copy
 (`memberInvite.*`, `purchaseWelcome.*`) carry their language in the key, so send them without
 `language`. Read the current values in `language_experiences.languages.<he|en>` first.
 
-**Turning language experiences on is its own tool.** `set_member_languages` turns them on or off and
-sets the default member language, through the admin switch's readiness check and publish path.
-Use it when `language_experiences.enabled` is false and a call with `language` was refused as
-`language_not_enabled`, or when the owner asks for English. It refuses with a `to_prepare` list
-(English home or content, English terms and privacy) instead of enabling a club that is not ready.
-The USD offer side is Carusela/carusela#11908.
-
 **Ring B is design.** Colours, brand assets and the home page's block composition.
 `preview_design_change` publishes them in the call itself and returns exactly what changed, from
 what to what. Despite its name it is not a preview. A design draft somebody saved in the admin and
@@ -39,6 +32,13 @@ instead of the top-level `home_blocks`. To undo, call
 `preview_design_change` again with the old values, or revert a version in the admin versions tab
 (`/admin?tab=brand-versions`).
 See `brand-a-club`.
+
+`set_member_languages` also requires `design_publish`. If a write returns `language_not_enabled`,
+ask whether the owner wants English for members before turning it on. An explicit request to
+enable English is enough. `enabled` switches language experiences on or off, and
+`default_language` sets the default (`he` or `en`). The tool publishes the design draft in the
+same call. If it returns `published: false`, explain `to_prepare` before trying again.
+The owner admin stays Hebrew. Choosing USD (Carusela/carusela#11908) never turns on English.
 
 **Ring C is money and access.** Prices, offers, trials, instalments, coupons and member tiers.
 Only an owner or an admin of the club can call these tools. They stage, then apply, both in the

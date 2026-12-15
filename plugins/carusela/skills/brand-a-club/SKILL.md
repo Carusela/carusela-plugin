@@ -39,11 +39,11 @@ Read `get_config` first, and keep that read: it is what you send back to undo.
 - **`publish_design` takes no argument.** It publishes a draft somebody saved in the admin brand
   or home screen. Call it only when the owner asks for that admin draft to go live.
 
-- **To get a home page per language, turn language experiences on first** with
-  `set_member_languages`. It needs the owner's English home draft (prepared in the admin home
-  screen under שפות ותוכן לחברים, since `language: "en"` is refused while the switch is off), plus
-  English content or home blocks, and English terms and privacy. It answers with what to prepare
-  when they are missing.
+- When the owner asks for English, call `set_member_languages` with `enabled: true`. Explain any
+  `to_prepare` item. The owner prepares an English home draft in `/admin?tab=home` under
+  שפות ותוכן לחברים, since `language: "en"` is refused while the switch is off. They need English
+  home blocks or published content for English members, plus English terms and privacy. The call
+  publishes the pending design draft. To change just the default, send `default_language` alone.
 - **A club with language experiences has a home page per language.** When `get_config` returns
   `language_experiences.enabled: true`, members see their language's own composition, and the
   top-level `home_blocks` is not what they see. Send `language: "he"` or `language: "en"` with
