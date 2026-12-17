@@ -13,6 +13,18 @@ cover studio in the admin (ניהול > הגדרות > AI ויצירת תמונ�
 content with no cover that `generate_missing_covers` would; offer a request to the Carusela team
 only for what the studio does not do.
 
+A course has two images, and each is its own generation and its own credit. The card image
+(`course_card`, `thumbnail_url`; `course_cover` is another name for it) is what course cards,
+lists, the checkout and email show. The page cover (`course_page_cover`, `page_cover_url`, the
+owner's "באנר לראש דף הקורס") is the wide banner at the top of the course page, and the page
+shows the card image when it is empty. `generate_cover` draws the card image unless the call
+passes `placement: "page_cover"`, which only a course takes, and its reply names the
+`placement` and the `column` it wrote. Ask for the banner only when the owner wants one: it is a
+second cover from the credit. If the call answers `cover_page_cover_unavailable`, the club's
+image generation cannot draw a banner yet; nothing was generated or charged, and an image the
+owner uploads still goes on `page_cover_url` through `manage_course`. `generate_missing_covers`
+never draws a banner: a page cover is never missing, since the page falls back to the card.
+
 Generation runs on the club's AI key, which is Carusela's unless the owner has set their own in
 admin > integrations. On Carusela's key each cover counts against the monthly cover credit of the
 club's package; on the club's own key, or with no credit, against the club's daily cover limit.
@@ -43,6 +55,12 @@ costs, ask, and generate nothing until they say go. Then the same loop, at whate
 agreed. `manage_course` also registers missing covers for a course and its chapters when it creates
 the course or writes lesson content, so after Launch pass `generate_covers: false` on those calls
 until the owner says go.
+
+A course or chapter whose automatic cover the owner deleted comes back in `removed_by_owner`, not
+in `generated`: the run leaves it missing on purpose, draws nothing and spends no credit, and it
+still counts in `remaining_missing`. Do not call the batch again for it. Tell the owner it was
+skipped because they removed that cover, and if they want a new one, that is one `generate_cover`
+call for that item, at one credit.
 
 A batch can end on `stopped_reason` before it runs out of items:
 
