@@ -20,11 +20,14 @@ Packaged with this skill:
 
 ## What this skill forbids
 
-**Never mail real people without the owner's yes to the recipient count.** Drafts, edits of a
-draft and test sends reach nobody else. `schedule`, `activate`, and any save or edit of a step
+**Never schedule or activate mail to real people without the owner's yes to the recipient count.**
+Drafts and edits of a draft email nobody, and a test send goes only to the signed-in account's
+own confirmed address. `schedule`, `activate`, and any save or edit of a step
 in a series that is active, or paused with people already queued for that step, can reach
 real people. They need `confirm_recipient_count`, and that number
-comes from the owner, never from a guess. Build, check, test, and schedule only when the owner
+comes from the owner, never from a guess. The yes covers the count shown at that moment: a
+scheduled campaign counts its lists again when it sends, and contacts added later are reached by
+it and by active series without a new count. Build, check, test, and schedule only when the owner
 asks.
 
 **Never change the owner's words without their yes.** When the owner gives the text, you choose

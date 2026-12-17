@@ -7,8 +7,8 @@ description: Change a Carusela club's colours, logo, favicon, apple icon and soc
 
 ## What this skill forbids
 
-**Never publish design the owner did not ask for.** `preview_design_change` publishes in the
-call itself: the change is live for members when the result comes back. There is no token and no
+**Never publish design the owner did not ask for.** Despite its name, `preview_design_change`
+publishes in the call itself, together with any pending admin draft: the change is live for members when the result comes back. There is no token and no
 draft to approve. The owner asking for the change is the approval, so make the
 call in the same turn and send only the fields the request covers. When the request leaves the
 values open ("make it look warmer"), choosing them is part of the job; tell the owner which
