@@ -1,6 +1,6 @@
 ---
 name: write-sales-pages
-description: Write and design a Carusela Sales, Upsell, Downsell or Thank You page from the owner's brief and verified offer. Use for designed pages, page copy, saving a draft and reviewing it in Carusela.
+description: Write and design a Carusela Sales, Upsell, Downsell or Thank You page from the owner's brief and verified offer. Use for designed pages, page copy, saving a draft, reviewing it in Carusela and publishing it when the owner asks.
 ---
 
 # Write and design pages for Carusela
@@ -28,7 +28,7 @@ approved their use. For a paid offer, check checkout readiness and the owner's s
   accepted by the tool's schema, and structured sections containing the approved copy and
   assets. An Upsell or Downsell needs its saved step offer. The server resolves the applicable
   offer price and returns `page_sha256`, byte count, renderer version and warnings. Read the
-  warnings and attach the hash to the draft. Rendering alone neither attaches nor publishes it.
+  warnings and attach the hash to the draft. Rendering stores the page and returns its hash; it does not attach or publish it.
 - For an original custom layout, including a recurring or trial offer the renderer cannot
   represent, author the HTML from the owner's brief or use the HTML the owner explicitly
   supplied. Save it with `save_sales_funnel_page` and attach its hash. If the owner specifically

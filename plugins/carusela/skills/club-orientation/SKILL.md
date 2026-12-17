@@ -58,7 +58,8 @@ in that call. Use the tool that matches what the owner asked for:
 - **The request leaves a value open** (no price given, no winner named, which lessons go behind
   which tier): ask for the value. That is a question about what to do, not a confirmation.
 - **The owner asks to see it first**: the read-only previews for Sales pages and Funnels show it
-  without writing (see `build-sales-funnel`). Design has no look-first mode over MCP.
+  without writing (see `build-sales-funnel`). Design has no look-first mode over MCP:
+  `preview_design_change` is not one of these previews, it publishes.
 
 Never send `confirmation_token`. No tool accepts it now; a tool that receives it refuses the call
 and the refusal names the retired argument. Call again without it, after reading the current
@@ -93,7 +94,7 @@ get_club_overview        -> how much of each content type exists, published vs d
 
 Three read-only calls. They cost nothing and they answer most of what you were about to guess.
 
-## What MCP will never do, so stop looking
+## What the MCP does not do, and the door to use instead
 
 - Charge a member, or connect or change the payment terminal (refunds are possible:
   `refund_member_purchase`)
@@ -110,8 +111,8 @@ Three read-only calls. They cost nothing and they answer most of what you were a
   platform is the exception: `change_club_address` moves it, owner only, after the owner confirms
   its warning
 - Read contact details on a seat without member data access: member, lead and course-member
-  tools need the `member_pii` capability, mailing list members are the owner's
-  (`mailing_lists`), and `list_course_completions` gives finishers' names and emails only to a
+  tools need the `member_pii` capability, mailing list members and their addresses need the
+  `mailing_lists` capability (an owner or admin seat), and `list_course_completions` gives finishers' names and emails only to a
   seat that also holds `member_pii`. The exception is course registration: the course admission
   member list and `manage_course_cohorts` `list_members` give names and emails to any seat with
   course enrollment, the operations seat included
@@ -170,3 +171,4 @@ Read the matching file before the work it names; each is one level down in this 
 | Uploading a file or image from the owner's disk | [references/direct-upload.md](references/direct-upload.md) (read before any direct file PUT) |
 | Nothing here or in the admin does what the owner asks, or a tool is broken | [references/asking-the-team.md](references/asking-the-team.md), "Asking the team" (read before offering or filing `submit_support_request`) |
 | Bringing in a newsletter list, a mailing file or staged contacts | [references/newsletter-list.md](references/newsletter-list.md) (read before any mailing contact import, stage or upload) |
+| Keeping or reading contacts' SMS and WhatsApp consent | [references/channel-consent.md](references/channel-consent.md) (read before `record_contact_channel_consent` or `import_contact_channel_consents`) |
