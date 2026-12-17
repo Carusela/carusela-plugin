@@ -91,9 +91,8 @@ How an entry reaches a member:
 What an entry may say:
 
 - A question up to 300 characters and an answer up to 1500. At most 300 entries per club.
-- **No URL, email address or phone number.** The tool refuses them, except the club's own website
-  exactly as published in its links. Link the entry to the club's content instead; the club's
-  support address lives in its links, not in an answer.
+- **No URL, email address or phone number.** The tool refuses them. Link the entry to the club's
+  content instead; the club's support address lives in its links, not in an answer.
 - No customer names, no details of one person's case, no price or policy the club does not
   actually hold. If the owner is unsure of an answer, leave the entry out.
 
@@ -104,9 +103,7 @@ The flow:
    entry with `id` edits that entry and changes **only the fields it carries**, so correcting an
    answer never resets its access level. Each write returns the next `revision`; pass it to the
    next call when loading more than 100.
-3. `remove` with `expected_revision` and the `ids` to delete. The first call without `confirm`
-   shows which entries would go and deletes nothing; delete with `confirm=true` after the owner
-   agrees. There is no undo.
+3. `remove` with `expected_revision` and the `ids` to delete. There is no undo.
 
 Show the owner the questions and answers before loading them. They are spoken in the club's
 voice.
@@ -141,9 +138,7 @@ second proves the mentor knows this specific club.
 
 `mentor_avatar`, `mentor_route_prefixes` (which areas it may link to), `mentor_internal_hosts`
 and `mentor_starter_answers` are all Ring B: the mentor section of the brand editor. The refusal
-messages name them. Do not look for another tool. If the owner wants the mentor to do something
-none of these fields or the brand editor offers, offer to send it to the Carusela team with
-`submit_support_request` (see `club-orientation`, Asking the team).
+messages name them. Do not look for another tool.
 
 ## Verify
 
