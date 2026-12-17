@@ -1,12 +1,16 @@
 {
   "name": "carusela",
   "description": "Manage a Carusela club from Claude Code. Connects the Carusela MCP server over OAuth and adds skills for onboarding, Rav Messer migration, seeding content, branding, access tiers, sales pages and funnels, writing emails, auditing and the AI mentor. With the signed-in account's club role, Claude can read members' and leads' contact details and purchase status, publish content, pages and design changes (publishing can notify members by bell and email), import mailing lists, schedule email campaigns, run email series, send member invitations, request refunds, delete content, and send support requests and unanswered help questions to the Carusela team.",
-  "version": "1.7.61",
+  "version": "1.7.62",
   "author": {
     "name": "Carusela",
     "url": "https://carusela.com"
   },
   "homepage": "https://carusela.com",
+  "documentationUrl": "https://carusela.com/docs/mcp",
+  "privacyPolicyUrl": "https://carusela.com/privacy",
+  "termsOfServiceUrl": "https://carusela.com/terms",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "carusela",
     "club",
