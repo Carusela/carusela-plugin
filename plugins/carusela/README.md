@@ -36,4 +36,16 @@ You can also name one: "use audit-club-content".
 
 ## What your account can do
 
+Carusela checks your role in the selected club, and Claude can do what that role allows. Tool
+inputs and results appear in your Claude conversation. Depending on the role, Claude can:
+
+- read members' and leads' contact details and purchase status
+- publish content, sales pages, funnels and design changes; publishing a post, a course or a
+  recording can send members a bell notice and an email
+- import mailing lists, schedule email campaigns, run email series and send member invitations
+- request a refund for an existing purchase or subscription
+- delete or archive content, coupons and other club records
+- send a support request, or a help question Carusela's help could not answer, to the Carusela
+  team
+
 [Privacy](https://carusela.com/privacy) · [Terms](https://carusela.com/terms) · [MCP documentation](https://carusela.com/docs/mcp)
