@@ -58,7 +58,8 @@ in that call. Use the tool that matches what the owner asked for:
 - **The request leaves a value open** (no price given, no winner named, which lessons go behind
   which tier): ask for the value. That is a question about what to do, not a confirmation.
 - **The owner asks to see it first**: the read-only previews for Sales pages and Funnels show it
-  without writing (see `build-sales-funnel`). Design has no look-first mode over MCP.
+  without writing (see `build-sales-funnel`). Design has no look-first mode over MCP:
+  `preview_design_change` is not one of these previews, it publishes.
 
 Never send `confirmation_token`. No tool accepts it now; a tool that receives it refuses the call
 and the refusal names the retired argument. Call again without it, after reading the current
@@ -93,7 +94,7 @@ get_club_overview        -> how much of each content type exists, published vs d
 
 Three read-only calls. They cost nothing and they answer most of what you were about to guess.
 
-## What MCP will never do, so stop looking
+## What the MCP does not do, and the door to use instead
 
 - Charge a member, or connect or change the payment terminal (refunds are possible:
   `refund_member_purchase`)

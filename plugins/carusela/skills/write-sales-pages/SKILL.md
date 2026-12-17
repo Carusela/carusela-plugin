@@ -1,6 +1,6 @@
 ---
 name: write-sales-pages
-description: Write and design a Carusela Sales, Upsell, Downsell or Thank You page from the owner's brief and verified offer. Use for designed pages, page copy, saving a draft and reviewing it in Carusela.
+description: Write and design a Carusela Sales, Upsell, Downsell or Thank You page from the owner's brief and verified offer. Use for designed pages, page copy, saving a draft, reviewing it in Carusela and publishing it when the owner asks.
 ---
 
 # Write and design pages for Carusela

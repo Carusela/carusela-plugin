@@ -35,7 +35,9 @@ update that publishes a draft) and `set_content_visibility` (`is_published: true
 recording) refuse the write without `notify_members`, and the refusal says how many members would
 be notified. That refusal is the question to put to the owner, not an obstacle to route around:
 pass `notify_members: true` only when the owner said to tell the members, and
-`notify_members: false` to publish quietly, with no notice, no email and no banner. A quiet
+`notify_members: false` to publish quietly, with no notice, no email and no banner (a course
+publishes quietly only on a server with the course choice; see
+`references/publishing-and-schedule.md`). A quiet
 publish stays quiet if the recording is hidden and published again from the admin screens. The
 result's `member_notice` says what went out: `bell_notices`, `emails_queued` and
 `banner_announcement_id`. Hiding the recording before the emails leave withdraws the unsent ones.
