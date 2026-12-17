@@ -1,6 +1,6 @@
 ---
 name: seed-club-content
-description: Loads courses, recordings, tutorials, guides and AI agents into a Carusela club without losing fields or publishing unreviewed work. Use when someone says "import my course", "migrate from Schooler", "bulk-create lessons" or "turn my syllabus into a club".
+description: Loads courses, recordings, tutorials, guides and AI agents into a Carusela club without losing fields, and says before each create which kinds go live at once. Use when someone says "import my course", "migrate from Schooler", "bulk-create lessons" or "turn my syllabus into a club".
 ---
 
 # Seed club content
@@ -16,7 +16,9 @@ than a club with a gap the owner knows about.
 
 **Never publish a batch before the owner has seen it, in a club that has already launched.**
 There the create is a publication: members are in, and a course that appears while you are still
-building it has been seen. Create, review, then publish. And publishing a course or a recording
+building it has been seen. Create, review, then publish. Guides and AI agents need care:
+`manage_library_item` makes them live the moment they are created unless the create passes
+`is_published: false`, so pass it there. And publishing a course or a recording
 there tells the members about it, so the owner also decides whether they hear about it: see
 `references/publishing-and-schedule.md`, "Publishing tells the members".
 
@@ -33,7 +35,9 @@ update that publishes a draft) and `set_content_visibility` (`is_published: true
 recording) refuse the write without `notify_members`, and the refusal says how many members would
 be notified. That refusal is the question to put to the owner, not an obstacle to route around:
 pass `notify_members: true` only when the owner said to tell the members, and
-`notify_members: false` to publish quietly, with no notice, no email and no banner. A quiet
+`notify_members: false` to publish quietly, with no notice, no email and no banner (a course
+publishes quietly only on a server with the course choice; see
+`references/publishing-and-schedule.md`). A quiet
 publish stays quiet if the recording is hidden and published again from the admin screens. The
 result's `member_notice` says what went out: `bell_notices`, `emails_queued` and
 `banner_announcement_id`. Hiding the recording before the emails leave withdraws the unsent ones.

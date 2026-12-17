@@ -19,7 +19,7 @@ you want to work on.
 
 | skill | when it fires |
 |---|---|
-| `club-orientation` | before the first write. The tool map, the three rings, and what MCP will never do |
+| `club-orientation` | before the first write. The tool map, the three rings, and what the MCP does not do, with the door to use instead |
 | `onboard-to-carusela` | a new owner, or "where do I start / what next": reads the setup state, answers product questions from `search_carusela_help`, routes to the right skill |
 | `migrate-from-rav-messer` | moving from legacy Rav Messer or Rav Messer V2, with optional Schooler content and access |
 | `seed-club-content` | importing or bulk-creating courses, recordings, tutorials, guides and agents |
@@ -76,7 +76,8 @@ Claude conversation. People with audit access can review club activity with `get
   purchases at checkout; no tool charges a member's card. Purchase lists also show PayPal
   purchases, which no tool can refund.
 - **Images.** Carusela can generate a cover for a course or other supported content and attach it to
-  that item. OpenAI makes the cover from the item's title and description and, when the club has
+  that item, and for a course also the banner at the top of its course page, a second image that
+  counts on its own. OpenAI makes the cover from the item's title and description and, when the club has
   one, its presenter photo, on the club's own OpenAI key or Carusela's, and it counts against the
   club's credits or a daily limit. Setting a presenter photo turns cover generation on and starts
   covers for the club's courses that have no card image, using the club's credits, without a

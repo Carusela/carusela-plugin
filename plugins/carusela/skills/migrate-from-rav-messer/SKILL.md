@@ -7,7 +7,7 @@ description: Plan, resume or verify a move from legacy Rav Messer or Rav Messer 
 
 ## Start with discovery
 
-- Reading a sample or a status changes nothing. `validate_migration_manifest` and
+- Reading a sample or a status changes nothing in the club or the workspace. `validate_migration_manifest` and
   `plan_migration_import` are writes: they store a validation and a dry-run plan in the club's
   migration workspace, though neither imports anything into the club. Before any write, use `list_my_clubs` to resolve the destination. If multiple clubs could match, ask the owner to choose and carry that `club_id` on every destination call.
 - Identify each source account and edition from connector metadata, owner-provided export headers or the source admin when available. Use `search_carusela_help` for current migration and sender guidance, then check the available MCP tools and resources. Verify current limitations before bulk writes. V2 (Live) and legacy exports can coexist. If the source is ambiguous or unreadable, report what evidence is missing. A legacy connector refusal means read from the legacy export or source admin with the owner's authorization. Never send legacy responses to a V2 parser or ask for secrets in chat.

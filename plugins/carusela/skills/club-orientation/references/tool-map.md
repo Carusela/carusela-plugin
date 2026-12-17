@@ -18,7 +18,7 @@
 | Bring in a newsletter list | A file, or over about 500 rows: `get_mailing_upload`. A short list: `import_mailing_contacts`, or `stage_mailing_contacts` when the club already sends (see `newsletter-list.md`) |
 | Keep contacts' SMS and WhatsApp consent, or read it | `record_contact_channel_consent` for one decision, `import_contact_channel_consents` for a source's export, `get_contact_channel_consents` to read (see `channel-consent.md`). Nothing sends SMS or WhatsApp |
 | Plan or resume a move from Rav Messer | [migrate-from-rav-messer](../../migrate-from-rav-messer/SKILL.md), including the supported series import route and optional Schooler access |
-| See the mail imported from another mailing system | `get_imported_mail`, and `preview_email` with `imported_message_id` for one email. Drafts and an archive: nothing sends them |
+| See the mail imported from another mailing system | `get_imported_mail`, and `preview_email` with `imported_message_id` for one email. They are stored in the club as drafts and an archive; reading them emails nobody |
 | Copy the images of imported mail into the club | `copy_imported_mail_images`, called until `done` is true; `get_imported_mail` lists each email's `image_finding_codes`, and with its `message_id` its `image_findings` |
 | See what is for sale, and whether the club can sell | `get_commerce_catalog`, `get_commerce_changes`, `get_commerce_readiness` |
 | Set a price, an offer, a trial, a coupon or a member tier | `manage_offer`, `manage_coupon`, `manage_membership_tier`, then `apply_commerce_changes` |

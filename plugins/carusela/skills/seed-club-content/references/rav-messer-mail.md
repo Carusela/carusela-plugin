@@ -78,8 +78,8 @@ tools are not there, do not walk the owner through connecting it; use the by-han
   sealed and takes no more parts: to change it, cancel the session and send the mail again in a
   new one.
 
-  Tell the owner what they get. The mail lands as drafts and an archive, and nothing is sent to
-  anyone. A single mailing Rav Messer counted as sent is kept as sent. Rav Messer gives no subject
+  Tell the owner what they get. The mail is stored in the club as drafts and an archive, and this step
+  emails nobody. A single mailing Rav Messer counted as sent is kept as sent. Rav Messer gives no subject
   for a series' message, so each series step takes its step name as a draft subject, marked for the
   owner to check before the series runs. No screen shows the imported mail yet, so do not send the
   owner looking for it: once the import is done, show it yourself. `get_imported_mail` lists the

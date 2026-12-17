@@ -21,8 +21,10 @@ The server fetches each image, strips its metadata exactly as `finalize_upload` 
 publishes it. With `set_on` it also sets it as the cover, so this replaces stage, PUT, finalize
 and the `manage_course` / `manage_chapter` / `manage_library_item` update for each image.
 `set_on.kind` is `course`, `chapter` (by `id`, or `course_id` with `chapter_name`), `guide`,
-`recording`, `tutorial`, `event` or `group`. A lesson thumbnail or an AI agent image is not a
-`set_on` kind: import without `set_on` and put the returned `public_url` on the row.
+`recording`, `tutorial`, `event` or `group`, and a course's `set_on` sets its card image. A
+course page banner, a lesson thumbnail or an AI agent image is not a `set_on` target: import it
+without `set_on` (a banner with `image_surface: "course_page_cover"`) and put the returned
+`public_url` on the row, for a banner `manage_course` `page_cover_url`.
 
 Read every item in `images` in the answer; each one stands alone and a failed one did not stop
 the rest:
@@ -48,8 +50,8 @@ Use the file the owner chose and the direct upload checks in
 
 To upload an image rather than reference a video, use the two calls that strip its metadata,
 because a photo's GPS location would otherwise be public: `attach_media` with
-`action: "stage_upload"`, a filename and the destination as `image_surface` (`course_cover`,
-`chapter_cover`, `lesson_thumbnail`, `library_cover` or `agent_image`), then PUT the bytes to
+`action: "stage_upload"`, a filename and the destination as `image_surface` (`course_card`, or `course_cover`, its other name;
+`course_page_cover`, for the course page banner; `chapter_cover`, `lesson_thumbnail`, `library_cover` or `agent_image`), then PUT the bytes to
 the verified `upload_url` with the selected raster file's known image MIME type, or `text/plain`
 for a vector SVG. Reject any extra header or conflicting Content-Type from stage. After a
 successful upload, call `attach_media` with `action: "finalize_upload"` and the
