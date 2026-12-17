@@ -1,7 +1,7 @@
 {
   "name": "carusela",
   "description": "Manage a Carusela club from Claude Code. Connects the Carusela MCP server over OAuth and adds skills for onboarding, Rav Messer migration, seeding content, branding, access tiers, sales pages and funnels, writing emails, auditing and the AI mentor.",
-  "version": "1.7.58",
+  "version": "1.7.59",
   "author": {
     "name": "Carusela",
     "url": "https://carusela.com"

@@ -110,8 +110,8 @@ Three read-only calls. They cost nothing and they answer most of what you were a
   platform is the exception: `change_club_address` moves it, owner only, after the owner confirms
   its warning
 - Read contact details on a seat without member data access: member, lead and course-member
-  tools need the `member_pii` capability, mailing list members are the owner's
-  (`mailing_lists`), and `list_course_completions` gives finishers' names and emails only to a
+  tools need the `member_pii` capability, mailing list members and their addresses need the
+  `mailing_lists` capability (an owner or admin seat), and `list_course_completions` gives finishers' names and emails only to a
   seat that also holds `member_pii`. The exception is course registration: the course admission
   member list and `manage_course_cohorts` `list_members` give names and emails to any seat with
   course enrollment, the operations seat included
