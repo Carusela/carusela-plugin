@@ -47,5 +47,3 @@ inputs and results appear in your Claude conversation. Depending on the role, Cl
 - delete or archive content, coupons and other club records
 - send a support request, or a help question Carusela's help could not answer, to the Carusela
   team
-
-[Privacy](https://carusela.com/privacy) · [Terms](https://carusela.com/terms) · [MCP documentation](https://carusela.com/docs/mcp)
