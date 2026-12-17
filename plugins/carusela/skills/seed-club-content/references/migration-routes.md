@@ -11,8 +11,9 @@
   A member export file needs no shell: see the next bullet.
 - **A member export file** (CSV or Excel from Schooler, Rav Messer, Teachable or a spreadsheet)
   goes through the owner's upload in the club's admin, never row by row into `import_members` or
-  `stage_migration_records`. The rows go from the owner's browser to the club without passing
-  through the conversation, and the server hashes the manifest, so no shell is needed.
+  `stage_migration_records`. With this upload the file's rows go from the owner's browser to the
+  club without passing through the conversation (the staged-records, mailing-contact and Rav
+  Messer mail routes do pass rows and contact details through it), and the server hashes the manifest, so no shell is needed.
   1. `create_migration_session`.
   2. `get_migration_member_upload` with the `session_id`, then send the owner to its `upload_page`,
      where they pick the file, map its columns with a preview and save.

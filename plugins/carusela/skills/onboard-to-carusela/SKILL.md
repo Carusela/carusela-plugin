@@ -22,14 +22,15 @@ it". If no entry mentions it, you do not know, and you say so.
 tiers, mentor, payment connection and sales pages are all readable. Read them, then ask the owner
 only what no tool holds.
 
-**Never change the club from this skill.** It orients and routes; the writes it can cause are
-the help note below and, after the owner's yes, a support request, both read by the Carusela team. Every change goes through the skill that
+**Do not change the club's content or settings from this skill.** It orients and routes; the
+writes it can cause are the help note below, made by `search_carusela_help` without a separate
+yes, and, after the owner's yes, a support request, both read by the Carusela team. Every change goes through the skill that
 owns that job, which carries the rules for it. Load that skill and let it make the call.
 
 **Never put the owner's business details into a help question or a support request they did not
 see.** A help question is a question about the product, in general terms. When the help has no
 answer, the question as sent may be noted on the owner's Carusela support timeline, where the
-Carusela team reads it. Client names, prices
+Carusela team reads it, so show the owner the wording before you ask it. Client names, prices
 the owner quoted you and member details stay out of it.
 
 ## Step 1: read the club before you say anything about it

@@ -1,8 +1,9 @@
 # Series templates from Carusela
 
 Carusela serves licensed email templates for some kinds of series and for a one-off letter, through
-the MCP tool `get_email_method`. They are private: the text lives on Carusela's server and reaches
-only an eligible owner or admin seat, so this plugin holds none of it. This page tells you when to
+the MCP tool `get_email_method`. The text lives on Carusela's server and this plugin holds none of it.
+Carusela serves it only to an owner or admin seat of a club with an entitled subscription or an
+explicit grant. Once fetched, the text is in your Claude conversation like any tool result. This page tells you when to
 fetch them and how to use them.
 
 ## Which kind
