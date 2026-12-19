@@ -50,7 +50,9 @@ min_tier_level: <a level the club defines>
 
 The same tool carries `is_published`, `is_featured` (recordings only) and `order`. An axis a
 type does not have is refused by name rather than ignored, so a change that cannot happen never
-reports success.
+reports success. Publishing a draft recording in a launched club also needs `notify_members:
+true|false`, because it sends the members the tier lets in a bell notice and an email: ask the
+owner, and set the tier first, so the notice reaches the audience of the new tier.
 
 **A course and its lessons are gated separately.** Setting the course does not cascade. If the
 owner wants a free preview lesson inside a paid course, that is exactly how you build it: course
@@ -72,7 +74,8 @@ cannot use what they bought, and support absorbs the difference.
 ## Open content on a schedule
 
 Tiers decide **who** gets in. The release schedule decides **when**, for people who already have
-access. It never opens anything to someone without access, and it never takes away what they own.
+access. It never opens anything to someone without access. A change that would close lessons members
+already opened is written only after the owner confirms the count (see below).
 Read the schedule first:
 
 ```
@@ -124,7 +127,9 @@ the approval, and the apply happens in that call. If the request leaves the pric
 level open, ask for it first. A new tier is not a rung of the ladder until it is applied, so gate
 content against it afterwards, not before. Check `get_commerce_readiness` before promising a paid
 offer: without a connected terminal it can be staged and cannot be sold. See `build-sales-funnel`
-for the fields.
+for the fields. If the owner wants an access rule the ladder, the schedule and the tiers cannot
+express, offer to send it to the Carusela team with `submit_support_request` (see
+`club-orientation`, Asking the team).
 
 ## Verify
 

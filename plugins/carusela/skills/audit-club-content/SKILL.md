@@ -14,6 +14,10 @@ it, attach it or rename it. Deleting removes the owner's work to make a report l
 **Never report a clean audit you did not run.** Each check below is a real call. If one could
 not run, say which and why.
 
+**Never leave a finding at "cannot be fixed".** When a fix the owner wants is beyond the tools,
+offer to send it to the Carusela team with `submit_support_request` (see `club-orientation`,
+Asking the team).
+
 ## Why this exists
 
 The failures this surface produces are quiet ones. Nothing errors. The tool returns success, the
@@ -32,8 +36,8 @@ Compare `total` against `published` for every type. Anything with a gap has draf
 
 Then the reason for the gap, which is not the same for every type:
 
-- **recordings and tutorials are created as drafts.** If a batch was imported and never
-  published, this is why.
+- **recordings and tutorials are created as drafts on a launched club.** If a batch was imported
+  after Launch and never published, this is why. Before Launch they are created live.
 - **guides and AI agents are created live.** A gap here means somebody unpublished on purpose.
 - **groups have no published state at all.** `is_private` is their only axis.
 
@@ -57,7 +61,11 @@ them. If content sits behind a false flag, the finding names that tab: "switch X
 ```
 manage_category  action: "list"  scope: "recording"
 manage_category  action: "list"  scope: "course"
+manage_category  action: "list"  scope: "agent"
 ```
+
+The `agent` list is the AI agents' own categories, and its `used_by.ai_agents` count is how many
+agents carry each one.
 
 For each one, check whether anything actually carries it:
 
@@ -66,11 +74,8 @@ For each one, check whether anything actually carries it:
 - **recordings, tutorials and guides** join by carrying the category's **exact name** in `tags`.
   A near miss attaches nothing and looks fine from both sides.
 
-The cheap way to see the truth: `manage_category action: "delete"` **without** `confirm`. It
-refuses and reports the usage count across the whole pool. It is a read that looks like a write,
-and it is the only place the counts surface.
-
-Do not pass `confirm: true` while auditing.
+The cheap way to see the truth: `manage_category action: "list"`. It reports a usage count per
+category across the whole pool, so an empty one is visible. Never call `delete` while auditing.
 
 ### 4. Videos with no poster frame
 
