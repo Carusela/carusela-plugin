@@ -20,6 +20,9 @@ existing id or a fresh random UUID v4. The rules, which the
   use the `public_url` that `finalize_upload` returns.
 - A buy button carries `data-carusela-buy`, or is a link to `href="#carusela-buy"`. A click sends
   the buyer to this page's own Carusela checkout; nothing inside the page can charge.
+- When the page is shown, or will be shown, at the club's main address, put a secondary
+  "כניסה לקהילה" button beside the buy button, quieter than it: a link to `href="/login"`, which
+  opens the club's sign-in in place of the page for members who already belong.
 - A video slot is an element with `data-carusela-video="<YouTube, Vimeo or Bunny URL>"` and an
   explicit size or `aspect-ratio`. Carusela draws the player over it; other providers get none.
 - Size full-screen sections with `var(--carusela-viewport-height, 100vh)`, never bare `vh`,
