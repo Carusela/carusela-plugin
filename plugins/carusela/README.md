@@ -10,10 +10,16 @@ branding, prepare a sales page or move your mailing lists from Rav Messer.
 /plugin install carusela@carusela
 ```
 
-Enter both commands inside Claude Code. The plugin connects to
-`https://carusela.com/api/mcp`. Sign in through Carusela's browser OAuth flow with the account
-that owns your club or has a team role there. Ask Claude to list your clubs and select the one
-you want to work on.
+Enter both commands inside Claude Code. The plugin adds Carusela's MCP server,
+`https://carusela.com/api/mcp`. On the first Carusela tool call Claude Code opens Carusela's
+OAuth sign-in in your browser; approve it with your Carusela account. What Claude can do then
+depends on that account's role in each club. Ask Claude to list your clubs and select the one you
+want to work on.
+
+The MCP server is not the only address involved. A file you upload from Claude Code goes from
+your machine straight to the club's file storage at Supabase, through a one-time signed address
+that Carusela issues, and links you ask Carusela to import make its server download them. The
+sections below list these and the other places your data goes.
 
 ## The skills
 
