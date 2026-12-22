@@ -38,8 +38,8 @@ silent too, set `notify_on_release: false` in `manage_course`'s `schedule`.
 Before Launch nobody is told and nothing asks: publish as above. A club whose server does not
 have the course choice yet publishes a course the old way and tells its members: `set_content_visibility`
 answers that `notify_members` applies to recordings only, and a `manage_course` publish comes back
-without `member_notice`. Ask the owner before publishing a course there, and say in the report
-that the members were told.
+without `member_notice`. There, publish a course only after the owner says yes to members being told, and say in the report
+that they were.
 
 ## Open dates
 

@@ -8,7 +8,7 @@ tools nor the club's admin screens have (`kind: "feature_request"`) and for some
 work and does not (`kind: "bug"`).
 
 0. **Before a `feature_request`, check the help and the admin screens.** Call
-   `search_carusela_help` with what the owner wants (if it is not in `tools/list`, say you cannot
+   `search_carusela_help` with what the owner wants, showing them the question as you ask it (if it is not in `tools/list`, say you cannot
    check the help from here, and that the owner can look in the admin screens or ask on
    `/admin/support`). If it names a screen that does it, send the owner there and stop: that is the
    answer, not a request. Only if the owner, told where the screen is, still wants Claude to be

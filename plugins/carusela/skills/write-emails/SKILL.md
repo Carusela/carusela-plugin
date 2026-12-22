@@ -1,6 +1,6 @@
 ---
 name: write-emails
-description: Write the copy for, lay out or fix a Carusela email campaign or series step so it reads like a personal letter - one idea and one action per email, a hook, a subject and preview that earn the open, then a 14px body, big bold 24-32 lines and short huge 40px lines, nothing in between, every line broken by hand to fit a phone, one idea per paragraph, bold link calls to action - and check it on phone and desktop renders before any test send. Use when the owner asks to write an email, build a newsletter or a sequence step, move an email from another mailing system, or says an email "looks flat" or "לא קריא בטלפון".
+description: Write the copy for, lay out or fix a Carusela email campaign or series step so it reads like a personal letter - one idea and one action per email, a hook, a subject and preview that earn the open, then a 14px body, big bold 24-32 lines and short huge 40px lines, nothing in between, every line broken by hand to fit a phone, one idea per paragraph, bold link calls to action - and check its phone and desktop views before any test send. Use when the owner asks to write an email, build a newsletter or a sequence step, move an email from another mailing system, or says an email "looks flat" or "לא קריא בטלפון".
 ---
 
 # Write emails that read well in Carusela
@@ -214,7 +214,7 @@ one that already has people queued for that step. Treat every existing step that
 there first and check after. Build the step's `body_doc`, run check A on it, and render it inline with
 `preview_email { club_id, subject, preview_text, body_doc, include_html: true }` for check B.
 For a test copy before it goes live, save the same content as a draft campaign, `send_test`
-that draft, and delete the draft afterwards (with the owner's knowledge). Remove every `origin`
+that draft, and delete the draft afterwards (with the owner's yes). Remove every `origin`
 field from the copied blocks first, at every depth (columns included): a new campaign refuses
 blocks that carry one. Keep the step's `content_updated_at` from your read, for the save. Only then save the step,
 with the owner's yes to `confirm_recipient_count` and the current `expected_content_updated_at`.
@@ -260,7 +260,7 @@ count how many rendered rows it spans; more than one is a wrap. Then look at the
 
 If no browser is available and the owner declines installing one, say the visual check was
 skipped and ask the owner to look at the "טלפון" and "מחשב" views above the email in the Carusela
-builder before the test copy.
+builder, and wait for their confirmation before the test copy.
 
 Remove only the temporary files this run created.
 

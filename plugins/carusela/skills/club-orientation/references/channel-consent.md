@@ -26,7 +26,7 @@ Map each row of the source's export to entries, one channel each:
 
 An undated refusal is taken as true when the export was taken, so it is still kept. `exported_at`
 is when the owner downloaded the export, and `attestation` is the owner's own confirmation, asked
-of them, never set for them.
+of them, never set for them: send `true` only after they confirm.
 
 A Smoove export, as an example. Smoove's contact file has `canReceiveSmsMessages`; an account may
 also have its own SMS opt-in column and its date (`sms_marketing_opt_in` and

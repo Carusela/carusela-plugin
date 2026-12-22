@@ -50,7 +50,7 @@ activation (see `seed-club-content`).
 
 Staging lives in the owner's open migration session (`create_migration_session`, then the same
 `session_id` on every call), and activation is refused until the owner has approved that
-session's plan in the admin; the refusal names `plan_migration_import` and
+session's plan; the refusal names `plan_migration_import` and
 `/admin/migrations/<id>/plan`. That is the door, not a bug.
 
 1. **Stage.** `stage_mailing_contacts` takes up to 500 contacts per call, each with its consent

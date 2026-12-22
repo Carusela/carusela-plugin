@@ -22,7 +22,8 @@
   3. Call it again once the owner says the file is saved. While rows are missing it says what to
      do; when every row is staged it answers a ready, hashed `manifest`.
   4. `validate_migration_manifest` with that `manifest` and `use_staged_records: true`, no `records`.
-  5. `plan_migration_import`, then the owner approves the plan in the admin.
+  5. `plan_migration_import`, then the owner approves the plan: on the plan page in the admin, or, when no
+     review item is unresolved, by asking you to start it, which `start_migration_import` records.
 
   A session holds one inventory, and saving a file replaces anything staged in it. Courses and
   lessons go in a separate session, which can start only after this one is finalized or cancelled:
@@ -59,6 +60,6 @@
 - **A newsletter list inside the export** stays on that manifest path: the owner's approval of the
   plan is its activation. A mailing list that arrives on its own (a Rav Messer export of contacts,
   lists and tags) goes through the owner's file upload, `get_mailing_upload` and its
-  `upload_page`, never row by row through the conversation; a short list of a few hundred can use
-  `import_mailing_contacts`, or `stage_mailing_contacts` in a club that already sends. See
+  `upload_page`. The exception is a short list of a few hundred, whose rows do pass through the
+  conversation: it can use `import_mailing_contacts`, or `stage_mailing_contacts` in a club that already sends. See
   `../club-orientation/references/newsletter-list.md`.

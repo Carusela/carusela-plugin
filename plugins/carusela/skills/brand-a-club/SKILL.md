@@ -8,7 +8,7 @@ description: Change a Carusela club's colours, logo, favicon, apple icon and soc
 ## What this skill forbids
 
 **Never publish design the owner did not ask for.** Despite its name, `preview_design_change`
-publishes in the call itself, together with any pending admin draft: the change is live for members when the result comes back. There is no token and no
+publishes in the call itself, together with any pending admin draft: the change is live for members when the result comes back. If `get_config` shows a pending draft, say it will go live too and get a yes first. There is no token and no
 draft to approve. The owner asking for the change is the approval, so make the
 call in the same turn and send only the fields the request covers. When the request leaves the
 values open ("make it look warmer"), choosing them is part of the job; tell the owner which
@@ -32,8 +32,8 @@ Read `get_config` first, and keep that read: it is what you send back to undo.
 
 - **A pending admin draft goes live with your change.** If somebody saved an unpublished edit in
   the admin brand or home screen, `get_config` shows it, and `preview_design_change` publishes it
-  together with your fields. Both appear in the same `changes`. Tell the owner which lines came
-  from the admin draft.
+  together with your fields. Both appear in the same `changes`. Before the call, tell the owner
+  what the draft holds and get their yes; afterwards, say which lines came from it.
 - **Nothing to change answers `already_live`** without a new publish (it may repair how the club
   serves the live design), so a repeated call is safe.
 - **`publish_design` takes no argument.** It publishes a draft somebody saved in the admin brand

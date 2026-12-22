@@ -12,7 +12,7 @@
 | Change words | `update_club_copy` |
 | Change colours, logos or the home page's block order | `preview_design_change`, which publishes in the same call |
 | Bring in a video or upload a file | `attach_media` |
-| Bring in members from another system | `import_members` |
+| Bring in members from another system | `import_members`; an export file goes through `get_migration_member_upload` |
 | Send members their access invite, after an import | `send_member_access_invites`: the first call sends nothing and returns the count and the skipped members; tell the owner the number, and send only after their yes |
 | Write and send a mailing or a series | Write and lay it out with [write-emails](../../write-emails/SKILL.md); then `manage_email_campaign`, `manage_email_series`. Leave `sender_address` out: the mail goes from the club's default address, which `get_mailing_sender` names (`primary_address`, the club's verified domain, while `addresses.club_default` is null). Name an address only when the owner asks for a different one, and only one from `addresses.list`. Sending needs the owner's yes to the recipient count |
 | Bring in a newsletter list | A file, or over about 500 rows: `get_mailing_upload`. A short list: `import_mailing_contacts`, or `stage_mailing_contacts` when the club already sends (see `newsletter-list.md`) |
@@ -26,5 +26,5 @@
 | Build a Sales page and its Funnel | see `build-sales-funnel` |
 | Refund a member's purchase or subscription charge | `list_club_purchases`, then `refund_member_purchase` |
 | See what has been done | `get_audit_log` |
-| Ask how Carusela works, where a setting is, or whether something is supported or coming | `search_carusela_help` first, before answering from memory; it needs no club, and a question with no answer may be noted on the owner's support timeline (see `onboard-to-carusela`) |
+| Ask how Carusela works, where a setting is, or whether something is supported or coming | `search_carusela_help` first, before answering from memory, showing the owner the question; it needs no club, and a question with no answer may be noted on the owner's support timeline (see `onboard-to-carusela`) |
 | Ask the Carusela team for something no tool and no admin screen does, or report something broken | `submit_support_request` (see `references/asking-the-team.md`) |

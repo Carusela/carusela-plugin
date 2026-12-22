@@ -66,7 +66,7 @@ tools are not there, do not walk the owner through connecting it; use the by-han
        Tell the owner what `next` says, including each series `coverage` sets aside, and stop.
   7. `validate_migration_manifest` with the `session_id`, the `manifest` it answered and
      `use_staged_records: true`, then `plan_migration_import`. The rest is the contract's
-     workflow: the owner approves the plan in the admin.
+     workflow: the owner approves the plan.
 
   Send each answer's text unchanged, cut into parts of about 30,000 characters, with `part_index`
   from 0 and the same `part_count` (at most 256) on every part: the parts joined in order must be

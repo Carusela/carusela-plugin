@@ -77,10 +77,15 @@ For a Rav Messer move, start with [migrate-from-rav-messer](../migrate-from-rav-
   go into Carusela by no path. A member's paid access in the new club comes from a
   fresh checkout; say that to the owner up front.
 
+Before each create, tell the owner which of these go live at once.
+
 Before the first write, run `list_content` for the types you are about to create. A club that
 already holds half of the import gets duplicates otherwise.
 
 ## Courses carry their lessons
+
+After Launch, pass `generate_covers: false` unless the owner agreed to spend cover credit
+(`references/covers.md`).
 
 `manage_course` takes `lessons` in the same call. Do not create a course and then add lessons
 one by one; it is slower and the ordering is harder to get right.

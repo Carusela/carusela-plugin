@@ -1,6 +1,6 @@
 ---
 name: build-sales-funnel
-description: Builds and publishes a Carusela Sales page and Funnel (order bumps, upsells, downsells, thank-you, A/B tests) and stages offers and coupons. Use when someone says "set up a sales page", "add an upsell", "create a coupon", "sell my course" or "roll back the funnel".
+description: Builds and publishes a Carusela Sales page and Funnel (order bumps, upsells, downsells, thank-you, A/B tests) and stages and applies offers and coupons. Use when someone says "set up a sales page", "add an upsell", "create a coupon", "sell my course" or "roll back the funnel".
 ---
 
 # Build a sales funnel
@@ -117,7 +117,7 @@ whether they accept or decline. USD and English are independent: use the offer's
 
 Read `language_experiences` in `get_config`. If it is missing or disabled and the owner asks to
 enable English, use `set_member_languages` with `enabled: true`. Add `default_language: "en"`
-only if they also want English as the default. The call publishes the pending design draft too.
+only if they also want English as the default. The call publishes the pending design draft too. If `get_config` shows a pending draft, say it will go live too and get a yes first.
 If `published: false`, explain `to_prepare` and whether the tool saved a draft. The owner can
 prepare the English home in the home editor, add English home blocks or publish content for
 English members, and save English terms and privacy under `/admin?tab=legal`. Retry once the
