@@ -13,7 +13,7 @@
   goes through the owner's upload in the club's admin, never row by row into `import_members` or
   `stage_migration_records`. With this upload the owner's browser sends the file's rows to the
   club, so you never type them, and the server hashes the manifest, so no shell is needed.
-  `get_staged_migration_records` can read staged records, contact details included, back into the
+  `get_staged_migration_records` can read staged records back into the
   conversation. The staged-records, mailing-contact and Rav Messer mail routes also pass rows and
   contact details through it.
   1. `create_migration_session`.
