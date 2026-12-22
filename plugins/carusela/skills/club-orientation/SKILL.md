@@ -65,8 +65,11 @@ Never send `confirmation_token`. No tool accepts it now; a tool that receives it
 and the refusal names the retired argument. Call again without it, after reading the current
 state.
 
-Some actions have additional owner decisions. Sending to real people, including member access
-invites, needs agreement to the recipient count. Show the owner a migration plan's decision counts and
+Some actions have additional owner decisions. Scheduling a mailing campaign, switching on an email
+series, changing a step of a series that is already sending and sending member access invites need
+the owner's yes to the recipient count. Other calls reach members with no count to confirm: a group
+post, and publishing a course or a recording with `notify_members: true`, email members from that
+one call, so say who will be told before you make it. Show the owner a migration plan's decision counts and
 warnings before starting it: `start_migration_import` records the owner's approval and starts the
 import in one call, so call it only on their yes. Unresolved review items are handled in the club
 admin.

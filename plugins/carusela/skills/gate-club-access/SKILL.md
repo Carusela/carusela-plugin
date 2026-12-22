@@ -74,8 +74,8 @@ cannot use what they bought, and support absorbs the difference.
 ## Open content on a schedule
 
 Tiers decide **who** gets in. The release schedule decides **when**, for people who already have
-access. It never opens anything to someone without access. A change that would close lessons members
-already opened is written only after the owner confirms the count (see below).
+access. It never opens anything to someone without access. A schedule change that would close lessons
+members already opened is written only after the owner confirms the count (see below).
 Read the schedule first:
 
 ```
@@ -112,7 +112,9 @@ How to set it:
   Recordings, tutorials, guides, events and groups have no schedule, and the tools refuse one by
   name.
 
-**When a change would close lessons members already opened, nothing is written.** The answer is
+**When a release date, schedule, cohort or start date change would close lessons members already
+opened, nothing is written.** Hiding content, raising its tier or revoking access applies at once,
+with no such count. For a schedule change the answer is
 `status: confirmation_required` with `relocked_members` and `relocked_lessons`. Moving a lesson
 into a later section in `save_course_structure` counts too. Tell the owner the numbers in plain
 words. Only if they agree, send the same call again with `confirm_relocked_members` set to that
