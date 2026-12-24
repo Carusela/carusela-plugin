@@ -1,13 +1,13 @@
 ---
 name: gate-club-access
-description: Decide which Carusela content each access tier can reach and when it opens, and apply it. Use when somebody wants to gate content, build a free tier, put material behind a paid level, open a course or lessons on a date or day by day from each member's join date, or asks why a member cannot see something.
+description: Decide which Carusela content each membership can reach and when it opens, and apply it. Use when somebody wants to gate content, build a free membership, put material behind a paid level, open a course or lessons on a date or day by day from each member's join date, or asks why a member cannot see something.
 ---
 
 # Gate club access
 
 ## What this skill forbids
 
-**Never invent a tier level.** `min_tier_level` must be a level the club's tiers table already
+**Never invent a membership level.** `min_tier_level` must be a level one of the club's memberships already
 defines. A club with levels 0, 1 and 2 will refuse 3, and it is right to. Read the ladder before
 you write to it.
 
@@ -17,7 +17,7 @@ makes it, not you. When the owner named the rung for the content, apply it. When
 ladder without saying which content sits on which rung, ask them which rung; that is the decision
 itself, not a confirmation step.
 
-**Never claim you set up a subscription.** You did not. Gating content by tier is not the same
+**Never claim you set up a subscription.** You did not. Gating content by membership is not the same
 as creating a product, a price or a plan. The second thing is Ring C, and it goes through its own
 stage-then-apply tools, described below.
 
@@ -34,7 +34,7 @@ anyway:
 ]
 ```
 
-`get_member_stats` with `include_tiers: true` also returns it, with a member count per tier.
+`get_member_stats` with `include_tiers: true` also returns it, with a member count per membership.
 Use that one only when the counts are the question: it is a tool about people, and gating content
 is not.
 
@@ -51,8 +51,8 @@ min_tier_level: <a level the club defines>
 The same tool carries `is_published`, `is_featured` (recordings only) and `order`. An axis a
 type does not have is refused by name rather than ignored, so a change that cannot happen never
 reports success. Publishing a draft recording in a launched club also needs `notify_members:
-true|false`, because it sends the members the tier lets in a bell notice and an email: ask the
-owner, and set the tier first, so the notice reaches the audience of the new tier.
+true|false`, because it sends the members the membership lets in a bell notice and an email: ask the
+owner, and set the membership first, so the notice reaches the audience of the new membership.
 
 **A course and its lessons are gated separately.** Setting the course does not cascade. If the
 owner wants a free preview lesson inside a paid course, that is exactly how you build it: course
@@ -73,7 +73,7 @@ cannot use what they bought, and support absorbs the difference.
 
 ## Open content on a schedule
 
-Tiers decide **who** gets in. The release schedule decides **when**, for people who already have
+Memberships decide **who** gets in. The release schedule decides **when**, for people who already have
 access. It never opens anything to someone without access. A change that would close lessons members
 already opened is written only after the owner confirms the count (see below).
 Read the schedule first:
@@ -118,21 +118,21 @@ into a later section in `save_course_structure` counts too. Tell the owner the n
 words. Only if they agree, send the same call again with `confirm_relocked_members` set to that
 member count. Never confirm on your own.
 
-## When somebody asks for a price, an offer or a new tier
+## When somebody asks for a price, an offer or a new membership
 
 "Set up a subscription", "make this cost 200 shekels", "add a coupon", "start a trial": these are
 Ring C. Stage with `manage_membership_tier`, `manage_offer` or `manage_coupon`, then call
 `apply_commerce_changes` with the draft ids and revisions in the same turn: the owner's request is
-the approval, and the apply happens in that call. If the request leaves the price or the tier's
-level open, ask for it first. A new tier is not a rung of the ladder until it is applied, so gate
+the approval, and the apply happens in that call. If the request leaves the price or the membership's
+level open, ask for it first. A new membership is not a rung of the ladder until it is applied, so gate
 content against it afterwards, not before. Check `get_commerce_readiness` before promising a paid
 offer: without a connected terminal it can be staged and cannot be sold. See `build-sales-funnel`
-for the fields. If the owner wants an access rule the ladder, the schedule and the tiers cannot
+for the fields. If the owner wants an access rule the ladder, the schedule and the memberships cannot
 express, offer to send it to the Carusela team with `submit_support_request` (see
 `club-orientation`, Asking the team).
 
 ## Verify
 
 `list_content` with `min_tier_level` returns only items requiring exactly that level. Three calls
-give you the whole ladder and are the fastest way to show an owner what each tier actually
+give you the whole ladder and are the fastest way to show an owner what each membership actually
 reaches.

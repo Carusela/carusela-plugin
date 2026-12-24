@@ -2,14 +2,14 @@
 
 ### 2. The product
 
-A Sales page sells one product: a course or a member tier.
+A Sales page sells one product: a course or a membership.
 
 - A course comes from `manage_course`. See `seed-club-content`.
-- A member tier is staged with `manage_membership_tier`: `name`, `description`, `rank` (its
-  access level) and `isActive`. It is the club's own membership level, not the Carusela package
+- A membership is staged with `manage_membership_tier`: `name`, `description`, `rank` (its
+  access rank) and `isActive`. It is the club's own membership, not the Carusela package
   the club pays for.
 
-A page that sells a member tier needs an offer for that tier.
+A page that sells a membership needs an offer for that membership.
 
 ### 3. Offers and coupons
 
@@ -54,7 +54,7 @@ apply the move first. Read the course back with `get_course_offers` after apply.
 `discountValue` (a percent up to 100, or fixed agorot), `maxUses` or null, `validFrom` and
 `validUntil` as ISO date-times with an offset (`validUntil` may be null), and `isActive`.
 
-Staging changes nothing live: a new offer, tier or coupon stays unpublished or inactive, and an
+Staging changes nothing live: a new offer, membership or coupon stays unpublished or inactive, and an
 existing live one is untouched until apply. The exception is `manage_coupon`'s delete, archive and
 restore: they act at once with no apply, delete and archive after `confirm=true`, restore without it.
 

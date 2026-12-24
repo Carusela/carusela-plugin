@@ -25,7 +25,7 @@ create_sales_page  { request_id, product_kind, product_id, offer_id, title, slug
   `seed_fields` and no `lesson_ids`.
 - `seed_fields` (`title`, `cover`, `description`, `instructor`) and `lesson_ids` (up to 100,
   published lessons of that course only) copy course material into the first draft. A member
-  tier page cannot seed from a course.
+  membership page cannot seed from a course.
 
 It never publishes. It returns the page id, `readiness`, `first_remediation` and the admin link.
 Repeating the identical request with the same `request_id` returns the same draft.

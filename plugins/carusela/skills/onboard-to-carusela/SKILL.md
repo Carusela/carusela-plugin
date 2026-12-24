@@ -1,6 +1,6 @@
 ---
 name: onboard-to-carusela
-description: A personal onboarding assistant for a Carusela club owner who has no single task in mind yet. Reads where the club stands in its setup, asks the owner only what the club cannot tell, answers how-to, is-it-supported and is-it-coming questions from search_carusela_help, and hands each next step to the skill that owns it. Use when an owner says they are new, asks where to start, where they stand or what to do next, or asks a general question about using Carusela. Not for a request that already names one job (branding, importing content, access tiers, the mentor, a price, a sales page or funnel, an audit): that job's own skill owns it.
+description: A personal onboarding assistant for a Carusela club owner who has no single task in mind yet. Reads where the club stands in its setup, asks the owner only what the club cannot tell, answers how-to, is-it-supported and is-it-coming questions from search_carusela_help, and hands each next step to the skill that owns it. Use when an owner says they are new, asks where to start, where they stand or what to do next, or asks a general question about using Carusela. Not for a request that already names one job (branding, importing content, memberships, the mentor, a price, a sales page or funnel, an audit): that job's own skill owns it.
 ---
 
 # Onboard to Carusela
@@ -19,7 +19,7 @@ and not a promise: do not turn it into "next month", "soon, probably" or "they a
 it". If no entry mentions it, you do not know, and you say so.
 
 **Never guess `club_id`, and never ask what a read already answers.** The club's brand, content,
-tiers, mentor, payment connection and sales pages are all readable. Read them, then ask the owner
+memberships, mentor, payment connection and sales pages are all readable. Read them, then ask the owner
 only what no tool holds.
 
 **Do not change the club's content or settings from this skill.** It orients and routes; the
@@ -37,7 +37,7 @@ the owner quoted you and member details stay out of it.
 
 ```
 list_my_clubs                 -> which clubs, and the id for every later call
-get_config                    -> brand, copy, tiers, enabled features, the mentor
+get_config                    -> brand, copy, memberships, enabled features, the mentor
 get_club_overview             -> how much of each content type exists, published vs draft
 ```
 
@@ -53,7 +53,7 @@ called with `list` alone, since its other actions change the FAQ:
 |---|---|---|
 | Brand | `get_config` | whether a published document exists, the name, logo and colours, an unpublished draft waiting |
 | Content | `get_club_overview` | counts per content type, and how many are published |
-| Access tiers | `get_config`, `get_commerce_catalog` | the tiers that exist, and what is on sale |
+| Memberships | `get_config`, `get_commerce_catalog` | the memberships that exist, and what is on sale |
 | Mentor | `get_config` (`mentor`), `manage_mentor_faq` with `list` | its name and instructions, and how many FAQ entries it has |
 | Payments (CardCom) | `get_commerce_readiness` | `status`, and `support_email_set` |
 | Sales page and funnel | `list_sales_pages`, then `get_sales_funnel` for a page that has one | which pages exist and which are published |
@@ -88,7 +88,7 @@ in the conversation:
 
 Nothing else. Not their brand colours (in `get_config`), not how many courses they have (in
 `get_club_overview`), not whether payments are connected (in `get_commerce_readiness`). If a
-skill you route to needs a value (a price, a colour, which lessons sit behind which tier), that
+skill you route to needs a value (a price, a colour, which lessons sit behind which membership), that
 skill asks for it.
 
 ## Step 4: answer product questions from `search_carusela_help`
@@ -133,7 +133,7 @@ the product works, the admin link an entry gives for a door the owner opens them
 | Migrate mailing data from legacy or V2 Rav Messer | `migrate-from-rav-messer` |
 | Bring in or create courses, recordings, tutorials, guides or agents | `seed-club-content` |
 | Colours, logo, favicon, social card | `brand-a-club` |
-| Decide what each access tier reaches, and when it opens | `gate-club-access` |
+| Decide what each membership reaches, and when it opens | `gate-club-access` |
 | Set up or improve the club's AI mentor and its FAQ | `tune-club-mentor` |
 | Offers, prices, coupons, a sales page and its funnel | `build-sales-funnel` |
 | Write and design a sales, upsell, downsell or thank-you page | `write-sales-pages` |

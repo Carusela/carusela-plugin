@@ -93,14 +93,14 @@ frame from. If `generate_missing_covers` is available for this club, that is the
 `seed-club-content`'s Covers section for how to run it (dry run, ask once, batches, and what
 each stop reason means).
 
-### 5. Everything at one tier
+### 5. Everything at one membership
 
 ```
 get_club_overview                                    -> access_tiers
 list_content  type: "course"  min_tier_level: 0
 ```
 
-If a club has paid tiers and every item sits at level 0, the paid tiers buy nothing. That is
+If a club has paid memberships and every item sits at level 0, the paid memberships buy nothing. That is
 usually an oversight after an import rather than a decision. Report it as a question, not a fix.
 
 Check courses and their lessons separately: gating a course does not cascade to its lessons.
@@ -151,4 +151,4 @@ Separate those two, because a list that mixes them leaves the owner unsure which
 waiting on them.
 
 End with the one-line count that matters: how many items are published and reachable by a
-member at the lowest paying tier. That is the number that answers "is my club ready".
+member at the lowest paying membership. That is the number that answers "is my club ready".

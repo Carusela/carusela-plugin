@@ -81,7 +81,7 @@ How an entry reaches a member:
 - The mentor quotes an entry's answer as the club's position when a member asks something close
   to its question. Visitors who are not signed in cannot read the FAQ; a signed-in member can get
   the full text of any entry the mentor could quote to them.
-- `min_tier_level` holds an entry back from members below that access level (0 is everyone).
+- `min_tier_level` holds an entry back from members below that membership (0 is everyone).
 - `content_type` with `content_id` links an entry to a lesson, recording, course, tutorial or
   guide: the mentor quotes it only to members who can open that content, and can point to it.
 - `is_active: false` keeps an entry without quoting it.
@@ -102,7 +102,7 @@ The flow:
 1. `list` first. It returns the entries and a `revision`.
 2. `upsert` with `expected_revision` and up to 100 entries. An entry without `id` is added; an
    entry with `id` edits that entry and changes **only the fields it carries**, so correcting an
-   answer never resets its access level. Each write returns the next `revision`; pass it to the
+   answer never resets its membership. Each write returns the next `revision`; pass it to the
    next call when loading more than 100.
 3. `remove` with `expected_revision` and the `ids` to delete. The first call without `confirm`
    shows which entries would go and deletes nothing; delete with `confirm=true` after the owner
