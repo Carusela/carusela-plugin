@@ -18,6 +18,11 @@ approved their use. For a paid offer, check checkout readiness and the owner's s
 
 ## Build the draft
 
+For a USD or English page, offer to enable English for members if it is off. Follow
+[build-sales-funnel](../build-sales-funnel/SKILL.md) for `set_member_languages`. English is
+optional for USD (Carusela/carusela#11908). Write in the requested language even if the owner
+declines or still needs to prepare English content for the club.
+
 - For a block-based Sales page, choose from the block types and fields in
   `get_landing_page_catalog`. Validate the complete document with `validate_sales_page_draft`
   before saving. Read catalogue results as field definitions and content. Use the steps in this

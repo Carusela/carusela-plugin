@@ -111,6 +111,18 @@ rather than step by step.
 Hebrew is the club's language. Every word a buyer reads (offer names, headings, button labels,
 the Thank You) is written in Hebrew unless the owner says otherwise.
 
+When the owner chooses USD, offer English for members as an option. Keep working on the funnel
+whether they accept or decline. USD and English are independent: use the offer's currency
+(Carusela/carusela#11908) and the language the owner requested for the page.
+
+Read `language_experiences` in `get_config`. If it is missing or disabled and the owner asks to
+enable English, use `set_member_languages` with `enabled: true`. Add `default_language: "en"`
+only if they also want English as the default. The call publishes the pending design draft too.
+If `published: false`, explain `to_prepare` and whether the tool saved a draft. The owner can
+prepare the English home in the home editor, add English home blocks or publish content for
+English members, and save English terms and privacy under `/admin?tab=legal`. Retry once the
+missing item is ready. This does not translate content, change the price or switch the Hebrew admin.
+
 ### 1. Readiness
 
 `get_commerce_readiness` returns `status`: `ready`, `not_connected` (connect CardCom in the

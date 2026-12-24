@@ -33,6 +33,13 @@ instead of the top-level `home_blocks`. To undo, call
 (`/admin?tab=brand-versions`).
 See `brand-a-club`.
 
+`set_member_languages` also requires `design_publish`. If a write returns `language_not_enabled`,
+ask whether the owner wants English for members before turning it on. An explicit request to
+enable English is enough. `enabled` switches language experiences on or off, and
+`default_language` sets the default (`he` or `en`). The tool publishes the design draft in the
+same call. If it returns `published: false`, explain `to_prepare` before trying again.
+The owner admin stays Hebrew. Choosing USD (Carusela/carusela#11908) never turns on English.
+
 **Ring C is money and access.** Prices, offers, trials, instalments, coupons and member tiers.
 Only an owner or an admin of the club can call these tools. They stage, then apply, both in the
 same turn when the owner asked for the change:

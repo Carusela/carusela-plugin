@@ -21,8 +21,10 @@ Packaged with this skill:
 ## What this skill forbids
 
 **Never schedule or activate mail to real people without the owner's yes to the recipient count.**
-Drafts and edits of a draft email nobody, and a test send goes only to the signed-in account's
-own confirmed address. `schedule`, `activate`, and any save or edit of a step
+Drafts and edits of a draft email nobody. A test send goes to the signed-in account's own
+confirmed address, or to up to three addresses on the club's test list (`test_recipients`: a
+teammate's confirmed address or a test address confirmed in the sending settings); the server
+refuses any other address and queues nothing. `schedule`, `activate`, and any save or edit of a step
 in a series that is active, or paused with people already queued for that step, can reach
 real people. They need `confirm_recipient_count`, and that number
 comes from the owner, never from a guess. The yes covers the count shown at that moment: a
