@@ -40,7 +40,7 @@ enable English is enough. `enabled` switches language experiences on or off, and
 same call. If it returns `published: false`, explain `to_prepare` before trying again.
 The owner admin stays Hebrew. Choosing USD (Carusela/carusela#11908) never turns on English.
 
-**Ring C is money and access.** Prices, offers, trials, instalments, coupons and member tiers.
+**Ring C is money and access.** Prices, offers, trials, instalments, coupons and memberships.
 Only an owner or an admin of the club can call these tools. They stage, then apply, both in the
 same turn when the owner asked for the change:
 
@@ -59,10 +59,10 @@ same turn when the owner asked for the change:
    skip it. To undo, stage the previous values and apply them the same way.
 
 What the server checks before it stages anything: an offer sells exactly one product (a member
-tier or a course), its price is a whole number of agorot, its interval is `one_time`, `monthly`
+membership or a course), its price is a whole number of agorot, its interval is `one_time`, `monthly`
 or `yearly`, a one-time offer has no trial days, instalments are allowed only on a one-time offer
-and then need 2 to 12. A percent coupon cannot exceed 100; a fixed one is in agorot. A member
-tier here is the club's own membership level, not the platform package the club pays Carusela
+and then need 2 to 12. A percent coupon cannot exceed 100; a fixed one is in agorot. A membership
+here is the club's own, not the platform package the club pays Carusela
 for.
 
 **The course page price is the owner's choice.** Of a course's one-time offers, one is shown on

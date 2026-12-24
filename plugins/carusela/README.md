@@ -24,7 +24,7 @@ you want to work on.
 | `migrate-from-rav-messer` | moving from legacy Rav Messer or Rav Messer V2, with optional Schooler content and access |
 | `seed-club-content` | importing or bulk-creating courses, recordings, tutorials, guides and agents |
 | `brand-a-club` | colours, logo, favicon, social card, published in the same call |
-| `gate-club-access` | deciding what each access tier reaches |
+| `gate-club-access` | deciding what each membership reaches |
 | `build-sales-funnel` | offers, coupons, a Sales page (blocks, a designed HTML page, or the club's own site) and its Funnel, live in the call the owner asks for |
 | `write-sales-pages` | drafting sales, upsell, downsell and thank-you pages with the club's offer, approved business details and Carusela page layouts |
 | `write-emails` | writing a mailing or a series step: the copy, the layout that reads on a phone, and the checks before any test copy |
@@ -47,7 +47,7 @@ Claude conversation. People with audit access can review club activity with `get
   notifies members: a bell notice, and for a group post an email to the group's subscribers about
   ten minutes later. A member named with @ in a post may be notified too.
 - **Drafts and publication.** Sales pages and funnels have draft and publish tools. Publishing a
-  funnel also publishes its page by default. Offers, tiers and coupon changes can be staged and
+  funnel also publishes its page by default. Offers, memberships and coupon changes can be staged and
   applied together. Deleting or archiving a coupon takes effect when confirmed. A funnel A/B test
   can start in one call, and ending it with a winner publishes that version immediately.
 - **Email and imports.** Scheduling a campaign, activating a series or editing an active one, and

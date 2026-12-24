@@ -7,7 +7,7 @@
 | an existing draft requires its exact revision | `draft_id` sent without `expected_revision`, or the reverse | send both |
 | `confirmation_token` is no longer accepted by any tool | an old instruction sent the retired argument | call again with the same arguments without it, after reading the current state |
 | a selected draft is no longer staged at that revision | it was already applied, abandoned or revised, most often by the same apply arriving twice | `get_commerce_changes` and `get_audit_log`; do not stage the same change again on this alone |
-| a live row changed after this draft was staged | the offer, tier or coupon was edited outside the draft | `get_commerce_catalog`, then revise the draft with its `manage_` tool (`draft_id`, `expected_revision`) or abandon it |
+| a live row changed after this draft was staged | the offer, membership or coupon was edited outside the draft | `get_commerce_catalog`, then revise the draft with its `manage_` tool (`draft_id`, `expected_revision`) or abandon it |
 | the draft or the publication history moved | somebody saved since your read | `get_sales_page` or `get_sales_funnel`; call again only when what is saved is still what the owner asked for |
 | nothing changed, because this Funnel needs repairs first | `get_sales_funnel` has a non-empty `repairs`, each listed in the refusal as `path/code: message` (a step or bump card adds its index, `steps[0]`); a retry meets the same refusal until they are made | tell the owner what each repair says; a `selected_offer_unavailable` card is cleared by saving a draft with another offer (`list_funnel_followup_offers`, then `edit_sales_funnel_draft`); call again once `get_sales_funnel` shows no `repairs` |
 | this no longer matches this club's Funnel | the draft, an offer or an A/B test moved during the call, and nothing changed | `get_sales_funnel` (`get_sales_funnel_experiments` for a test); call again only when what is saved is still what the owner asked for |
@@ -20,11 +20,11 @@
 | language was sent, but language experiences are not enabled | `language` was passed on a club without language experiences | call again with the same arguments and no `language` |
 | `free_primary_offer_not_supported` | the primary offer costs 0 | pick or stage a paid offer; free sign-ups belong in a lead funnel |
 | `followup_offer_unavailable` on `steps` | that offer cannot be a step | pick from `list_funnel_followup_offers` |
-| `order_bump_primary_incompatible` | the primary offer is neither a one-time course offer nor a member tier offer billed monthly or yearly | remove the bumps or change the primary offer |
+| `order_bump_primary_incompatible` | the primary offer is neither a one-time course offer nor a membership offer billed monthly or yearly | remove the bumps or change the primary offer |
 | `order_bump_instalments_incompatible` | the bump allows fewer instalments than the primary offer | stage the bump offer with enough instalments, or pick another |
 | `order_bump_offer_unavailable` | the bump offer fails the bump rules: it is not a one-time course offer that costs more than 0, or it is the primary offer or a step's offer | pick from `list_funnel_followup_offers` with `role: "order_bump"` |
 | `duplicate_step_offer`, `step_self_target`, `step_target_unknown`, `step_target_cycle` | the step list cannot be walked | fix the ids and targets |
-| `max_steps_exceeded`, `max_bumps_exceeded` | more than 12 steps, or more than 3 bumps (more than 1 on a monthly or yearly tier primary) | trim |
+| `max_steps_exceeded`, `max_bumps_exceeded` | more than 12 steps, or more than 3 bumps (more than 1 on a monthly or yearly membership primary) | trim |
 | `page_not_found` | a `pageSha256` this club never uploaded | `save_sales_funnel_page` first, then use the hash it returns |
 | `funnel_products_unpublished` | an offer or product in the Funnel is unpublished | apply the commerce changes first, or publish through the commerce batch |
 | nothing staged to publish, and the live version | a publish already consumed the draft, or none was ever saved | `get_sales_funnel` and `get_audit_log`; edit the draft only when the owner wants a change |

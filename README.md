@@ -9,7 +9,7 @@
 [Install](#install) · [Skills](#the-skills) · [Permissions and data](#what-your-account-can-do) · [Contributing](#contributing)
 
 Run your [Carusela](https://carusela.com) club from Claude Code. Build courses, upload a library,
-brand the club, set access tiers, build sales pages and funnels and configure its AI mentor, by
+brand the club, set memberships, build sales pages and funnels and configure its AI mentor, by
 talking to Claude.
 
 ## Install
@@ -35,7 +35,7 @@ The eleven skills guide those workflows.
 | `migrate-from-rav-messer` | planning, staging and verifying a move from Rav Messer, with optional Schooler content and access |
 | `seed-club-content` | importing or bulk-creating content without losing fields or publishing early |
 | `brand-a-club` | colours, logo, favicon and social card, published in the call you ask for them |
-| `gate-club-access` | what each access tier reaches |
+| `gate-club-access` | what each membership reaches |
 | `build-sales-funnel` | offers, coupons, a sales page (blocks, your own designed HTML page, or your own site) and its funnel, live when you ask for them, with a rollback to the previous version (a restore that changes the guarantee, countdown or value line is done by the owner in the admin) |
 | `write-sales-pages` | drafting sales, upsell, downsell and thank-you pages with the club's offer, approved business details and Carusela page layouts |
 | `write-emails` | writing a mailing or a series step that reads like a letter on a phone: one idea and one action, a clear subject, big and small lines in their place, checked before any test copy |
@@ -58,7 +58,7 @@ Claude conversation. People with audit access can review club activity with `get
   notifies members: a bell notice, and for a group post an email to the group's subscribers about
   ten minutes later. A member named with @ in a post may be notified too.
 - **Drafts and publication.** Sales pages and funnels have draft and publish tools. Publishing a
-  funnel also publishes its page by default. Offers, tiers and coupon changes can be staged and
+  funnel also publishes its page by default. Offers, memberships and coupon changes can be staged and
   applied together. Deleting or archiving a coupon takes effect when confirmed. A funnel A/B test
   can start in one call, and ending it with a winner publishes that version immediately.
 - **Email and imports.** Scheduling a campaign, activating a series or editing an active one, and

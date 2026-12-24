@@ -22,7 +22,7 @@
 | See the mail imported from another mailing system | `get_imported_mail`, and `preview_email` with `imported_message_id` for one email. They are stored in the club as drafts and an archive; reading them emails nobody |
 | Copy the images of imported mail into the club | `copy_imported_mail_images`, called until `done` is true; `get_imported_mail` lists each email's `image_finding_codes`, and with its `message_id` its `image_findings` |
 | See what is for sale, and whether the club can sell | `get_commerce_catalog`, `get_commerce_changes`, `get_commerce_readiness` |
-| Set a price, an offer, a trial, a coupon or a member tier | `manage_offer`, `manage_coupon`, `manage_membership_tier`, then `apply_commerce_changes` |
+| Set a price, an offer, a trial, a coupon or a membership | `manage_offer`, `manage_coupon`, `manage_membership_tier`, then `apply_commerce_changes` |
 | Choose which price a course page shows, or see where each offer sells | `get_course_offers`, then `manage_offer` with `isCoursePrimary: true` and `apply_commerce_changes` |
 | Build a Sales page and its Funnel | see `build-sales-funnel` |
 | Refund a member's purchase or subscription charge | `list_club_purchases`, then `refund_member_purchase` |

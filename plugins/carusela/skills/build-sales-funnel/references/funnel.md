@@ -31,8 +31,8 @@ owner asks to change the Funnel's pixel. Never send the read's revisions, digest
 
 - `orderBumps`: 0 to 3 entries of `{ offerId, headline?, body?, control?, showImage?,
   showPercent? }` when the primary offer is a one-time course offer, and 0 or 1 entry when it is
-  a member tier offer billed monthly or yearly. A bump is paid inside the checkout, in the same
-  charge as the primary offer. On a tier it is charged once, with the first charge (the first
+  a membership offer billed monthly or yearly. A bump is paid inside the checkout, in the same
+  charge as the primary offer. On a membership it is charged once, with the first charge (the first
   period, the trial verification charge, or on its own when the trial charges nothing), and never
   on a renewal. `headline` is up to 200 characters and `body` up to 2000. `control` is how the
   buyer adds the bump: `"button"`, `"checkbox"` or `"switch"`, default `"button"`. `showImage`
@@ -110,19 +110,19 @@ wants, then check the kinds in the preview.
 **Which offers the server accepts:**
 
 - A step's offer costs more than 0 and is either a one-time course offer with no trial, or a
-  member tier offer billed monthly or yearly. It is not the page's primary offer, not the primary
+  membership offer billed monthly or yearly. It is not the page's primary offer, not the primary
   offer's own order bump and not one of this Funnel's Order bumps. The same offer on two steps is
   refused. `list_funnel_followup_offers` returns exactly the offers a step may use, with their
   real publication flags; pick from it.
 - An Order bump needs a primary offer that is either a one-time course offer, which takes up to
-  3 bumps, or a member tier offer billed monthly or yearly, which takes 1. Any other primary
+  3 bumps, or a membership offer billed monthly or yearly, which takes 1. Any other primary
   takes none. The bump itself is a one-time course offer that costs more than 0, is not the
   primary offer, is not any step's offer and is not listed twice. When the primary offer allows
-  instalments, the bump must allow instalments too, with a maximum at least as high. A tier offer
-  never allows instalments (see the offer fields in `offers-and-commerce.md`), so this asks nothing of a tier's bump.
+  instalments, the bump must allow instalments too, with a maximum at least as high. A membership offer
+  never allows instalments (see the offer fields in `offers-and-commerce.md`), so this asks nothing of a membership's bump.
   `list_funnel_followup_offers` with `role: "order_bump"` returns exactly the offers that pass
   these rules for this page's primary offer, and none when the primary takes no bump. It ignores
-  the bump count: on a tier it still lists every eligible offer, and a second bump is refused as
+  the bump count: on a membership it still lists every eligible offer, and a second bump is refused as
   `max_bumps_exceeded`.
 - Unpublished offers may sit in a draft. Publication needs them published.
 

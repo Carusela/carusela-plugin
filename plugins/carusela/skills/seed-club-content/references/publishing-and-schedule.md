@@ -17,7 +17,7 @@ Groups have no published state at all. `is_private` is their only visibility axi
 
 In a club that has launched, the first publish of a **course** rings every member the catalog
 shows it to with a bell notice, and emails the members it opens for about ten minutes later. The
-first publish of a **recording** sends every member its tier lets in a bell notice and an email,
+first publish of a **recording** sends every member its membership lets in a bell notice and an email,
 and `manage_library_item` also adds a home page banner. So `manage_course`,
 `set_content_visibility` and `manage_library_item` take `notify_members` on any write that
 publishes a draft course or recording:

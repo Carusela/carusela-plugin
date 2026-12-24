@@ -28,7 +28,7 @@ watching the club fill up sees an empty screen. `manage_course` and `manage_libr
 on create while the club has not launched; let them.
 
 **Never publish a recording in a launched club without asking the owner whether to tell the
-members.** Publishing a recording there is a message: every member its tier lets in gets a bell
+members.** Publishing a recording there is a message: every member its membership lets in gets a bell
 notice and an email about ten minutes later, and `manage_library_item` also puts an announcement
 banner on the home page. So `manage_library_item` (a create with `is_published: true`, or an
 update that publishes a draft) and `set_content_visibility` (`is_published: true` on a draft
@@ -154,7 +154,7 @@ At the end, say how many of each type, how many published versus draft **and why
 Launch the answer is "published, because the club is not live yet", and an owner who is not told
 that will assume somebody has already seen it. After Launch, say for every published recording
 whether the members were told, from `member_notice`: how many notices and emails, and whether a
-banner went up. Say what was gated to which tier, and **what had no source**. If a category came out empty, say so rather than letting the owner find it.
+banner went up. Say what was gated to which membership, and **what had no source**. If a category came out empty, say so rather than letting the owner find it.
 
 ## Where the rest lives
 

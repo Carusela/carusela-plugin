@@ -90,7 +90,7 @@ not carry a capability, that is the answer: a person with that seat does it.
 ```
 list_my_clubs             -> which club, and the id for every later call
 get_commerce_readiness    -> can this club take money yet, and if not, why
-get_commerce_catalog      -> courses, member tiers, offers and coupons, drafts included
+get_commerce_catalog      -> courses, memberships, offers and coupons, drafts included
 get_course_offers         -> one course's offers, its course page price, and where each sells
 list_sales_pages          -> what already exists, and every page id
 get_landing_page_catalog  -> the closed block vocabulary a page is built from
@@ -155,7 +155,7 @@ A funnel request runs these in order, in one turn: stage the offers, build the p
 on the draft offers, then launch it all in one call when the owner asked for it live.
 
 1. Readiness (above), named in the first reply.
-2. The product: a course from `manage_course`, or a member tier from `manage_membership_tier`.
+2. The product: a course from `manage_course`, or a membership from `manage_membership_tier`.
 3. Offers and coupons: stage with `manage_offer` and `manage_coupon`. Do not apply them yet.
 4. The Sales page: `create_sales_page`, author, `validate_sales_page_draft`, `edit_sales_page_draft`.
 5. The Funnel: `preview_sales_funnel`, `edit_sales_funnel_draft` (a Thank You at least).
@@ -175,7 +175,7 @@ Read the matching file before the step it names; each is one level down in this 
 
 | Case | File (read when ...) |
 |---|---|
-| Steps 2, 3 and 6: the product, `manage_offer` and `manage_coupon` values, the course page price, `apply_commerce_changes` and the one-call launch | [references/offers-and-commerce.md](references/offers-and-commerce.md) (read before staging any offer, tier or coupon) |
+| Steps 2, 3 and 6: the product, `manage_offer` and `manage_coupon` values, the course page price, `apply_commerce_changes` and the one-call launch | [references/offers-and-commerce.md](references/offers-and-commerce.md) (read before staging any offer, membership or coupon) |
 | Step 4: creating, authoring, publishing and rolling back a Sales page, including external pages | [references/sales-page.md](references/sales-page.md) (read before `create_sales_page`) |
 | A designed HTML Sales page, and images for any page | [references/designed-page.md](references/designed-page.md) (read before `save_sales_funnel_page` or any image upload) |
 | Step 5: the Funnel draft, checkout page, designed steps and Thank You, which offers the server accepts, publishing and rolling back | [references/funnel.md](references/funnel.md) (read before `edit_sales_funnel_draft`) |
