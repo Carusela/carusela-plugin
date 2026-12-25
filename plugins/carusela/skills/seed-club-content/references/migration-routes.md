@@ -55,8 +55,19 @@
   they can add that person by hand after the import. `club-migration://contract` (`erased_people`)
   has the same steps.
 - **A newsletter list inside the export** stays on that manifest path: the owner's approval of the
-  plan is its activation. A mailing list that arrives on its own (a Rav Messer export of contacts,
-  lists and tags) goes through the owner's file upload, `get_mailing_upload` and its
+  plan is its activation. Its lists and tags, and each person's place on them, are the exception:
+  the import stages them, and they come into the club only after the owner's own yes once the
+  import is finished. Call `get_staged_mailing_lists` with the `session_id`, tell the owner its
+  counts (lists, tags, active and left memberships), and only after an explicit yes call
+  `activate_staged_mailing_lists` with that read's `digest`, again with the same digest until
+  `memberships_remaining` is 0. Activating sends nothing by itself and gives nobody consent, and a
+  series that starts from a tag or a connected list does not start for the people it brings in. But
+  when it adds people to a list or tag the club already has, an active event series or date series
+  on it, or a campaign already scheduled to it, mails those who may be mailed, with no new
+  recipient count: tell the owner that before they say yes. What is never activated is deleted
+  about 30 days after the import, or when the session is cancelled.
+- **A mailing list that arrives on its own** (a Rav Messer export of contacts, lists and tags)
+  goes through the owner's file upload, `get_mailing_upload` and its
   `upload_page`, never row by row through the conversation; a short list of a few hundred can use
   `import_mailing_contacts`, or `stage_mailing_contacts` in a club that already sends. See
   `../club-orientation/references/newsletter-list.md`.
