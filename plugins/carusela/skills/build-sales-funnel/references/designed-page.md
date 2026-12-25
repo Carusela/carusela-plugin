@@ -17,7 +17,7 @@ existing id or a fresh random UUID v4. The rules, which the
 
 - One complete, self-contained, responsive HTML document, at most 256 KiB of UTF-8, with its own
   `<style>` and `<script>`. Upload each image the way "Images for a page" below describes, and
-  use the `public_url` that `finalize_upload` returns.
+  use what `finalize_upload` returns for it: `img_attributes` when it is there, otherwise `public_url`.
 - A buy button carries `data-carusela-buy`, or is a link to `href="#carusela-buy"`. A click sends
   the buyer to this page's own Carusela checkout; nothing inside the page can charge.
 - When the page is shown, or will be shown, at the club's main address, put a secondary
@@ -45,7 +45,7 @@ checks in [club-orientation](../../club-orientation/SKILL.md#files-and-accounts)
 ```
 attach_media  { action: "stage_upload", filename, image_surface }  -> staged_path, upload_url
 PUT validated upload_url  with selected bytes and expected Content-Type  -> 200
-attach_media  { action: "finalize_upload", staged_path }  -> public_url
+attach_media  { action: "finalize_upload", staged_path, image_surface }  -> public_url, img_attributes?
 ```
 
 `image_surface` is `landing_image` for an image in the page and `og_image` for `seo.ogImageUrl`.
@@ -55,4 +55,23 @@ nothing is published until finalize succeeds. `already_published: true` is a suc
 ending in `.svg` and `Content-Type: text/plain` on the PUT. For a raster image send its known
 PNG, JPEG, GIF or WebP MIME type. Reject extra headers or a conflicting Content-Type from stage. Finalize parses the SVG and publishes plain vector markup only. `upload_target`
 is disabled: it refuses with "upload_target is disabled" and names these same steps.
+An image already at a public https URL needs no upload: `import_from_urls` with
+`image_surface: "landing_image"` returns the same fields for each image.
+
+**Phones get a smaller file.** For a `landing_image` wider than 1200 px, the answer may also carry
+`img_attributes`: one line with `src`, `srcset`, `sizes` and `width`. Paste it as it is inside the
+`<img>` tag, then add your own `alt`, `class` and `loading`:
+
+```html
+<img {img_attributes} alt="...">
+```
+
+- Change nothing in the line, `sizes` included, and add no `height` attribute. Phones then load the
+  1200 px copy and computers load `public_url`.
+- Set the size the image is drawn at in the page's CSS, for example `width: 100%; height: auto`. With
+  `width: auto` and no other size, a phone can draw it smaller than you meant.
+- No `img_attributes` in the answer means there is no phone copy: write `src` with `public_url`.
+  `phone_copy.reason` says why, and the upload itself succeeded.
+- In a CSS `background-image` or a block's image field, use `public_url`.
+
 `attach_media` needs `content_edit`. Its refusals are in `refusals.md`, "Refusals and what they mean".
