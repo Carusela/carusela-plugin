@@ -69,9 +69,10 @@ An image already at a public https URL needs no upload: `import_from_urls` with
 - Change nothing in the line, `sizes` included, and add no `height` attribute. Phones then load the
   1200 px copy and wide screens load `public_url`.
 - Set the width the image is drawn at in the page's CSS, for example `width: 100%; height: auto`.
-  An image you size by height, such as a logo with `height: 48px`, also needs `width: auto`: without it
-  the browser stretches the image to the `width` in the line. For an image you size by width, don't write
-  `width: auto`: a phone can then draw it a little smaller than you meant.
+  An image you size only by height, such as a logo with `height: 48px` and no width, needs `width: auto`
+  too: without it the browser stretches the image to the `width` in the line. An image that has a width,
+  such as a hero with `width: 100%; height: 400px; object-fit: cover`, keeps it: `width: auto` there would
+  draw it narrower.
 - No `img_attributes` in the answer means there is no phone copy: write `src` with `public_url`.
   `phone_copy.reason` says why, and the upload itself succeeded.
 - In a CSS `background-image` or a block's image field, use `public_url`.
