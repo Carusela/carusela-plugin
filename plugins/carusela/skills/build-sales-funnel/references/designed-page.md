@@ -55,8 +55,7 @@ succeeds. `already_published: true` is a success, so use its answer the same way
 ending in `.svg` and `Content-Type: text/plain` on the PUT. For a raster image send its known
 PNG, JPEG, GIF or WebP MIME type. Reject extra headers or a conflicting Content-Type from stage. Finalize parses the SVG and publishes plain vector markup only. `upload_target`
 is disabled: it refuses with "upload_target is disabled" and names these same steps.
-An image already at a public https URL needs no upload. Put `image_surface` on each image, not beside
-`action`, or no lighter copy is made:
+An image already at a public https URL needs no upload. Put `image_surface` inside each image's entry:
 
 ```
 attach_media  { action: "import_from_urls", images: [{ source_url, image_surface: "landing_image" }] }
