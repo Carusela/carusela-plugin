@@ -17,7 +17,7 @@ existing id or a fresh random UUID v4. The rules, which the
 
 - One complete, self-contained, responsive HTML document, at most 256 KiB of UTF-8, with its own
   `<style>` and `<script>`. Upload each image the way "Images for a page" below describes, and
-  use the `public_url` that `finalize_upload` returns.
+  use what `finalize_upload` returns for it: `img_attributes` when it is there, otherwise `public_url`.
 - A buy button carries `data-carusela-buy`, or is a link to `href="#carusela-buy"`. A click sends
   the buyer to this page's own Carusela checkout; nothing inside the page can charge.
 - When the page is shown, or will be shown, at the club's main address, put a secondary
@@ -45,14 +45,44 @@ checks in [club-orientation](../../club-orientation/SKILL.md#files-and-accounts)
 ```
 attach_media  { action: "stage_upload", filename, image_surface }  -> staged_path, upload_url
 PUT validated upload_url  with selected bytes and expected Content-Type  -> 200
-attach_media  { action: "finalize_upload", staged_path }  -> public_url
+attach_media  { action: "finalize_upload", staged_path, image_surface }  -> public_url, img_attributes?
 ```
 
 `image_surface` is `landing_image` for an image in the page and `og_image` for `seo.ogImageUrl`.
-Pass `staged_path` unchanged, and put the `public_url` finalize returns into the page only then:
-nothing is published until finalize succeeds. `already_published: true` is a success, so use its
-`public_url`. This takes PNG, JPEG, GIF, WebP and vector SVG up to 5 MiB. An SVG needs a filename
+Pass `staged_path` unchanged, and put what finalize returns into the page only then:
+`img_attributes` when it is there, otherwise `public_url`. Nothing is published until finalize
+succeeds. `already_published: true` is a success, so use its answer the same way. This takes PNG, JPEG, GIF, WebP and vector SVG up to 5 MiB. An SVG needs a filename
 ending in `.svg` and `Content-Type: text/plain` on the PUT. For a raster image send its known
 PNG, JPEG, GIF or WebP MIME type. Reject extra headers or a conflicting Content-Type from stage. Finalize parses the SVG and publishes plain vector markup only. `upload_target`
 is disabled: it refuses with "upload_target is disabled" and names these same steps.
+An image already at a public https URL needs no upload. Put `image_surface` inside each image's entry:
+
+```
+attach_media  { action: "import_from_urls", images: [{ source_url, image_surface: "landing_image" }] }
+  -> for each image: public_url, img_attributes?
+```
+
+**Phones get a smaller file.** For a `landing_image` wider than 1200 px, the answer may also carry
+`img_attributes`: one line with `src`, `srcset`, `sizes` and `width`. Paste it as it is inside the
+`<img>` tag, then add your own `alt`, `class` and `loading`:
+
+```html
+<img {img_attributes} alt="...">
+```
+
+- Change nothing in the line, `sizes` included, and add no `height` attribute. Phones then load the
+  1200 px copy and wide screens load `public_url`.
+- Then check whether the page's CSS gives the image a **width**:
+  - It has a CSS width, such as `width: 100%; height: auto`, or a hero with `width: 100%; height: 400px;
+    object-fit: cover`: nothing more is needed, whatever its height. Never add `width: auto` there.
+  - It has a height or max-height (other than `auto`) and no CSS width, such as a logo with
+    `height: 48px`: add `width: auto`, or the browser stretches it to the `width` in the line.
+    `max-width` alone does not count as a width, so `img { max-width: 100% }` does not prevent this.
+  - Its size came from a `width` attribute: set that width in the CSS with `height: auto`, even when it
+    also had a `height` attribute. Only from a `height` attribute: set that height with `width: auto`.
+- No `img_attributes` in the answer means there is no phone copy: write `src` with `public_url`.
+  When the answer has `phone_copy`, its `reason` says why. An SVG or GIF never gets a copy. Either way
+  the upload itself succeeded.
+- In a CSS `background-image` or a block's image field, use `public_url`.
+
 `attach_media` needs `content_edit`. Its refusals are in `refusals.md`, "Refusals and what they mean".
