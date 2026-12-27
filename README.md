@@ -2,6 +2,15 @@
 
 # Carusela for Claude Code
 
+> [!IMPORTANT]
+> **The plugin moved to [Carusela/carusela-club-plugin](https://github.com/Carusela/carusela-club-plugin)
+> on 27 December 2026.** New versions come out only there. This repository stays up so existing
+> installs keep working, and it gets no more changes. To switch, remove the `carusela` plugin, then run
+> `/plugin marketplace add Carusela/carusela-club-plugin` and `/plugin install carusela-club@carusela-club`.
+> You sign in once more; your club does not change.
+>
+> <div dir="rtl">הפלאגין עבר למאגר <a href="https://github.com/Carusela/carusela-club-plugin">Carusela/carusela-club-plugin</a>, וכל גרסה חדשה יוצאת רק שם. מסירים את הפלאגין carusela ומתקינים את carusela-club לפי ההוראות שם. התוכן בקהילה לא משתנה.</div>
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-163300?style=flat-square&labelColor=0e2200)](LICENSE)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-9fe870?style=flat-square&labelColor=163300)](#install)
 [![Visit Carusela](https://img.shields.io/badge/carusela.com-Visit-9fe870?style=flat-square&labelColor=163300)](https://carusela.com)
